@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Eyebrow from "@/components/Eyebrow";
 import Reveal from "@/components/Reveal";
@@ -8,19 +8,17 @@ import PackageComparison from "@/components/PackageComparison";
 import PhotoSlideshow from "@/components/PhotoSlideshow";
 import VideoWall from "@/components/VideoWall";
 import FeaturedProject from "@/components/FeaturedProject";
+import JsonLd from "@/components/JsonLd";
+import { services } from "@/lib/services";
+import { generalFaqs } from "@/lib/faqs";
+import { faqSchema } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Services & Pricing — Apex Visuals LLC | Drone Photography Utah",
+export const metadata = pageMetadata({
+  title: "Drone Photography Pricing in Utah County, From $175 | Apex Visuals",
   description:
-    "Professional drone photography starting at $175, cinematic video from $400, and monthly social media retainers from $350. Serving Provo and Utah County.",
-  alternates: { canonical: "/services" },
-  openGraph: {
-    title: "Services & Pricing — Apex Visuals LLC | Drone Photography Utah",
-    description:
-      "Professional drone photography starting at $175, cinematic video from $400, and monthly social media retainers from $350. Serving Provo and Utah County.",
-    url: "/services",
-  },
-};
+    "Drone photography from $175, photo + video bundles for $300, cinematic video from $400 and monthly social media content from $350. Serving Provo and Utah County.",
+  path: "/services",
+});
 
 type Tier = {
   name: string;
@@ -193,13 +191,28 @@ function PackageSection({
 export default function ServicesPage() {
   return (
     <div className="mx-auto max-w-7xl px-6 py-20 md:px-10 md:py-28">
+      <JsonLd data={faqSchema(generalFaqs)} />
       <Reveal>
         <Eyebrow>Pricing</Eyebrow>
-        <h1 className="mt-4 font-serif text-4xl font-bold sm:text-5xl">Services &amp; Pricing</h1>
+        <h1 className="mt-4 font-serif text-4xl font-bold sm:text-5xl">Drone Photography &amp; Video Services and Pricing</h1>
         <p className="mt-4 max-w-2xl text-fg-muted">
           Every project starts with a conversation. Pricing below reflects typical project
           scope — final quotes depend on your specific needs.
         </p>
+      </Reveal>
+
+      <Reveal delay={60}>
+        <nav aria-label="Services" className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {services.map((s) => (
+            <Link
+              key={s.slug}
+              href={`/services/${s.slug}`}
+              className="rounded-xl border border-border px-5 py-4 text-sm font-medium text-fg-muted transition-colors hover:border-fg/30 hover:text-fg"
+            >
+              {s.name} →
+            </Link>
+          ))}
+        </nav>
       </Reveal>
 
       <Reveal delay={100}>

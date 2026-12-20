@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Eyebrow from "@/components/Eyebrow";
 import Reveal from "@/components/Reveal";
 import { DEPOSIT_POLICY_TEXT } from "@/lib/booking/policy";
 
-export const metadata: Metadata = {
-  title: "Terms & Policies — Apex Visuals LLC",
+export const metadata = pageMetadata({
+  title: "Terms & Policies | Apex Visuals LLC",
   description:
     "Booking, payment, rescheduling, delivery, and file-usage policies for Apex Visuals LLC drone photography and video projects.",
-  alternates: { canonical: "/policies" },
-};
+  path: "/policies",
+});
 
 const LAST_UPDATED = "October 2026";
 

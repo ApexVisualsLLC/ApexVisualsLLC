@@ -1,22 +1,16 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import WorkGallery from "@/components/WorkGallery";
 import Eyebrow from "@/components/Eyebrow";
 import Reveal from "@/components/Reveal";
 import Magnetic from "@/components/Magnetic";
 
-export const metadata: Metadata = {
-  title: "Our Work — Apex Visuals LLC | Drone & Cinematic Video Portfolio Utah",
+export const metadata = pageMetadata({
+  title: "Drone & Aerial Video Portfolio: Utah Resorts, Brands & Landscapes | Apex Visuals",
   description:
-    "View our portfolio of aerial drone photography, cinematic video production, and social media content. Serving businesses across Utah.",
-  alternates: { canonical: "/work" },
-  openGraph: {
-    title: "Our Work — Apex Visuals LLC | Drone & Cinematic Video Portfolio Utah",
-    description:
-      "View our portfolio of aerial drone photography, cinematic video production, and social media content. Serving businesses across Utah.",
-    url: "/work",
-  },
-};
+    "Aerial drone photography, cinematic video and social media content by Apex Visuals, including resort work for Jellystone Zion and Glampers RV in Utah.",
+  path: "/work",
+});
 
 export default function WorkPage() {
   return (

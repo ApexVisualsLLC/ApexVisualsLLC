@@ -7,8 +7,12 @@ const FORMSPREE_ENDPOINT = "https://formspree.io/f/xrpzovbw";
 
 const projectTypes = [
   "Monthly Content Retainer",
-  "Real Estate Shoot",
-  "Cinematic Video",
+  "Real Estate Aerial Photos",
+  "Aerial Photos + Video Bundle",
+  "Construction Progress",
+  "FPV Fly-Through",
+  "Cinematic Brand Video",
+  "Resort / Campground Content",
   "Event Coverage",
   "Other",
 ];

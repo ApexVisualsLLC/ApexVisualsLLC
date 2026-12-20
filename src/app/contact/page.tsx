@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import ContactForm from "@/components/ContactForm";
 import Eyebrow from "@/components/Eyebrow";
 import Reveal from "@/components/Reveal";
@@ -26,18 +26,12 @@ const quoteSteps = [
   },
 ];
 
-export const metadata: Metadata = {
-  title: "Contact — Apex Visuals LLC | Get a Quote for Drone Photography Utah",
+export const metadata = pageMetadata({
+  title: "Get a Drone Photography Quote in Provo & Utah County | Apex Visuals",
   description:
-    "Ready to elevate your brand? Contact Apex Visuals LLC for drone photography, cinematic video, and social media content in Utah. We respond within 24 hours.",
-  alternates: { canonical: "/contact" },
-  openGraph: {
-    title: "Contact — Apex Visuals LLC | Get a Quote for Drone Photography Utah",
-    description:
-      "Ready to elevate your brand? Contact Apex Visuals LLC for drone photography, cinematic video, and social media content in Utah. We respond within 24 hours.",
-    url: "/contact",
-  },
-};
+    "Request a quote for drone photography, aerial video, FPV fly-throughs or social media content in Provo and Utah County. Replies within 24 hours.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

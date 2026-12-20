@@ -1,10 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
+import { site } from "@/lib/site";
+import { services } from "@/lib/services";
 
 const links = [
   { href: "/work", label: "Work" },
-  { href: "/services", label: "Services" },
+  { href: "/services", label: "Services & Pricing" },
   { href: "/about", label: "About" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/blog", label: "Guides" },
+  { href: "/areas/utah-county", label: "Service Area" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -14,58 +19,74 @@ export default function Footer() {
   return (
     <footer className="border-t border-border pb-24 md:pb-0">
       <div className="mx-auto max-w-7xl px-6 py-14 md:px-10">
-        <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
+        <div className="grid gap-10 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
           <div className="max-w-sm">
-            <Image
-              src="/logo-mark-white.png"
-              alt="Apex Visuals LLC"
-              width={40}
-              height={40}
-            />
+            <Image src="/logo-mark-white.png" alt="Apex Visuals LLC" width={40} height={40} />
             <p className="mt-4 text-sm leading-relaxed text-fg-muted">
-              Aerial drone photography, cinematic video, and social media content for
-              businesses across Provo, Orem, Lehi, and Utah County.
+              FAA Part 107 certified drone photography and cinematic video for businesses,
+              agents and builders across Provo, Orem, Lehi and Utah County.
             </p>
           </div>
 
-          <nav className="flex flex-wrap gap-x-8 gap-y-3 text-sm">
-            {links.map((link) => (
-              <Link key={link.href} href={link.href} className="text-fg-muted hover:text-fg">
-                {link.label}
-              </Link>
-            ))}
+          <nav aria-label="Services" className="text-sm">
+            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-fg-faint">Services</p>
+            <ul className="mt-4 space-y-2">
+              {services.map((s) => (
+                <li key={s.slug}>
+                  <Link href={`/services/${s.slug}`} className="text-fg-muted hover:text-fg">
+                    {s.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </nav>
 
-          <div className="text-sm text-fg-muted">
-            <p className="text-fg-faint">Apex Visuals LLC</p>
-            <p>Provo, Utah</p>
+          <nav aria-label="Site" className="text-sm">
+            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-fg-faint">Explore</p>
+            <ul className="mt-4 space-y-2">
+              {links.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="text-fg-muted hover:text-fg">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <address className="text-sm not-italic text-fg-muted">
+            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-fg-faint">Contact</p>
+            <p className="mt-4 text-fg">{site.name}</p>
             <p>
-              <a href="mailto:apexvisualsutah@gmail.com" className="hover:text-fg">
-                apexvisualsutah@gmail.com
+              {site.city}, {site.regionName}
+            </p>
+            <p className="mt-2">
+              <a href={`mailto:${site.email}`} className="hover:text-fg">
+                {site.email}
               </a>
             </p>
             <p>
-              <a href="tel:+18088664664" className="hover:text-fg">
-                (808) 866-4664
+              <a href={`tel:${site.phone.replace(/-/g, "")}`} className="hover:text-fg">
+                {site.phoneDisplay}
               </a>
             </p>
-            <p>
+            <p className="mt-2">
               <a
-                href="https://www.instagram.com/russ_filmz/"
+                href={site.instagram.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 hover:text-fg"
               >
-                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={1.5}>
+                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
                   <rect x="3" y="3" width="18" height="18" rx="5" />
                   <circle cx="12" cy="12" r="4" />
                   <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none" />
                 </svg>
-                @russ_filmz
+                {site.instagram.handle}
               </a>
             </p>
             <p className="mt-2">FAA Part 107 Certified</p>
-          </div>
+          </address>
         </div>
 
         <div className="mt-12 flex flex-col gap-2 border-t border-border pt-6 text-xs text-fg-faint md:flex-row md:items-center md:justify-between">
@@ -74,7 +95,9 @@ export default function Footer() {
             <Link href="/policies" className="hover:text-fg">
               Terms & Policies
             </Link>
-            <p>Serving Provo, Orem, Lehi, and Utah County.</p>
+            <p>
+              Serving {site.serviceArea.slice(0, 8).join(", ")} and all of Utah County.
+            </p>
           </div>
         </div>
       </div>

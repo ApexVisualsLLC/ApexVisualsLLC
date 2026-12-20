@@ -1,35 +1,41 @@
-import type { Metadata } from "next";
+import { pageMetadata, personSchema } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import Link from "next/link";
 import { PlaceholderPhoto } from "@/components/PlaceholderMedia";
 import Eyebrow from "@/components/Eyebrow";
 import Reveal from "@/components/Reveal";
 import Magnetic from "@/components/Magnetic";
 
-export const metadata: Metadata = {
-  title: "About — Apex Visuals LLC | FAA Part 107 Drone Pilot Provo Utah",
+export const metadata = pageMetadata({
+  title: "Russell Bowden, FAA Part 107 Drone Pilot in Provo, UT | Apex Visuals",
   description:
-    "Meet Russell Bowden, FAA Part 107 licensed drone pilot and cinematographer based in Provo, Utah. BYU student and founder of Apex Visuals LLC.",
-  alternates: { canonical: "/about" },
-  openGraph: {
-    title: "About — Apex Visuals LLC | FAA Part 107 Drone Pilot Provo Utah",
-    description:
-      "Meet Russell Bowden, FAA Part 107 licensed drone pilot and cinematographer based in Provo, Utah. BYU student and founder of Apex Visuals LLC.",
-    url: "/about",
-  },
-};
+    "Meet Russell Bowden, FAA Part 107 certified drone pilot and cinematographer in Provo, Utah, founder of Apex Visuals LLC and BYU student.",
+  path: "/about",
+});
 
 const lede = "I'm Russell — the founder of Apex Visuals and the person behind every shot you see here.";
 
 const bio = [
   "I grew up in Maui, Hawaii, and started filming because I couldn't stop noticing things other people walked right past. A canyon nobody had mapped. A waterfall tucked inside a jungle most tourists never find. A desert road that looked completely different from 400 feet in the air. I bought a drone, then a cinema camera, then another drone — and over four years, it grew from a passion into a business.",
-  "I'm currently living and studying full time at BYU in Provo, which means I get out and film whenever I can. I hold an FAA Part 107 commercial drone license and shoot with only the gear each project actually calls for.",
+  "I moved from Maui to St. George, Utah, where I filmed red rock canyons, and desert roads, and then to Provo, where I'm studying Information Systems full time at BYU. I hold an FAA Part 107 commercial drone license and shoot with only the gear each project actually calls for.",
+  "In St. George I created aerial photography, guest-experience photos and promotional videos for Jellystone Zion and Glampers RV — work that showed me how much the right footage changes the way people see a place. Now I bring that to businesses, real estate agents and home builders across Utah County, from Provo and Orem to Lehi, Saratoga Springs and Spanish Fork.",
   "I work with a select number of businesses on a monthly basis to keep their content fresh and their brand visible. My work has taken me from the jungles of Maui to the red rock canyons of Southern Utah — and I bring that same obsessive attention to detail to every client project.",
   "If you're looking for someone who actually cares about the shot — not just the deliverable — let's work together and create something incredible.",
+];
+
+
+const credentials = [
+  { label: "License", value: "FAA Part 107 Remote Pilot Certificate" },
+  { label: "Based in", value: "Provo, Utah — serving all of Utah County" },
+  { label: "Drones", value: "DJI Mavic 4 Pro, DJI Avata 360, iFlight ProTek35 cinewhoop for FPV" },
+  { label: "Camera", value: "Sony A7 IV for ground and brand footage" },
+  { label: "Clients", value: "Jellystone Zion, Glampers RV, local businesses" },
 ];
 
 export default function AboutPage() {
   return (
     <div>
+      <JsonLd data={personSchema()} />
       <PlaceholderPhoto
         label="Russell on location"
         src="/about-hero-lake-ridge.jpg"
@@ -68,6 +74,26 @@ export default function AboutPage() {
           ))}
         </div>
 
+        <Reveal>
+          <section className="mt-16 max-w-3xl border-t border-border pt-12">
+            <h2 className="font-serif text-2xl font-bold sm:text-3xl">Credentials &amp; gear</h2>
+            <dl className="mt-6 divide-y divide-border rounded-2xl border border-border">
+              {credentials.map((c) => (
+                <div key={c.label} className="grid gap-1 px-6 py-4 sm:grid-cols-[9rem_1fr]">
+                  <dt className="text-xs font-semibold uppercase tracking-[0.15em] text-fg-faint">{c.label}</dt>
+                  <dd className="text-sm text-fg-muted">{c.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-6 text-sm text-fg-muted">
+              See what I offer:{" "}
+              <Link href="/services/real-estate-drone-photography" className="underline hover:text-fg">real estate aerials</Link>,{" "}
+              <Link href="/services/construction-progress" className="underline hover:text-fg">construction progress</Link>,{" "}
+              <Link href="/services/fpv-fly-throughs" className="underline hover:text-fg">FPV fly-throughs</Link> and{" "}
+              <Link href="/services/brand-films" className="underline hover:text-fg">brand films</Link>.
+            </p>
+          </section>
+        </Reveal>
       </div>
 
       <section className="border-t border-border bg-panel">

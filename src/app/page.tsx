@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Parallax from "@/components/Parallax";
 import CursorGlow from "@/components/CursorGlow";
@@ -15,35 +15,44 @@ import { PlaceholderPhoto } from "@/components/PlaceholderMedia";
 import FeaturedWork from "@/components/FeaturedWork";
 import FeaturedProject from "@/components/FeaturedProject";
 
-export const metadata: Metadata = {
-  title: "Apex Visuals LLC — Aerial Drone Photography & Cinematic Video | Utah",
+export const metadata = pageMetadata({
+  title: "Drone Photography & Video in Provo, Utah | Apex Visuals LLC",
   description:
-    "FAA Part 107 licensed drone photography and cinematic video production serving Provo and Utah County. Professional aerial photography, brand videos, and social media content.",
-  alternates: { canonical: "/" },
-  openGraph: {
-    title: "Apex Visuals LLC — Aerial Drone Photography & Cinematic Video | Utah",
-    description:
-      "FAA Part 107 licensed drone photography and cinematic video production serving Provo and Utah County.",
-    url: "/",
-  },
-};
+    "FAA Part 107 certified drone photography and cinematic video in Provo and Utah County. Real estate aerials from $175, construction progress, FPV fly-throughs, brand films and social content.",
+  path: "/",
+});
 
 const services = [
   {
-    title: "Aerial Photography",
-    description: "Drone stills for real estate and properties, captured from angles no one else gets.",
-    href: "/services#aerial",
+    title: "Real Estate Aerials",
+    description: "Aerial listing photos from $175 and photo + video bundles for $300, delivered in days.",
+    href: "/services/real-estate-drone-photography",
   },
   {
-    title: "Cinematic Video",
-    description: "Drone and ground footage combined into a produced, story-driven brand film.",
-    href: "/services#cinematic",
+    title: "Construction Progress",
+    description: "Recurring flyovers from the same angles for builders, developers and contractors.",
+    href: "/services/construction-progress",
   },
   {
     title: "Social Media Content",
     description: "Short-form Reels, TikToks, and monthly retainers — ready to post, every month.",
-    href: "/services#social-media",
+    href: "/services/social-media-content",
     badge: "Most Popular",
+  },
+  {
+    title: "Cinematic Brand Films",
+    description: "Drone and ground footage combined into a produced, story-driven brand film.",
+    href: "/services/brand-films",
+  },
+  {
+    title: "FPV Fly-Throughs",
+    description: "One continuous shot that flies from outside, through the door and through your space.",
+    href: "/services/fpv-fly-throughs",
+  },
+  {
+    title: "Resorts & Campgrounds",
+    description: "Aerial, guest-experience and promotional content, as done for Jellystone Zion.",
+    href: "/services/resorts-and-campgrounds",
   },
 ];
 
@@ -66,10 +75,13 @@ export default function HomePage() {
         <ViewfinderHUD />
 
         <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
-          <Eyebrow className="mx-auto w-fit justify-center">Licensed Drone Pilot — Utah County</Eyebrow>
-          <h1 className="mt-5 font-serif text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl md:text-7xl">
-            We See What Others Miss.
+          <h1 className="mx-auto flex w-fit items-center justify-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-fg-faint">
+            <span aria-hidden="true" className="h-px w-6 bg-fg-faint" />
+            Drone Photography &amp; Video — Provo &amp; Utah County
           </h1>
+          <p className="mt-5 font-serif text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl md:text-7xl">
+            We See What Others Miss.
+          </p>
           <p className="mx-auto mt-6 max-w-2xl text-base text-fg-muted sm:text-lg">
             Drone photography, cinematic video and recurring social media content for businesses
             in Provo, Orem, Lehi and Utah County. Work directly with Russell Bowden, an FAA
@@ -95,9 +107,9 @@ export default function HomePage() {
           <h2 className="mt-4 font-serif text-3xl font-bold sm:text-4xl">What We Offer</h2>
         </Reveal>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-3">
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service, i) => (
-            <Reveal key={service.title} delay={i * 100}>
+            <Reveal key={service.title} delay={(i % 3) * 100}>
               <Link
                 href={service.href}
                 className={`group relative flex h-full flex-col justify-between rounded-2xl border p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(0,0,0,0.35)] ${

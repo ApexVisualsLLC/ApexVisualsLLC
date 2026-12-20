@@ -1,12 +1,15 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import IntakeForm from "@/components/booking/IntakeForm";
 import Eyebrow from "@/components/Eyebrow";
 import Reveal from "@/components/Reveal";
 
-export const metadata: Metadata = {
-  title: "Book a Project — Apex Visuals LLC",
-  robots: { index: false, follow: false },
-};
+export const metadata = pageMetadata({
+  title: "Book a Drone Shoot | Apex Visuals",
+  description:
+    "Book drone photography or video with Apex Visuals: choose a package, share your project details and pick a time.",
+  path: "/book",
+  noindex: true,
+});
 
 export default function BookPage() {
   return (

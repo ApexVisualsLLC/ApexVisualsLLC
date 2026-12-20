@@ -5,6 +5,7 @@ import Eyebrow from "@/components/Eyebrow";
 import Reveal from "@/components/Reveal";
 import Magnetic from "@/components/Magnetic";
 import JellystoneVideos from "@/components/JellystoneVideos";
+import { pageMetadata } from "@/lib/seo";
 
 const siteUrl = "https://apexvisualsutah.com";
 const path = "/work/jellystone-zion";
@@ -13,12 +14,7 @@ const title = "Jellystone Zion Resort Photography & Video | Apex Visuals";
 const description =
   "Explore Apex Visuals’ aerial photos, guest-experience imagery and promotional video work for Jellystone Zion. Plan photo and video coverage for your resort.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: path },
-  openGraph: { title, description, url: path },
-};
+export const metadata: Metadata = pageMetadata({ title, description, path });
 
 const PHOTO_GRADE = "[filter:sepia(0.2)_contrast(1.05)_saturate(1.05)]";
 

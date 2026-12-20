@@ -6,6 +6,9 @@ import Footer from "@/components/Footer";
 import GrainOverlay from "@/components/GrainOverlay";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import MobileCTABar from "@/components/MobileCTABar";
+import JsonLd from "@/components/JsonLd";
+import { site } from "@/lib/site";
+import { businessSchema, websiteSchema } from "@/lib/seo";
 import "./globals.css";
 
 const editorial = Playfair_Display({
@@ -21,73 +24,40 @@ const body = Inter({
   display: "swap",
 });
 
-const siteUrl = "https://apexvisualsutah.com";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: "Apex Visuals LLC — Aerial Drone Photography & Cinematic Video | Utah",
+  metadataBase: new URL(site.url),
+  title: {
+    default: "Drone Photography & Video in Provo, Utah | Apex Visuals LLC",
+    template: "%s | Apex Visuals",
+  },
   description:
-    "FAA Part 107 licensed drone photography and cinematic video production serving Provo and Utah County. Professional aerial photography, brand videos, and social media content.",
-  keywords: [
-    "drone photography Utah",
-    "aerial photography Provo Utah",
-    "cinematic video production Utah",
-    "real estate drone photography Utah County",
-    "social media content creation Provo",
-    "FAA Part 107 drone pilot Utah",
-    "commercial drone photography Utah",
-    "video production Provo Utah",
-  ],
+    "FAA Part 107 certified drone photography and cinematic video in Provo and Utah County: real estate aerials from $175, construction progress, FPV fly-throughs, brand films and social content.",
+  applicationName: site.name,
+  authors: [{ name: site.founder, url: `${site.url}/about` }],
+  creator: site.founder,
+  publisher: site.name,
+  category: "Photography",
+  formatDetection: { telephone: true, email: true, address: false },
   openGraph: {
     type: "website",
     locale: "en_US",
-    siteName: "Apex Visuals LLC",
-    url: siteUrl,
-    title: "Apex Visuals LLC — Aerial Drone Photography & Cinematic Video | Utah",
-    description:
-      "FAA Part 107 licensed drone photography and cinematic video production serving Provo and Utah County.",
+    siteName: site.name,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Apex Visuals LLC — Aerial Drone Photography & Cinematic Video | Utah",
-    description:
-      "FAA Part 107 licensed drone photography and cinematic video production serving Provo and Utah County.",
   },
-  alternates: {
-    canonical: "/",
+  /* Only needed when verifying Google Search Console or Bing Webmaster Tools with an HTML
+     tag instead of DNS: set these Vercel environment variables to the tag's content value. */
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : undefined,
   },
 };
 
 export const viewport: Viewport = {
   themeColor: "#14100c",
-};
-
-const localBusinessSchema = {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  name: "Apex Visuals LLC",
-  image: `${siteUrl}/logo-full-white.png`,
-  url: siteUrl,
-  telephone: "+1-808-866-4664",
-  email: "apexvisualsutah@gmail.com",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Provo",
-    addressRegion: "UT",
-    addressCountry: "US",
-  },
-  areaServed: [
-    { "@type": "City", name: "Provo" },
-    { "@type": "City", name: "Orem" },
-    { "@type": "City", name: "Lehi" },
-    { "@type": "AdministrativeArea", name: "Utah County" },
-    { "@type": "State", name: "Utah" },
-  ],
-  priceRange: "$175-$650",
-  founder: {
-    "@type": "Person",
-    name: "Russell Bowden",
-  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -97,10 +67,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${editorial.variable} ${body.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-bg text-fg">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
-        />
+        <JsonLd data={[businessSchema(), websiteSchema()]} />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-fg focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-bg"

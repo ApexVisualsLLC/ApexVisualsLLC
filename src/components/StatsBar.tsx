@@ -11,17 +11,16 @@ const stats = [
 
 const DURATION_MS = 1400;
 
+/* The real number is rendered from the start, so search engines, link previews and anyone
+   without JavaScript see "50+", never "0+". When the bar scrolls into view, the count
+   animates up from zero to the same number (skipped for reduced motion). */
 function useCountUp(target: number, start: boolean) {
-  const [value, setValue] = useState(0);
+  const [value, setValue] = useState(target);
 
   useEffect(() => {
     if (!start) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let frame: number;
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      frame = requestAnimationFrame(() => setValue(target));
-      return () => cancelAnimationFrame(frame);
-    }
 
     const startTime = performance.now();
 
