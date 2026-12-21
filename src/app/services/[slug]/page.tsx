@@ -156,13 +156,13 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </Reveal>
           <ol className="mt-10 grid gap-6 md:grid-cols-3">
             {service.process.map((step, i) => (
-              <Reveal key={step.title} delay={i * 100}>
-                <li className="h-full rounded-2xl border border-border p-8">
+              <li key={step.title}>
+                <Reveal delay={i * 100} className="h-full rounded-2xl border border-border p-8">
                   <span className="font-serif text-lg text-fg-faint">0{i + 1}</span>
                   <h3 className="mt-2 font-serif text-xl font-bold">{step.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-fg-muted">{step.text}</p>
-                </li>
-              </Reveal>
+                </Reveal>
+              </li>
             ))}
           </ol>
         </section>

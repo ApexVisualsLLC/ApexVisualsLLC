@@ -28,7 +28,9 @@ export default function PackageComparison() {
       <table className="w-full min-w-[640px] border-collapse text-left text-sm">
         <thead>
           <tr className="border-b border-border">
-            <th scope="col" className="py-4 pr-4"></th>
+            <th scope="col" className="py-4 pr-4">
+              <span className="sr-only">Detail</span>
+            </th>
             <th scope="col" className="px-4 py-4 align-bottom">
               <span className="font-serif text-lg font-bold text-fg">Aerial Photography</span>
             </th>

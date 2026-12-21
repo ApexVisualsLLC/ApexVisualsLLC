@@ -79,7 +79,10 @@ function LoopingClip({
       muted
       loop
       playsInline
-      preload="auto"
+      /* Nothing downloads until the clip scrolls into view and play() runs; the poster
+         fills the tile until then. Together the clips are about 13 MB. */
+      preload="none"
+      poster={src.replace("/videos/", "/videos/posters/").replace(".mp4", ".jpg")}
       style={{ objectPosition: focus }}
       className={`transition-opacity duration-75 ease-linear ${className}`}
     />

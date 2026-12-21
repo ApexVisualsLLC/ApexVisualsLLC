@@ -28,7 +28,7 @@ export default function Footer() {
             </p>
           </div>
 
-          <nav aria-label="Services" className="text-sm">
+          <nav aria-label="Footer services" className="text-sm">
             <p className="text-xs font-semibold uppercase tracking-[0.15em] text-fg-faint">Services</p>
             <ul className="mt-4 space-y-2">
               {services.map((s) => (
@@ -41,7 +41,7 @@ export default function Footer() {
             </ul>
           </nav>
 
-          <nav aria-label="Site" className="text-sm">
+          <nav aria-label="Footer pages" className="text-sm">
             <p className="text-xs font-semibold uppercase tracking-[0.15em] text-fg-faint">Explore</p>
             <ul className="mt-4 space-y-2">
               {links.map((link) => (
