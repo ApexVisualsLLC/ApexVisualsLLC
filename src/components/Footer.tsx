@@ -85,6 +85,11 @@ export default function Footer() {
                 {site.instagram.handle}
               </a>
             </p>
+            <p className="mt-2">
+              <a href={site.youtube.url} target="_blank" rel="noopener noreferrer" className="hover:text-fg">
+                YouTube {site.youtube.handle}
+              </a>
+            </p>
             <p className="mt-2">FAA Part 107 Certified</p>
           </address>
         </div>

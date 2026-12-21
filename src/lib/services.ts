@@ -45,8 +45,8 @@ export const services: ServiceContent[] = [
     intro:
       "Aerial photos show buyers what ground photos can't: the lot lines, the view, the neighborhood and how close the home sits to the mountains, the lake or the nearest school. Apex Visuals flies listings across Provo, Orem, Lehi and the rest of Utah County, with clear package prices and delivery in days, not weeks.",
     heroImage: {
-      src: "/hero-timp-fence.jpg",
-      alt: "Aerial view toward Mount Timpanogos over Utah County, photographed by Apex Visuals",
+      src: "/hero-timp-sunset.jpg",
+      alt: "Elevated view over a neighborhood toward the mountains at sunset, photographed by Apex Visuals",
     },
     whoFor: [
       "Listing agents and brokerages in Utah County",
@@ -75,7 +75,9 @@ export const services: ServiceContent[] = [
         items: [
           "Up to 15 edited aerial photos",
           "One edited 30-second aerial highlight video",
-          "Horizontal or vertical video, your choice",
+          "One location, one visit, up to one hour on-site",
+          "One format: horizontal or vertical, your choice",
+          "One round of minor video revisions",
           "Delivered within 7 business days",
         ],
       },
@@ -88,7 +90,7 @@ export const services: ServiceContent[] = [
     ],
     process: [
       { title: "Send the address", text: "Tell us the property, listing date and any must-have shots. We check the airspace before quoting." },
-      { title: "We fly", text: "One visit, usually under an hour on-site. Weather that isn't safe to fly is rescheduled free." },
+      { title: "We fly", text: "One visit, up to an hour on-site for the standard packages. Weather that isn't safe to fly is rescheduled free." },
       { title: "Preview and pay", text: "You review watermarked previews, pay the balance, and full-resolution files unlock right away." },
     ],
     faqs: [pricingFaqs[0], deliverableFaqs[0], flightFaqs[1], flightFaqs[5], deliverableFaqs[2]],
@@ -106,8 +108,8 @@ export const services: ServiceContent[] = [
     intro:
       "Utah County is building fast: Saratoga Springs and Eagle Mountain were Utah's two fastest-growing cities over 20,000 people in 2024-25. Apex Visuals documents projects from the air on a set schedule, so builders and developers get consistent progress photos for owners and lenders, and marketing content their sales teams can post while homes are still going up.",
     heroImage: {
-      src: "/hero-utah-canyon.jpg",
-      alt: "Aerial landscape of Utah terrain photographed by drone",
+      src: "/jellystone/aerial-waterpark-topdown.jpg",
+      alt: "Top-down drone photo of a finished property, laid out like a site plan, photographed by Apex Visuals",
     },
     whoFor: [
       "Home builders selling new communities in Lehi, Saratoga Springs, Eagle Mountain and Vineyard",
@@ -144,7 +146,7 @@ export const services: ServiceContent[] = [
     ],
     process: [
       { title: "Walk the plan", text: "Share the site address, the build timeline and who the content is for. We map out angles and a visit schedule." },
-      { title: "Repeat flights", text: "Each visit is flown from the same marked positions so every set of photos lines up with the last." },
+      { title: "Repeat flights", text: "Each visit is flown from the same positions so every set of photos lines up with the last." },
       { title: "Deliver every visit", text: "Edited stills arrive after each flight, and the monthly reel arrives at the end of the month." },
     ],
     faqs: [
@@ -177,10 +179,10 @@ export const services: ServiceContent[] = [
     eyebrow: "FPV",
     h1: "FPV Drone Fly-Through Video",
     intro:
-      "An FPV fly-through starts outside, sweeps through the front door and carries the viewer through a home, venue or business in one continuous shot. It is the closest thing to walking someone through in person, and it stops people mid-scroll on Instagram and TikTok. Few drone companies in Utah County offer it.",
+      "An FPV fly-through starts outside, sweeps through the front door and carries the viewer through a home, venue or business in one continuous shot. It is the closest thing to walking someone through in person, and it stops people mid-scroll on Instagram and TikTok.",
     heroImage: {
       src: "/desert-road.jpg",
-      alt: "Low aerial shot along a desert road in Southern Utah",
+      alt: "Drone photo looking straight down at a car on a dirt road through the desert",
     },
     whoFor: [
       "Luxury and unique listings that deserve more than a slideshow",
@@ -236,8 +238,8 @@ export const services: ServiceContent[] = [
     intro:
       "A brand film tells people what it feels like to be your customer. Apex Visuals combines drone footage with ground footage shot on a Sony A7 IV, then edits and color grades it into a short film for your website, ads and social channels.",
     heroImage: {
-      src: "/hero-timp-sunset.jpg",
-      alt: "Mount Timpanogos at sunset under pink clouds, photographed by Apex Visuals",
+      src: "/hero-timp-fence.jpg",
+      alt: "Mountain framed by tall grass and a wooden fence, photographed by Apex Visuals",
     },
     whoFor: [
       "Local businesses launching a new website or campaign",
@@ -249,7 +251,7 @@ export const services: ServiceContent[] = [
       "Pre-production call to plan the story and shot list",
       "Drone and ground footage in one shoot",
       "Editing, color grading and music",
-      "Horizontal and vertical versions on request",
+      "Horizontal or vertical delivery; extra formats quoted on request",
     ],
     packages: [
       {
@@ -292,7 +294,7 @@ export const services: ServiceContent[] = [
       "Posting consistently is what grows a business account, and it is the part most owners don't have time for. Apex Visuals shoots once or twice a month and delivers a batch of edited, ready-to-post vertical videos for Reels, TikTok and Shorts.",
     heroImage: {
       src: "/about-hero-arch.jpg",
-      alt: "Natural rock arch in Utah photographed by Apex Visuals",
+      alt: "Person standing on top of a small rock arch at sunset, photographed by Apex Visuals",
     },
     whoFor: [
       "Restaurants, salons, barbershops, gyms and shops",
@@ -339,14 +341,14 @@ export const services: ServiceContent[] = [
     serviceType: "Resort and campground aerial photography and video",
     title: "Resort & Campground Drone Photography and Video in Utah | Apex Visuals",
     description:
-      "Aerial photos, guest-experience imagery and promotional video for resorts, campgrounds, RV parks and attractions in Utah, from the team behind Jellystone Zion and Glampers RV content.",
+      "Aerial photos, guest-experience imagery and promotional video for resorts, campgrounds, RV parks and attractions in Utah. See the work Apex Visuals created for Jellystone Zion.",
     eyebrow: "Resorts & Campgrounds",
     h1: "Resort & Campground Photography and Video",
     intro:
-      "Guests book a stay when they can picture themselves there. Apex Visuals has created aerial photography, guest-experience photos and promotional video for Jellystone Zion and Glampers RV in St. George, and brings the same approach to resorts, campgrounds, RV parks and attractions across Utah.",
+      "Guests book a stay when they can picture themselves there. Apex Visuals created aerial photography, guest-experience photos and promotional video for Jellystone Zion and drone content for Glampers RV, both in St. George, and brings the same approach to resorts, campgrounds, RV parks and attractions across Utah.",
     heroImage: {
-      src: "/jellystone/aerial-waterpark-topdown.jpg",
-      alt: "Top-down aerial photo of the water park at Jellystone Zion, photographed by Apex Visuals",
+      src: "/jellystone/aerial-lazy-river.jpg",
+      alt: "Aerial photo of the lazy river and slide tower at Jellystone Zion, photographed by Apex Visuals",
     },
     whoFor: [
       "Campgrounds, RV parks and glamping resorts",

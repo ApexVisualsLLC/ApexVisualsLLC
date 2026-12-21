@@ -141,7 +141,7 @@ export function personSchema() {
       credentialCategory: "license",
       name: site.credential,
     },
-    sameAs: [...site.sameAs],
+    sameAs: [site.instagram.url],
   };
 }
 

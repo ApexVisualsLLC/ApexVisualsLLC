@@ -154,7 +154,7 @@ export default function ContactForm() {
 
         <label className="block">
           <span className="text-sm font-medium text-fg-muted">
-            Upload reference photos (optional) — for videos, paste a link above instead
+            Upload reference photos (optional) — for videos, paste a link in your message instead
           </span>
           <input
             name="attachments"

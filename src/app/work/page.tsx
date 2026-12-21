@@ -1,4 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
+import { videoListSchema } from "@/lib/videos";
+import JsonLd from "@/components/JsonLd";
 import Link from "next/link";
 import WorkGallery from "@/components/WorkGallery";
 import Eyebrow from "@/components/Eyebrow";
@@ -15,9 +17,10 @@ export const metadata = pageMetadata({
 export default function WorkPage() {
   return (
     <div className="mx-auto max-w-7xl px-6 py-20 md:px-10 md:py-28">
+      <JsonLd data={videoListSchema()} />
       <Reveal>
         <Eyebrow>Portfolio</Eyebrow>
-        <h1 className="mt-4 font-serif text-4xl font-bold sm:text-5xl">Our Work</h1>
+        <h1 className="mt-4 font-serif text-4xl font-bold sm:text-5xl">Drone &amp; Cinematic Video Portfolio</h1>
         <p className="mt-4 max-w-xl text-fg-muted">
           A selection of aerial photography, cinematic video, and commercial projects
           from across Utah and beyond.
@@ -25,6 +28,7 @@ export default function WorkPage() {
       </Reveal>
 
       <div className="mt-12">
+        <h2 className="mb-6 font-serif text-2xl font-bold sm:text-3xl">Commercial, aerial and cinematic projects</h2>
         <WorkGallery />
       </div>
 

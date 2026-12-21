@@ -24,7 +24,11 @@ export const site = {
   },
   /* Every public profile of the business. Add Google Business Profile, Yelp, Facebook,
      LinkedIn, YouTube and directory listings here as they go live. */
-  sameAs: ["https://www.instagram.com/russ_filmz/"],
+  sameAs: [
+    "https://www.youtube.com/@ApexVisualsUtah",
+    "https://www.instagram.com/russ_filmz/",
+  ],
+  youtube: { handle: "@ApexVisualsUtah", url: "https://www.youtube.com/@ApexVisualsUtah" },
   /* Cities named in the service area. Keep this within a realistic drive of Provo. */
   serviceArea: [
     "Provo",

@@ -93,7 +93,7 @@ export const flightFaqs: FaqItem[] = [
   {
     question: "How high can you fly?",
     answer:
-      "Commercial drone flights are generally limited to 400 feet above ground level. That is more than enough for property, construction and landscape work; most real estate shots are taken between 50 and 300 feet.",
+      "Commercial drone flights are generally limited to 400 feet above ground level. That is more than enough for property, construction and landscape work.",
   },
   {
     question: "Do I need to be there during the shoot?",
@@ -111,7 +111,7 @@ export const deliverableFaqs: FaqItem[] = [
   {
     question: "Do I get vertical video for Reels and TikTok?",
     answer:
-      "Yes. Every video project lets you choose horizontal or vertical delivery. Monthly social media content is delivered vertical and ready to post.",
+      "Yes. Choose horizontal or vertical when you book; packages include one format, and extra formats can be quoted. Monthly social media content is delivered vertical and ready to post.",
   },
   {
     question: "Can a builder or stager use my listing photos?",

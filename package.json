@@ -6,6 +6,7 @@
     "node": "22.x"
   },
   "scripts": {
+    "indexnow": "node scripts/indexnow.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

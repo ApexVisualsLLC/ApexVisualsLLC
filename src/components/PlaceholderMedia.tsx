@@ -128,7 +128,7 @@ export function VideoThumb({
       {poster && (
         <Image
           src={poster}
-          alt={title}
+          alt={`Still from "${title}", a ${category.toLowerCase()} video filmed in ${location} by Apex Visuals`}
           fill
           quality={90}
           sizes={
