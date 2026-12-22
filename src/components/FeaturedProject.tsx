@@ -79,14 +79,14 @@ export default function FeaturedProject() {
               className="col-span-2 aspect-video"
             />
             <Still
-              src="/jellystone/ground-crowd-golden-hour.jpg"
-              alt="Guests gathered at a resort pool deck at golden hour"
+              src="/gallery/waterfall.jpg"
+              alt="Tall waterfall dropping between green cliffs"
               sizes="(min-width: 1024px) 27vw, 50vw"
               className="aspect-[4/3]"
             />
             <Still
-              src="/jellystone/aerial-lazy-river.jpg"
-              alt="Aerial view of a lazy river and slide tower under a summer sky"
+              src="/gallery/mountain-sunset.jpg"
+              alt="Pink sunset clouds and glowing mountains above a Utah valley"
               sizes="(min-width: 1024px) 27vw, 50vw"
               className="aspect-[4/3]"
             />
