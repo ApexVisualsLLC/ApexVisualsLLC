@@ -139,8 +139,8 @@ export const services: ServiceContent[] = [
       },
       {
         name: "Progress + Highlight Video",
-        price: "Quoted per project",
-        priceValue: null,
+        price: "Starting at $300",
+        priceValue: 300,
         items: ["Progress photos from your visits", "An edited highlight video for sales and social media"],
       },
     ],
@@ -254,8 +254,8 @@ export const services: ServiceContent[] = [
     packages: [
       {
         name: "Social Video Shoot",
-        price: "Quoted per project",
-        priceValue: null,
+        price: "Starting at $300",
+        priceValue: 300,
         items: ["One shoot at your location", "Edited vertical videos, ready to post", "Number of videos agreed before you book"],
       },
       {

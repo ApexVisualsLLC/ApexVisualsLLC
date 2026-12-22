@@ -101,7 +101,7 @@ export function businessSchema() {
         offer("Real estate aerial photography", 175, "/services/real-estate-drone-photography"),
         offer("Aerial photos + video bundle", 300, "/services/real-estate-drone-photography"),
         offer("Cinematic brand video", 400, "/services/brand-films"),
-        offer("Social media video", null, "/services/social-media-content"),
+        offer("Social media video", 300, "/services/social-media-content"),
         offer("Construction progress photos and video", null, "/services/construction-progress"),
         offer("Resort and campground photo and video", 400, "/services/resorts-and-campgrounds"),
       ],

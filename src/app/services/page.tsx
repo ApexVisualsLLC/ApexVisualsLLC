@@ -18,7 +18,7 @@ import { faqSchema } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Drone Photography Pricing in Utah County, From $175 | Apex Visuals",
   description:
-    "Drone photography from $175, photo + video bundles from $300, cinematic video from $400 and social media video by quote. Serving Provo and Utah County.",
+    "Drone photography from $175, photo + video bundles from $300, cinematic video from $400 and social media video from $300. Serving Provo and Utah County.",
   path: "/services",
 });
 
@@ -81,7 +81,7 @@ const cinematicTiers: Tier[] = [
 const socialTiers: Tier[] = [
   {
     name: "Social Video Shoot",
-    price: "Let's Talk",
+    price: "Starting at $300",
     description: "One shoot at your location, edited into vertical videos that are ready to post. We agree on the number of videos before you book.",
   },
   {
@@ -249,7 +249,7 @@ export default function ServicesPage() {
               <span className="font-semibold text-fg">Minimum project fee: $175.</span> Every
               project — however small — involves travel, flight time, FAA-licensed piloting,
               professional camera and drone equipment, and editing, so this covers the baseline
-              cost of doing it right.
+              cost of doing it right. Projects with video start at $300.
             </p>
           </div>
         </Reveal>

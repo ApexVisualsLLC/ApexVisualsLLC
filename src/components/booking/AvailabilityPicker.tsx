@@ -38,6 +38,20 @@ function ContactLinks() {
   );
 }
 
+/* Shown in place of the times. The project is already saved and emailed by now, so nobody has to
+   do anything else. */
+function NoTimes({ heading, children }: { heading: string; children: React.ReactNode }) {
+  return (
+    <div className="rounded-2xl border border-border bg-panel p-6 sm:p-8">
+      <h2 className="font-serif text-2xl font-bold">{heading}</h2>
+      <p className="mt-3 text-fg-muted">{children}</p>
+      <p className="mt-3 text-sm text-fg-muted">
+        Need it sooner? <ContactLinks /> us.
+      </p>
+    </div>
+  );
+}
+
 const MAX_SELECTED_TIMES = 2;
 
 export default function AvailabilityPicker({ bookingToken }: { bookingToken: string }) {
@@ -74,10 +88,10 @@ export default function AvailabilityPicker({ bookingToken }: { bookingToken: str
 
   if (loadError) {
     return (
-      <p className="text-sm text-fg-muted">
-        Couldn&apos;t load available times right now. Please refresh the page, or reach out
-        directly. <ContactLinks />
-      </p>
+      <NoTimes heading="We'll Find a Time Together">
+        We couldn&apos;t load open times right now, but your project came through. We&apos;ll work
+        out a time when we send your quote.
+      </NoTimes>
     );
   }
 
@@ -87,10 +101,10 @@ export default function AvailabilityPicker({ bookingToken }: { bookingToken: str
 
   if (slots.length === 0) {
     return (
-      <p className="text-sm text-fg-muted">
-        No open times found right now — reach out directly and we&apos;ll find something that
-        works. <ContactLinks />
-      </p>
+      <NoTimes heading="We'll Find a Time Together">
+        There are no open times in the next two weeks, but your project came through. We&apos;ll
+        work out a time when we send your quote.
+      </NoTimes>
     );
   }
 
@@ -106,6 +120,10 @@ export default function AvailabilityPicker({ bookingToken }: { bookingToken: str
       <input type="hidden" name="bookingToken" value={bookingToken} />
       <input type="hidden" name="startAt" value={selected[0] ?? ""} />
       <input type="hidden" name="startAtAlt" value={selected[1] ?? ""} />
+
+      <p className="text-fg-muted">
+        Already know when you&apos;d like to film? Pick a time or two that could work.
+      </p>
 
       <div className="space-y-6">
         {Array.from(byDay.entries()).map(([day, daySlots]) => (

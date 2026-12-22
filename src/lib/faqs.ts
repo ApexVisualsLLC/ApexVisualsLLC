@@ -32,7 +32,7 @@ export const generalFaqs: FaqItem[] = [
   {
     question: "Is there a minimum project fee?",
     answer:
-      "Yes, every project has a $175 minimum. Even a small shoot involves travel, flight time, licensed piloting, professional drone and camera equipment, and editing.",
+      "Yes, every project has a $175 minimum, and projects with video start at $300. Even a small shoot involves travel, flight time, licensed piloting, professional drone and camera equipment, and editing.",
   },
   {
     question: "How do I book and pay?",

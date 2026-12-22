@@ -6,7 +6,7 @@ const rows = [
     label: "Starting At",
     aerial: "$175",
     cinematic: "$400",
-    social: "Custom quote",
+    social: "$300",
   },
   {
     label: "Turnaround",

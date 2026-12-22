@@ -183,11 +183,10 @@ export default function IntakeForm() {
         disabled={isPending}
         className="w-full rounded-full bg-fg px-8 py-3.5 text-sm font-semibold tracking-wide text-bg transition-opacity hover:opacity-85 disabled:opacity-50 sm:w-auto"
       >
-        {isPending ? "Submitting…" : "Next: Pick a Time"}
+        {isPending ? "Sending…" : "Send My Project"}
       </button>
       <p className="text-sm text-fg-muted">
-        You&apos;ll offer a time or two that could work, and we&apos;ll reply within 24 hours. Nothing is
-        charged until you&apos;ve seen your quote.
+        We&apos;ll reply within 24 hours with your quote. Nothing is charged until you&apos;ve seen it.
       </p>
     </form>
   );

@@ -66,11 +66,11 @@ export default async function BookingLinkPage({
       <Reveal>
         <Eyebrow>Your Booking</Eyebrow>
         <h1 className="mt-4 font-serif text-4xl font-bold sm:text-5xl">
-          {needsTimeSelection ? "Pick a Time" : "Booking Status"}
+          {needsTimeSelection ? "We Got Your Project" : "Booking Status"}
         </h1>
         <p className="mt-4 text-fg-muted">
           {needsTimeSelection
-            ? "Choose one or two times that could work for you — we'll confirm whichever fits best, along with the exact duration, once we review your project."
+            ? "We'll reply within 24 hours with your quote."
             : "This link stays the same through the whole process — bookmark it to check back anytime."}
         </p>
       </Reveal>
