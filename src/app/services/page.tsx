@@ -1,9 +1,15 @@
 import { pageMetadata } from "@/lib/seo";
-import Image from "next/image";
 import Link from "next/link";
+import Eyebrow from "@/components/Eyebrow";
 import Reveal from "@/components/Reveal";
 import Faq from "@/components/Faq";
+import Magnetic from "@/components/Magnetic";
+import PackageComparison from "@/components/PackageComparison";
+import PhotoSlideshow from "@/components/PhotoSlideshow";
+import FilmHero from "@/components/FilmHero";
+import FilmFrame from "@/components/FilmFrame";
 import VideoWall from "@/components/VideoWall";
+import FeaturedProject from "@/components/FeaturedProject";
 import JsonLd from "@/components/JsonLd";
 import { services } from "@/lib/services";
 import { generalFaqs } from "@/lib/faqs";
@@ -16,155 +22,154 @@ export const metadata = pageMetadata({
   path: "/services",
 });
 
-type Package = {
+type Tier = {
   name: string;
-  /* A price such as "$175"; left out when the job is quoted. */
-  price?: string;
-  from?: boolean;
-  text: string;
-  /* Everything the package includes, behind a "What's included" toggle. */
-  details?: string[];
+  price: string;
+  description: string;
+  /* Itemised inclusions, shown as a short list under the description. */
+  features?: string[];
+  /* Small print under the list, e.g. what needs a separate quote. */
+  note?: string;
 };
 
-/* Prices here must match src/lib/services.ts. */
-const aerial: Package[] = [
+const aerialTiers: Tier[] = [
   {
-    name: "Photos",
-    price: "$175",
-    from: true,
-    text: "Up to 15 edited aerial photos, within 5 business days.",
+    name: "Starter",
+    price: "Starting at $175",
+    description:
+      "Up to 15 edited aerial photos for property listings, resort amenities and local business marketing. Delivered within 5 business days. Final scope is confirmed before booking.",
   },
   {
-    name: "Photos and video",
+    name: "Photos + Aerial Video Bundle",
     price: "$300",
-    text: "The photos plus a 30-second aerial video, from one visit.",
-    details: [
+    description: "Edited aerial photos and a short aerial highlight video from a single visit.",
+    features: [
       "Up to 15 edited aerial photos",
       "One edited 30-second aerial highlight video",
       "One location, one visit, up to one hour on-site",
-      "One format: horizontal or vertical, your choice",
+      "One format: horizontal or vertical, chosen by the client",
       "Delivery within 7 business days",
       "One round of minor video revisions",
-      "Ground footage, interviews, extra locations and extra formats are quoted separately",
     ],
+    note: "Ground footage, interviews, additional locations and extra video formats require a separate quote.",
   },
-  { name: "Something bigger", text: "Full properties, events and large commercial projects." },
+  {
+    name: "Custom",
+    price: "Let's Talk",
+    description: "Full property or event coverage, large commercial projects. Contact for quote.",
+  },
 ];
 
-const cinematic: Package[] = [
+const cinematicTiers: Tier[] = [
   {
     name: "Essential",
-    price: "$400",
-    from: true,
-    text: "Up to 2 hours of drone and ground filming. A 60-90 second video with music, within 7 business days.",
+    price: "Starting at $400",
+    description: "Up to 2 hours shooting, drone and ground footage, professionally edited 60-90 second video with music. Delivered within 7 business days.",
   },
   {
     name: "Premium",
-    price: "$650",
-    from: true,
-    text: "Up to 4 hours of drone and ground filming. A 2-3 minute video, colored and set to music, within 7 business days.",
+    price: "Starting at $650",
+    description: "Up to 4 hours shooting, full cinematic production with drone and Sony A7 IV, 2-3 minute produced video, color graded with music. Delivered within 7 business days.",
   },
-  { name: "Something bigger", text: "Brand films, events and commercial productions." },
-];
-
-const social: Package[] = [
   {
-    name: "Social video shoot",
-    text: "One shoot, edited into vertical videos ready to post. We agree on how many before you book.",
+    name: "Custom",
+    price: "Let's Talk",
+    description: "Brand films, event coverage, commercial productions. Contact for quote.",
   },
-  { name: "Add it to another shoot", text: "Vertical clips from an aerial or video shoot you already have planned." },
 ];
 
-const chapters = [
-  { href: "#aerial", label: "Aerial photos" },
-  { href: "#cinematic", label: "Cinematic video" },
-  { href: "#social-media", label: "Social videos" },
+const socialTiers: Tier[] = [
+  {
+    name: "Social Video Shoot",
+    price: "Let's Talk",
+    description: "One shoot at your location, edited into vertical videos that are ready to post. We agree on the number of videos before you book.",
+  },
+  {
+    name: "Add to Another Shoot",
+    price: "Let's Talk",
+    description: "Add vertical social clips to an aerial or cinematic shoot. Contact for quote.",
+  },
 ];
 
-function PackageRows({ packages }: { packages: Package[] }) {
+function TierCard({ tier }: { tier: Tier }) {
   return (
-    <ul className="mx-auto max-w-7xl px-6 md:px-10">
-      {packages.map((pkg) => (
-        <li
-          key={pkg.name}
-          className="grid gap-x-10 gap-y-4 border-b border-border py-9 last:border-b-0 md:grid-cols-[16rem_1fr_auto] md:items-center"
+    <div
+      className="flex h-full flex-col rounded-2xl border p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(0,0,0,0.35)] border-border hover:border-fg/30"
+    >
+      <h3 className="font-serif text-xl font-bold">{tier.name}</h3>
+      <p className="mt-2 text-lg font-semibold text-fg">{tier.price}</p>
+      <div className="mt-4 flex-1">
+        <p className="text-sm leading-relaxed text-fg-muted">{tier.description}</p>
+        {tier.features && (
+          <ul className="mt-4 space-y-2 text-sm text-fg-muted">
+            {tier.features.map((feature) => (
+              <li key={feature} className="flex gap-3 leading-relaxed">
+                <span aria-hidden="true" className="mt-2.5 h-px w-3 shrink-0 bg-fg-faint" />
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+        {tier.note && <p className="mt-4 text-xs leading-relaxed text-fg-faint">{tier.note}</p>}
+      </div>
+      <Magnetic className="mt-8 inline-block">
+        <Link
+          href="/book"
+          className="inline-block rounded-full border border-fg/30 px-5 py-2.5 text-center text-sm font-semibold tracking-wide transition-colors hover:border-fg hover:bg-fg hover:text-bg"
         >
-          <p className="font-serif text-5xl font-bold sm:text-6xl">
-            {pkg.price ? (
-              <>
-                {pkg.from && (
-                  <span className="mr-2 align-middle font-sans text-sm font-medium text-fg-muted">From</span>
-                )}
-                {pkg.price}
-              </>
-            ) : (
-              <span className="text-3xl sm:text-4xl">Let&rsquo;s talk</span>
-            )}
-          </p>
-          <div>
-            <h3 className="font-serif text-2xl font-bold">{pkg.name}</h3>
-            <p className="mt-1 max-w-xl leading-relaxed text-fg-muted">{pkg.text}</p>
-            {pkg.details && (
-              <details className="group mt-3">
-                <summary className="inline-block cursor-pointer list-none text-sm font-medium underline underline-offset-4 [&::-webkit-details-marker]:hidden">
-                  What&rsquo;s included
-                </summary>
-                <ul className="mt-4 max-w-xl space-y-2 text-sm leading-relaxed text-fg-muted">
-                  {pkg.details.map((detail) => (
-                    <li key={detail} className="flex gap-3">
-                      <span aria-hidden="true" className="mt-2.5 h-px w-3 shrink-0 bg-fg-faint" />
-                      <span>{detail}</span>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            )}
-          </div>
-          <Link
-            href="/book"
-            aria-label={`Start a project: ${pkg.name}`}
-            className="justify-self-start rounded-full border border-fg/30 px-5 py-2.5 text-sm font-semibold tracking-wide transition-colors hover:border-fg hover:bg-fg hover:text-bg"
-          >
-            Start a Project
-          </Link>
-        </li>
-      ))}
-    </ul>
+          Start a Project
+        </Link>
+      </Magnetic>
+    </div>
   );
 }
 
-/* A service opens on one wide frame, then its packages. */
-function Chapter({
+function PackageSection({
   id,
+  number,
   title,
-  line,
-  src,
-  alt,
-  position = "",
-  packages,
+  tiers,
+  crossLink = true,
+  children,
 }: {
   id: string;
+  number: string;
   title: string;
-  line: string;
-  src: string;
-  alt: string;
-  position?: string;
-  packages: Package[];
+  tiers: Tier[];
+  crossLink?: boolean;
+  children?: React.ReactNode;
 }) {
   return (
-    <section id={id} className="scroll-mt-16">
-      <div className="relative flex aspect-[4/5] items-end overflow-hidden sm:aspect-video md:aspect-[2.39/1]">
-        <Image src={src} alt={alt} fill sizes="(min-width: 640px) 100vw, 200vw" quality={90} className={`object-cover ${position}`} />
-        <div className="absolute inset-0 bg-gradient-to-tr from-black/80 via-black/15 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-bg to-transparent" />
-        <div className="relative mx-auto w-full max-w-7xl px-6 pb-8 md:px-10 md:pb-12">
-          <h2 className="font-serif text-4xl font-bold sm:text-6xl">{title}</h2>
-          <p className="mt-3 max-w-md text-lg text-fg/85">{line}</p>
-        </div>
-      </div>
+    <section id={id} className="scroll-mt-24 py-14 first:pt-0">
       <Reveal>
-        <PackageRows packages={packages} />
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="font-serif text-lg text-fg-faint">{number}</span>
+          <h2 className="font-serif text-3xl font-bold sm:text-4xl">{title}</h2>
+        </div>
       </Reveal>
+
+      {children && (
+        <Reveal delay={80}>
+          <div className="mt-6">{children}</div>
+        </Reveal>
+      )}
+
+      <div className={`mt-8 grid gap-6 ${tiers.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
+        {tiers.map((tier, i) => (
+          <Reveal key={tier.name} delay={i * 100}>
+            <TierCard tier={tier} />
+          </Reveal>
+        ))}
+      </div>
+
+      {crossLink && (
+        <Link
+          href="#social-media"
+          className="mt-6 inline-block text-sm font-medium text-fg-muted hover:text-fg"
+        >
+          Or see social media video →
+        </Link>
+      )}
     </section>
   );
 }
@@ -174,118 +179,98 @@ export default function ServicesPage() {
     <>
       <JsonLd data={faqSchema(generalFaqs)} />
 
-      <section className="relative flex min-h-[80vh] items-end overflow-hidden">
-        <Image
-          src="/services/first-light.jpg"
-          alt="First light on a Utah mountain range, photographed from a drone"
-          fill
-          preload
-          sizes="(min-width: 640px) 100vw, 200vw"
-          quality={90}
-          className="object-cover object-[60%_70%]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/30" />
-        <div className="relative mx-auto w-full max-w-7xl px-6 pb-14 pt-40 md:px-10 md:pb-20">
-          <h1 className="max-w-4xl text-balance font-serif text-4xl font-bold leading-tight sm:text-6xl">
-            Drone Photography &amp; Video, Priced Up Front
-          </h1>
-          <p className="mt-5 max-w-lg text-lg text-fg/85">
-            Pick a starting point. You get a final quote before you commit to anything.
-          </p>
-          <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
-            {chapters.map((chapter) => (
-              <a
-                key={chapter.href}
-                href={chapter.href}
-                className="font-semibold underline decoration-fg/40 underline-offset-8 hover:decoration-fg"
+      <FilmHero
+        src="/videos/services-top.mp4"
+        poster="/videos/posters/services-top.jpg"
+        alt="First light on a mountain lake, filmed from a drone"
+        height="min-h-[78svh]"
+        shade="bg-[linear-gradient(to_top,var(--color-bg),transparent_45%),linear-gradient(to_bottom,rgb(0_0_0/0.45),transparent_25%),linear-gradient(to_right,rgb(0_0_0/0.65),rgb(0_0_0/0.4)_45%,transparent_85%)]"
+      >
+        <Eyebrow>Pricing</Eyebrow>
+        <h1 className="mt-4 max-w-4xl text-balance font-serif text-4xl font-bold leading-tight sm:text-6xl">
+          Drone Photography &amp; Video Services and Pricing
+        </h1>
+        <p className="mt-5 max-w-2xl text-lg text-fg/85">
+          Every project starts with a conversation. Pricing below reflects typical project scope.
+          Final quotes depend on your specific needs.
+        </p>
+      </FilmHero>
+
+      <div className="mx-auto max-w-7xl px-6 pb-20 pt-4 md:px-10 md:pb-28">
+        <Reveal delay={60}>
+          <nav aria-label="Services" className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {services.map((s) => (
+              <Link
+                key={s.slug}
+                href={`/services/${s.slug}`}
+                className="rounded-xl border border-border px-5 py-4 text-sm font-medium text-fg-muted transition-colors hover:border-fg/30 hover:text-fg"
               >
-                {chapter.label}
-              </a>
+                {s.name} →
+              </Link>
             ))}
           </nav>
-        </div>
-      </section>
+        </Reveal>
 
-      <div className="space-y-16 pt-16 md:space-y-24 md:pt-24">
-        <Chapter
-          id="aerial"
-          title="Aerial Photos"
-          line="Show the whole place in one look."
-          src="/services/lazy-river.jpg"
-          alt="A resort lazy river seen from straight above"
-          packages={aerial}
-        />
-        <Chapter
-          id="cinematic"
-          title="Cinematic Video"
-          line="Make people feel it before they get there."
-          src="/services/headlights.jpg"
-          alt="A truck throwing up desert dust at sunset with its headlights on"
-          position="object-[42%_50%] md:object-[50%_45%]"
-          packages={cinematic}
-        />
-        <section id="social-media" className="scroll-mt-24">
-          <div className="mx-auto max-w-7xl px-6 md:px-10">
+        <Reveal delay={100}>
+          <div className="mt-12">
+            <PackageComparison />
+          </div>
+        </Reveal>
+
+        <div className="mt-8 divide-y divide-border">
+          <PackageSection id="aerial" number="01" title="Aerial Photography" tiers={aerialTiers}>
+            <PhotoSlideshow />
+          </PackageSection>
+          <PackageSection id="cinematic" number="02" title="Cinematic Video" tiers={cinematicTiers}>
+            <FilmFrame
+              src="/videos/services-cinematic.mp4"
+              poster="/videos/posters/services-cinematic.jpg"
+              alt="A truck kicking up desert dust at sunset with its headlights on"
+            />
+          </PackageSection>
+          <PackageSection
+            id="social-media"
+            number="03"
+            title="Social Media Content"
+            tiers={socialTiers}
+            crossLink={false}
+          >
+            <VideoWall />
+          </PackageSection>
+        </div>
+
+        <Reveal>
+          <div className="mt-6 rounded-2xl border border-border bg-panel p-6 text-sm text-fg-muted">
+            <p>
+              <span className="font-semibold text-fg">Rush delivery</span> may be available within
+              48 hours for an additional 50%, subject to confirmation before booking.
+            </p>
+            <p className="mt-2">
+              <span className="font-semibold text-fg">Minimum project fee: $175.</span> Every
+              project — however small — involves travel, flight time, FAA-licensed piloting,
+              professional camera and drone equipment, and editing, so this covers the baseline
+              cost of doing it right.
+            </p>
+          </div>
+        </Reveal>
+
+        <div id="featured-project" className="mt-24 scroll-mt-16 border-t border-border pt-20">
+          <FeaturedProject />
+        </div>
+
+        <div className="mt-24">
+          <Reveal>
+            <Eyebrow>FAQ</Eyebrow>
+            <h2 className="mt-4 font-serif text-3xl font-bold sm:text-4xl">Common Questions</h2>
+          </Reveal>
+
+          <div className="mt-8">
             <Reveal>
-              <h2 className="font-serif text-4xl font-bold sm:text-6xl">Social Videos</h2>
-              <p className="mt-3 max-w-md text-lg text-fg-muted">Vertical clips, edited and ready to post.</p>
+              <Faq />
             </Reveal>
-            <div className="mt-8">
-              <VideoWall />
-            </div>
           </div>
-          <Reveal>
-            <PackageRows packages={social} />
-          </Reveal>
-        </section>
+        </div>
       </div>
-
-      <section className="mt-16 border-y border-border bg-panel md:mt-24">
-        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 sm:grid-cols-2 md:px-10">
-          <div>
-            <h2 className="font-serif text-2xl font-bold">Need it fast?</h2>
-            <p className="mt-2 max-w-md leading-relaxed text-fg-muted">
-              Rush delivery within 48 hours may be available for an extra 50%. We confirm it before you book.
-            </p>
-          </div>
-          <div>
-            <h2 className="font-serif text-2xl font-bold">Small job?</h2>
-            <p className="mt-2 max-w-md leading-relaxed text-fg-muted">
-              Projects start at $175, which covers travel, flight time and editing.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-6 py-20 md:px-10 md:py-28">
-        <Reveal>
-          <h2 className="font-serif text-4xl font-bold sm:text-5xl">See It for Your Business</h2>
-        </Reveal>
-        <ul className="mt-8 border-t border-border">
-          {services.map((service) => (
-            <li key={service.slug} className="border-b border-border">
-              <Link
-                href={`/services/${service.slug}`}
-                className="group flex items-baseline justify-between gap-6 py-6 font-serif text-xl font-bold sm:text-2xl"
-              >
-                <span className="underline-offset-8 group-hover:underline">{service.name}</span>
-                <span aria-hidden="true">&rarr;</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-6 pb-20 md:px-10 md:pb-28">
-        <Reveal>
-          <h2 className="font-serif text-4xl font-bold sm:text-5xl">Common Questions</h2>
-        </Reveal>
-        <div className="mt-8">
-          <Reveal>
-            <Faq />
-          </Reveal>
-        </div>
-      </section>
     </>
   );
 }
