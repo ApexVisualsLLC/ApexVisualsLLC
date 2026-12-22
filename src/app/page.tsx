@@ -5,7 +5,7 @@ import FilmHero from "@/components/FilmHero";
 import ServiceTiles from "@/components/ServiceTiles";
 import Reveal from "@/components/Reveal";
 import Eyebrow from "@/components/Eyebrow";
-import ProcessSteps from "@/components/ProcessSteps";
+import PictureSteps from "@/components/PictureSteps";
 import WhyApexVisuals from "@/components/WhyApexVisuals";
 import StatsBar from "@/components/StatsBar";
 import Testimonials from "@/components/Testimonials";
@@ -119,14 +119,13 @@ export default function HomePage() {
       <section className="border-t border-border bg-panel">
         <div className="mx-auto max-w-7xl px-6 py-20 md:px-10 md:py-28">
           <Reveal>
-            <Eyebrow>How It Works</Eyebrow>
-            <h2 className="mt-4 font-serif text-3xl font-bold sm:text-4xl">
-              From Booking to Delivery
+            <h2 className="font-serif text-4xl font-bold sm:text-5xl">
+              From Idea to Finished Film
             </h2>
           </Reveal>
 
           <div className="mt-12">
-            <ProcessSteps />
+            <PictureSteps />
           </div>
         </div>
       </section>
@@ -134,8 +133,7 @@ export default function HomePage() {
       <section className="border-t border-border">
         <div className="mx-auto max-w-7xl px-6 py-20 md:px-10 md:py-28">
           <Reveal>
-            <Eyebrow>Example Projects</Eyebrow>
-            <h2 className="mt-4 font-serif text-3xl font-bold sm:text-4xl">What It Costs</h2>
+            <h2 className="font-serif text-4xl font-bold sm:text-5xl">What It Costs</h2>
           </Reveal>
           <div className="mt-10">
             <ExampleProjects />
