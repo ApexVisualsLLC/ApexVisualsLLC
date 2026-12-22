@@ -25,7 +25,7 @@ export default function HomePage() {
   return (
     <>
       <FilmHero
-        src="/videos/home-reel.mp4"
+        src="/videos/home-reel-2.mp4"
         poster="/gallery/home-opening.jpg"
         alt="Karts racing along a guardrail in the last light of the day, filmed by Apex Visuals"
       >
@@ -168,7 +168,7 @@ export default function HomePage() {
 
       <section className="relative flex min-h-[80vh] items-center overflow-hidden" aria-labelledby="start">
         <Image
-          src="/gallery/ridge-clouds.jpg"
+          src="/gallery/ridge-lake.jpg"
           alt=""
           fill
           sizes="100vw"
