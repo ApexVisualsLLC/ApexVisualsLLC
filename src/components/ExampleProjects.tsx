@@ -18,7 +18,7 @@ export default function ExampleProjects() {
             className="group grid items-center gap-x-10 gap-y-2 border-t border-border py-8 transition-opacity hover:opacity-80 md:grid-cols-[16rem_1fr_auto]"
           >
             <span className="font-serif text-5xl font-bold sm:text-6xl">
-              <span className="mr-2 align-middle font-sans text-sm font-medium text-fg-muted">From</span>
+              <span className="mr-2 align-middle font-sans text-sm font-medium text-fg-muted">Starting at</span>
               {example.price}
             </span>
             <span>

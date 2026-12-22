@@ -39,7 +39,7 @@ export const services: ServiceContent[] = [
     serviceType: "Real estate aerial photography",
     title: "Real Estate Drone Photography in Provo & Utah County | Apex Visuals",
     description:
-      "Aerial listing photos from $175 and photo + video bundles for $300, delivered in 5-7 business days. FAA Part 107 certified drone pilot serving Provo, Orem, Lehi and Utah County.",
+      "Aerial listing photos from $175 and photo + video bundles from $300, delivered in 5-7 business days. FAA Part 107 certified drone pilot serving Provo, Orem, Lehi and Utah County.",
     eyebrow: "Real Estate",
     h1: "Real Estate Drone Photography in Utah County",
     intro:
@@ -64,13 +64,13 @@ export const services: ServiceContent[] = [
     packages: [
       {
         name: "Aerial Photos",
-        price: "From $175",
+        price: "Starting at $175",
         priceValue: 175,
         items: ["Up to 15 edited aerial photos", "Delivered within 5 business days"],
       },
       {
         name: "Photos + Aerial Video Bundle",
-        price: "$300",
+        price: "Starting at $300",
         priceValue: 300,
         items: [
           "Up to 15 edited aerial photos",
@@ -200,13 +200,13 @@ export const services: ServiceContent[] = [
     packages: [
       {
         name: "Essential",
-        price: "From $400",
+        price: "Starting at $400",
         priceValue: 400,
         items: ["Up to 2 hours of shooting", "Drone and ground footage", "60-90 second edited video with music", "Delivered within 7 business days"],
       },
       {
         name: "Premium",
-        price: "From $650",
+        price: "Starting at $650",
         priceValue: 650,
         items: ["Up to 4 hours of shooting", "Full cinematic production with drone and Sony A7 IV", "2-3 minute produced video, color graded", "Delivered within 7 business days"],
       },
@@ -308,7 +308,7 @@ export const services: ServiceContent[] = [
       },
       {
         name: "Promotional Video",
-        price: "From $400",
+        price: "Starting at $400",
         priceValue: 400,
         items: ["Drone and ground footage edited into a promotional video"],
       },

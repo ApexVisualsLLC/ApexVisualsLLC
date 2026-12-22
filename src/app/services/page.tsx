@@ -18,7 +18,7 @@ import { faqSchema } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Drone Photography Pricing in Utah County, From $175 | Apex Visuals",
   description:
-    "Drone photography from $175, photo + video bundles for $300, cinematic video from $400 and social media video by quote. Serving Provo and Utah County.",
+    "Drone photography from $175, photo + video bundles from $300, cinematic video from $400 and social media video by quote. Serving Provo and Utah County.",
   path: "/services",
 });
 
@@ -41,7 +41,7 @@ const aerialTiers: Tier[] = [
   },
   {
     name: "Photos + Aerial Video Bundle",
-    price: "$300",
+    price: "Starting at $300",
     description: "Edited aerial photos and a short aerial highlight video from a single visit.",
     features: [
       "Up to 15 edited aerial photos",

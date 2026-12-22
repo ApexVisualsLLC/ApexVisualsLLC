@@ -34,7 +34,7 @@ const tiles: Tile[] = [
 const rows = [
   {
     title: "Real estate aerials",
-    body: "Listing photos from $175, photos and video for $300.",
+    body: "Listing photos from $175, photos and video from $300.",
     href: "/services/real-estate-drone-photography",
   },
   {

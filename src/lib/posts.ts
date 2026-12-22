@@ -25,7 +25,7 @@ export const posts: Post[] = [
     sections: [
       {
         paragraphs: [
-          "Short answer: at Apex Visuals, aerial listing photos start at $175 for up to 15 edited photos, and the Photos + Aerial Video Bundle is $300 for up to 15 photos plus a 30-second aerial video. Across Utah, real estate media marketplaces list basic drone photo packages starting at roughly $75 to $200, with video costing more.",
+          "Short answer: at Apex Visuals, aerial listing photos start at $175 for up to 15 edited photos, and the Photos + Aerial Video Bundle starts at $300 for up to 15 photos plus a 30-second aerial video. Across Utah, real estate media marketplaces list basic drone photo packages starting at roughly $75 to $200, with video costing more.",
           "The number on the price list matters less than what is in the package. Here is what to look at when you compare quotes.",
         ],
       },

@@ -55,7 +55,7 @@ export const pricingFaqs: FaqItem[] = [
   {
     question: "How much does real estate drone photography cost in Utah County?",
     answer:
-      "At Apex Visuals, aerial listing photos start at $175 for up to 15 edited aerial photos, and the Photos + Aerial Video Bundle is $300 for up to 15 photos plus a 30-second aerial video. Larger properties, multiple locations and custom coverage are quoted individually.",
+      "At Apex Visuals, aerial listing photos start at $175 for up to 15 edited aerial photos, and the Photos + Aerial Video Bundle starts at $300 for up to 15 photos plus a 30-second aerial video. Larger properties, multiple locations and custom coverage are quoted individually.",
   },
   {
     question: "Do you charge by the hour or by the project?",
