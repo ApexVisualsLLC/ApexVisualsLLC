@@ -16,7 +16,7 @@ import { faqSchema } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Drone Photography Pricing in Utah County, From $175 | Apex Visuals",
   description:
-    "Drone photography from $175, photo + video bundles for $300, cinematic video from $400 and monthly social media content from $350. Serving Provo and Utah County.",
+    "Drone photography from $175, photo + video bundles for $300, cinematic video from $400 and social media video by quote. Serving Provo and Utah County.",
   path: "/services",
 });
 
@@ -76,30 +76,23 @@ const cinematicTiers: Tier[] = [
   },
 ];
 
-const retainerTiers: Tier[] = [
+const socialTiers: Tier[] = [
   {
-    name: "Starter Retainer",
-    price: "Starting at $350/month",
-    description: "One shoot per month, 4-6 edited short form videos, delivered ready to post.",
-  },
-  {
-    name: "Growth Retainer",
-    price: "Starting at $550/month",
-    description: "Two shoots per month, 8-12 edited short form videos plus photo stills, caption and hashtag strategy included.",
-  },
-  {
-    name: "Custom",
+    name: "Social Video Shoot",
     price: "Let's Talk",
-    description: "Higher volume, multiple platforms, specific campaigns. Contact for quote.",
+    description: "One shoot at your location, edited into vertical videos that are ready to post. We agree on the number of videos before you book.",
+  },
+  {
+    name: "Add to Another Shoot",
+    price: "Let's Talk",
+    description: "Add vertical social clips to an aerial or cinematic shoot. Contact for quote.",
   },
 ];
 
-function TierCard({ tier, highlighted = false }: { tier: Tier; highlighted?: boolean }) {
+function TierCard({ tier }: { tier: Tier }) {
   return (
     <div
-      className={`flex h-full flex-col rounded-2xl border p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(0,0,0,0.35)] ${
-        highlighted ? "border-fg/40 bg-panel" : "border-border hover:border-fg/30"
-      }`}
+      className="flex h-full flex-col rounded-2xl border p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(0,0,0,0.35)] border-border hover:border-fg/30"
     >
       <h3 className="font-serif text-xl font-bold">{tier.name}</h3>
       <p className="mt-2 text-lg font-semibold text-fg">{tier.price}</p>
@@ -134,8 +127,6 @@ function PackageSection({
   number,
   title,
   tiers,
-  highlighted = false,
-  badge,
   crossLink = true,
   children,
 }: {
@@ -143,8 +134,6 @@ function PackageSection({
   number: string;
   title: string;
   tiers: Tier[];
-  highlighted?: boolean;
-  badge?: string;
   crossLink?: boolean;
   children?: React.ReactNode;
 }) {
@@ -154,11 +143,6 @@ function PackageSection({
         <div className="flex flex-wrap items-center gap-3">
           <span className="font-serif text-lg text-fg-faint">{number}</span>
           <h2 className="font-serif text-3xl font-bold sm:text-4xl">{title}</h2>
-          {badge && (
-            <span className="rounded-full bg-fg px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-bg">
-              {badge}
-            </span>
-          )}
         </div>
       </Reveal>
 
@@ -168,10 +152,10 @@ function PackageSection({
         </Reveal>
       )}
 
-      <div className="mt-8 grid gap-6 md:grid-cols-3">
+      <div className={`mt-8 grid gap-6 ${tiers.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
         {tiers.map((tier, i) => (
           <Reveal key={tier.name} delay={i * 100}>
-            <TierCard tier={tier} highlighted={highlighted} />
+            <TierCard tier={tier} />
           </Reveal>
         ))}
       </div>
@@ -181,7 +165,7 @@ function PackageSection({
           href="#social-media"
           className="mt-6 inline-block text-sm font-medium text-fg-muted hover:text-fg"
         >
-          Or explore our monthly retainer packages →
+          Or see social media video →
         </Link>
       )}
     </section>
@@ -230,9 +214,7 @@ export default function ServicesPage() {
           id="social-media"
           number="03"
           title="Social Media Content"
-          tiers={retainerTiers}
-          highlighted
-          badge="Most Popular"
+          tiers={socialTiers}
           crossLink={false}
         >
           <VideoWall />

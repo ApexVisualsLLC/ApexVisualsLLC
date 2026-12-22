@@ -85,7 +85,7 @@ export const services: ServiceContent[] = [
         name: "Custom",
         price: "Quoted per project",
         priceValue: null,
-        items: ["Large estates, ranches and multi-parcel land", "Twilight, FPV and ground video add-ons"],
+        items: ["Large estates, ranches and multi-parcel land", "Twilight and ground video add-ons"],
       },
     ],
     process: [
@@ -94,7 +94,7 @@ export const services: ServiceContent[] = [
       { title: "Preview and pay", text: "You review watermarked previews, pay the balance, and full-resolution files unlock right away." },
     ],
     faqs: [pricingFaqs[0], deliverableFaqs[0], flightFaqs[1], flightFaqs[5], deliverableFaqs[2]],
-    related: ["construction-progress", "fpv-fly-throughs"],
+    related: ["construction-progress", "brand-films"],
   },
   {
     slug: "construction-progress",
@@ -102,26 +102,26 @@ export const services: ServiceContent[] = [
     serviceType: "Construction progress drone photography",
     title: "Construction Progress Drone Photos & Video in Utah County | Apex Visuals",
     description:
-      "Recurring drone flyovers for home builders, developers and general contractors in Utah County: progress photos from the same angles every visit and marketing-ready highlight reels.",
+      "Construction progress drone photos and video for home builders, developers and general contractors in Utah County, with matching angles from one visit to the next.",
     eyebrow: "Construction",
     h1: "Construction Progress Drone Photos & Video",
     intro:
-      "Utah County is building fast: Saratoga Springs and Eagle Mountain were Utah's two fastest-growing cities over 20,000 people in 2024-25. Apex Visuals documents projects from the air on a set schedule, so builders and developers get consistent progress photos for owners and lenders, and marketing content their sales teams can post while homes are still going up.",
+      "Utah County is building fast: Saratoga Springs and Eagle Mountain were Utah's two fastest-growing cities over 20,000 people in 2024-25. Apex Visuals documents projects from the air at the stages you choose, so builders and developers get consistent progress photos for owners and lenders, and marketing content their sales teams can post while homes are still going up.",
     heroImage: {
       src: "/jellystone/aerial-waterpark-topdown.jpg",
       alt: "Top-down drone photo of a finished property, laid out like a site plan, photographed by Apex Visuals",
     },
     whoFor: [
       "Home builders selling new communities in Lehi, Saratoga Springs, Eagle Mountain and Vineyard",
-      "Developers and owners who want monthly visual updates",
+      "Developers and owners who want visual updates as the build moves along",
       "General contractors documenting milestones",
       "Marketing teams that need fresh construction content for social media",
     ],
     included: [
-      "Flights on a weekly, biweekly or monthly schedule",
+      "Visits booked one at a time, at the stages you want documented",
       "The same angles and heights every visit, so progress is easy to compare",
       "Edited progress photos delivered after every visit",
-      "Optional monthly highlight reel built from the same visits",
+      "Optional highlight video built from the same visits",
       "Files organized by date for easy sharing with owners and lenders",
     ],
     packages: [
@@ -132,28 +132,28 @@ export const services: ServiceContent[] = [
         items: ["One visit at a milestone such as groundbreaking, framing or completion", "Edited photos, optional short video"],
       },
       {
-        name: "Monthly Progress Plan",
+        name: "Repeat Visits",
         price: "Quoted per project",
         priceValue: null,
-        items: ["Recurring visits on your schedule", "Consistent angles for side-by-side comparison", "Edited stills after every visit"],
+        items: ["Each return visit booked when you need it", "Consistent angles for side-by-side comparison", "Edited stills after every visit"],
       },
       {
-        name: "Progress + Marketing Reel",
+        name: "Progress + Highlight Video",
         price: "Quoted per project",
         priceValue: null,
-        items: ["Everything in the monthly plan", "A monthly cinematic highlight reel for sales and social media"],
+        items: ["Progress photos from your visits", "An edited highlight video for sales and social media"],
       },
     ],
     process: [
-      { title: "Walk the plan", text: "Share the site address, the build timeline and who the content is for. We map out angles and a visit schedule." },
+      { title: "Walk the plan", text: "Share the site address, the build timeline and who the content is for. We map out the angles and the first visit." },
       { title: "Repeat flights", text: "Each visit is flown from the same positions so every set of photos lines up with the last." },
-      { title: "Deliver every visit", text: "Edited stills arrive after each flight, and the monthly reel arrives at the end of the month." },
+      { title: "Deliver every visit", text: "Edited stills arrive after each flight. A highlight video can be added once there is enough footage." },
     ],
     faqs: [
       {
         question: "How often should construction progress be photographed?",
         answer:
-          "Monthly works for most residential projects. Fast-moving or high-visibility projects often use biweekly or weekly visits, especially when the photos are also used for marketing.",
+          "It depends on the build. Many projects are photographed at milestones such as groundbreaking, framing and completion, with extra visits when things move fast. Each visit is booked separately, so you only pay for the ones you need.",
       },
       {
         question: "Do you shoot from the same angles every visit?",
@@ -168,63 +168,6 @@ export const services: ServiceContent[] = [
       flightFaqs[1],
     ],
     related: ["real-estate-drone-photography", "brand-films"],
-  },
-  {
-    slug: "fpv-fly-throughs",
-    name: "FPV Drone Fly-Throughs",
-    serviceType: "FPV drone video",
-    title: "FPV Drone Fly-Through Video in Utah County | Apex Visuals",
-    description:
-      "One-take FPV drone fly-throughs of homes, resorts, venues and businesses in Provo and Utah County. Glide from outside, through the front door and through the space in one continuous shot.",
-    eyebrow: "FPV",
-    h1: "FPV Drone Fly-Through Video",
-    intro:
-      "An FPV fly-through starts outside, sweeps through the front door and carries the viewer through a home, venue or business in one continuous shot. It is the closest thing to walking someone through in person, and it stops people mid-scroll on Instagram and TikTok.",
-    heroImage: {
-      src: "/desert-road.jpg",
-      alt: "Drone photo looking straight down at a car on a dirt road through the desert",
-    },
-    whoFor: [
-      "Luxury and unique listings that deserve more than a slideshow",
-      "Resorts, campgrounds and event venues",
-      "Gyms, restaurants, shops and offices showing off their space",
-      "Brands that want a one-take social video",
-    ],
-    included: [
-      "Shot planning: the route through the space, start and end points",
-      "Flown with small, ducted drones designed for indoor and close-quarters flying",
-      "An edited fly-through with music, horizontal or vertical",
-      "Optional pairing with regular aerial photos or a brand film",
-    ],
-    packages: [
-      {
-        name: "FPV Fly-Through",
-        price: "Quoted per project",
-        priceValue: null,
-        items: ["One continuous route through your property or space", "Edited video, horizontal or vertical"],
-      },
-      {
-        name: "FPV + Aerial Photos",
-        price: "Quoted per project",
-        priceValue: null,
-        items: ["FPV fly-through plus edited aerial photos from the same visit"],
-      },
-    ],
-    process: [
-      { title: "Plan the route", text: "We walk the space with you (or by video call) and plan a route that shows it off." },
-      { title: "Clear and fly", text: "The space is cleared of people and pets, then the route is flown several times to get the cleanest take." },
-      { title: "Edit and deliver", text: "The best take is edited with music and delivered in the format you need." },
-    ],
-    faqs: [
-      deliverableFaqs[3],
-      {
-        question: "Is an indoor FPV flight safe for my home or business?",
-        answer:
-          "FPV fly-throughs use small, lightweight drones with guards around the propellers, flown along a planned route through a cleared space. Fragile items near the route are moved beforehand.",
-      },
-      flightFaqs[5],
-    ],
-    related: ["real-estate-drone-photography", "social-media-content"],
   },
   {
     slug: "brand-films",
@@ -287,11 +230,11 @@ export const services: ServiceContent[] = [
     serviceType: "Short-form social media video production",
     title: "Social Media Video Content for Utah County Businesses | Apex Visuals",
     description:
-      "Monthly short-form video for Instagram Reels, TikTok and YouTube Shorts, from $350 per month. Filmed and edited in Provo for businesses across Utah County.",
+      "Short-form vertical video for Instagram Reels, TikTok and YouTube Shorts, quoted per project. Filmed and edited in Provo for businesses across Utah County.",
     eyebrow: "Social Media",
-    h1: "Monthly Social Media Video for Local Businesses",
+    h1: "Social Media Video for Local Businesses",
     intro:
-      "Posting consistently is what grows a business account, and it is the part most owners don't have time for. Apex Visuals shoots once or twice a month and delivers a batch of edited, ready-to-post vertical videos for Reels, TikTok and Shorts.",
+      "Good short-form video takes time most owners don't have. Apex Visuals films your business and delivers edited, ready-to-post vertical videos for Reels, TikTok and Shorts. Each project is quoted on its own, with no monthly commitment.",
     heroImage: {
       src: "/about-hero-arch.jpg",
       alt: "Person standing on top of a small rock arch at sunset, photographed by Apex Visuals",
@@ -299,41 +242,35 @@ export const services: ServiceContent[] = [
     whoFor: [
       "Restaurants, salons, barbershops, gyms and shops",
       "Resorts and attractions that need fresh seasonal content",
-      "Businesses that want to post consistently without filming themselves",
+      "Businesses that want ready-to-post videos without filming themselves",
     ],
     included: [
-      "Monthly content planning",
-      "One or two shoots per month",
+      "A shot plan agreed before the shoot",
+      "Filming at your location",
       "Edited vertical videos, ready to post",
       "Aerial shots included where they help",
     ],
     packages: [
       {
-        name: "Starter Retainer",
-        price: "From $350/month",
-        priceValue: 350,
-        items: ["One shoot per month", "4-6 edited short-form videos"],
-      },
-      {
-        name: "Growth Retainer",
-        price: "From $550/month",
-        priceValue: 550,
-        items: ["Two shoots per month", "8-12 edited short-form videos plus photo stills", "Caption and hashtag strategy"],
-      },
-      {
-        name: "Custom",
+        name: "Social Video Shoot",
         price: "Quoted per project",
         priceValue: null,
-        items: ["Higher volume, multiple platforms or a specific campaign"],
+        items: ["One shoot at your location", "Edited vertical videos, ready to post", "Number of videos agreed before you book"],
+      },
+      {
+        name: "Add to Another Shoot",
+        price: "Quoted per project",
+        priceValue: null,
+        items: ["Vertical social clips added to an aerial or brand film shoot"],
       },
     ],
     process: [
-      { title: "Plan the month", text: "We agree on the videos for the month around your offers, events and season." },
-      { title: "Shoot", text: "One or two efficient shoots capture everything for the month." },
+      { title: "Plan the videos", text: "We agree on the videos around your offers, events and season." },
+      { title: "Shoot", text: "One efficient shoot captures everything on the plan." },
       { title: "Deliver ready to post", text: "Edited vertical videos arrive ready to schedule." },
     ],
     faqs: [generalFaqs[6], deliverableFaqs[1], generalFaqs[3]],
-    related: ["brand-films", "fpv-fly-throughs"],
+    related: ["brand-films", "resorts-and-campgrounds"],
   },
   {
     slug: "resorts-and-campgrounds",
@@ -345,7 +282,7 @@ export const services: ServiceContent[] = [
     eyebrow: "Resorts & Campgrounds",
     h1: "Resort & Campground Photography and Video",
     intro:
-      "Guests book a stay when they can picture themselves there. Apex Visuals created aerial photography, guest-experience photos and promotional video for Jellystone Zion and drone content for Glampers RV, both in St. George, and brings the same approach to resorts, campgrounds, RV parks and attractions across Utah.",
+      "Guests book a stay when they can picture themselves there. Apex Visuals created aerial photography, guest-experience photos and promotional video for Jellystone Zion and short social media videos for Glampers RV, both in St. George, and brings the same approach to resorts, campgrounds, RV parks and attractions across Utah.",
     heroImage: {
       src: "/jellystone/aerial-lazy-river.jpg",
       alt: "Aerial photo of the lazy river and slide tower at Jellystone Zion, photographed by Apex Visuals",
@@ -373,12 +310,6 @@ export const services: ServiceContent[] = [
         price: "From $400",
         priceValue: 400,
         items: ["Drone and ground footage edited into a promotional video"],
-      },
-      {
-        name: "Season Content Plan",
-        price: "From $350/month",
-        priceValue: 350,
-        items: ["Recurring shoots and social videos through your busy season"],
       },
     ],
     process: [

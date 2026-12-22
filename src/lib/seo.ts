@@ -53,7 +53,7 @@ export function businessSchema() {
     name: site.name,
     alternateName: site.shortName,
     description:
-      "FAA Part 107 certified drone photography and cinematic video company in Provo, Utah. Real estate aerial photography, construction progress photos and video, FPV fly-throughs, brand films and monthly social media content across Utah County.",
+      "FAA Part 107 certified drone photography and cinematic video company in Provo, Utah. Real estate aerial photography, construction progress photos and video, brand films and social media video across Utah County.",
     url: site.url,
     logo: absoluteUrl("/logo-full-white.png"),
     image: [absoluteUrl("/hero-timp-sunset.jpg"), absoluteUrl("/logo-full-white.png")],
@@ -82,7 +82,6 @@ export function businessSchema() {
       "Aerial videography",
       "Real estate photography",
       "Construction progress documentation",
-      "FPV drone video",
       "Cinematic brand video",
       "Short-form social media video",
     ],
@@ -99,9 +98,8 @@ export function businessSchema() {
         offer("Real estate aerial photography", 175, "/services/real-estate-drone-photography"),
         offer("Aerial photos + video bundle", 300, "/services/real-estate-drone-photography"),
         offer("Cinematic brand video", 400, "/services/brand-films"),
-        offer("Monthly social media content", 350, "/services/social-media-content"),
+        offer("Social media video", null, "/services/social-media-content"),
         offer("Construction progress photos and video", null, "/services/construction-progress"),
-        offer("FPV drone fly-through video", null, "/services/fpv-fly-throughs"),
       ],
     },
   };

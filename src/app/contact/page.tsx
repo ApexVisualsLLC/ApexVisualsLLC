@@ -29,7 +29,7 @@ const quoteSteps = [
 export const metadata = pageMetadata({
   title: "Get a Drone Photography Quote in Provo & Utah County | Apex Visuals",
   description:
-    "Request a quote for drone photography, aerial video, FPV fly-throughs or social media content in Provo and Utah County. Replies within 24 hours.",
+    "Request a quote for drone photography, aerial video or social media content in Provo and Utah County. Replies within 24 hours.",
   path: "/contact",
 });
 

@@ -35,11 +35,6 @@ export const generalFaqs: FaqItem[] = [
       "Yes, every project has a $175 minimum. Even a small shoot involves travel, flight time, licensed piloting, professional drone and camera equipment, and editing.",
   },
   {
-    question: "Do you offer monthly retainers?",
-    answer:
-      "Yes. Monthly content partnerships start at $350 per month for one shoot and 4-6 short-form videos, and $550 per month for two shoots and 8-12 videos plus photo stills.",
-  },
-  {
     question: "How do I book and pay?",
     answer:
       "Request a project through the online booking form. Once the project is accepted and priced, a 50% deposit locks in the shoot date. The remaining 50% is due when your watermarked preview gallery is ready, and full-quality files unlock as soon as it is paid.",
@@ -61,11 +56,6 @@ export const pricingFaqs: FaqItem[] = [
     question: "Is there a travel fee?",
     answer:
       "For projects farther from Provo, any travel cost is included in your quote, so you see the full price before you book.",
-  },
-  {
-    question: "Do you offer discounts for repeat or monthly work?",
-    answer:
-      "Ongoing work for brokerages, builders and businesses can be set up as a monthly plan. Ask for a recurring quote and describe how often you need shoots.",
   },
 ];
 
@@ -98,7 +88,7 @@ export const flightFaqs: FaqItem[] = [
   {
     question: "Do I need to be there during the shoot?",
     answer:
-      "Not usually. For exterior aerials you only need to confirm access and any gate codes. For interior or FPV fly-throughs, someone needs to let the crew in and make sure the space is clear of people and pets.",
+      "Not usually. For exterior aerials you only need to confirm access and any gate codes. For interior filming, someone needs to let us in.",
   },
 ];
 
@@ -111,17 +101,12 @@ export const deliverableFaqs: FaqItem[] = [
   {
     question: "Do I get vertical video for Reels and TikTok?",
     answer:
-      "Yes. Choose horizontal or vertical when you book; packages include one format, and extra formats can be quoted. Monthly social media content is delivered vertical and ready to post.",
+      "Yes. Choose horizontal or vertical when you book; packages include one format, and extra formats can be quoted. Social media videos are delivered vertical and ready to post.",
   },
   {
     question: "Can a builder or stager use my listing photos?",
     answer:
       "Usage rights cover your own marketing. If another party, such as the builder or stager, wants to use the photos, ask first and Apex Visuals will set up their use.",
-  },
-  {
-    question: "What is an FPV fly-through?",
-    answer:
-      "FPV (first-person view) drones are small, agile drones flown with goggles. They can glide through doorways, down hallways and around a property in one continuous shot, which a standard camera drone cannot do.",
   },
 ];
 

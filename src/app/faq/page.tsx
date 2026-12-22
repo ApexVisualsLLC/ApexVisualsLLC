@@ -9,7 +9,7 @@ import { pageMetadata, faqSchema, breadcrumbSchema } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Drone Photography FAQ: Pricing, Airspace & Delivery | Apex Visuals Utah",
   description:
-    "Answers about drone photography in Provo and Utah County: prices, flying near Provo Airport and BYU, weather, delivery times, usage rights and FPV fly-throughs.",
+    "Answers about drone photography in Provo and Utah County: prices, flying near Provo Airport and BYU, weather, delivery times and usage rights.",
   path: "/faq",
 });
 

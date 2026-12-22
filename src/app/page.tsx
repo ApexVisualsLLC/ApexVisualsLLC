@@ -18,7 +18,7 @@ import FeaturedProject from "@/components/FeaturedProject";
 export const metadata = pageMetadata({
   title: "Drone Photography & Video in Provo, Utah | Apex Visuals LLC",
   description:
-    "FAA Part 107 certified drone photography and cinematic video in Provo and Utah County. Real estate aerials from $175, construction progress, FPV fly-throughs, brand films and social content.",
+    "FAA Part 107 certified drone photography and cinematic video in Provo and Utah County. Real estate aerials from $175, construction progress, brand films and social content.",
   path: "/",
 });
 
@@ -30,24 +30,18 @@ const services = [
   },
   {
     title: "Construction Progress",
-    description: "Recurring flyovers from the same angles for builders, developers and contractors.",
+    description: "Aerial progress photos and video for builders, developers and contractors.",
     href: "/services/construction-progress",
   },
   {
     title: "Social Media Content",
-    description: "Short-form Reels, TikToks, and monthly retainers — ready to post, every month.",
+    description: "Short-form vertical videos for Reels, TikTok and Shorts, edited and ready to post.",
     href: "/services/social-media-content",
-    badge: "Most Popular",
   },
   {
     title: "Cinematic Brand Films",
     description: "Drone and ground footage combined into a produced, story-driven brand film.",
     href: "/services/brand-films",
-  },
-  {
-    title: "FPV Fly-Throughs",
-    description: "One continuous shot that flies from outside, through the door and through your space.",
-    href: "/services/fpv-fly-throughs",
   },
   {
     title: "Resorts & Campgrounds",
@@ -83,7 +77,7 @@ export default function HomePage() {
             We See What Others Miss.
           </p>
           <p className="mx-auto mt-6 max-w-2xl text-base text-fg-muted sm:text-lg">
-            Drone photography, cinematic video and recurring social media content for businesses
+            Drone photography, cinematic video and social media content for businesses
             in Provo, Orem, Lehi and Utah County. Work directly with Russell Bowden, an FAA
             Part 107 certified drone pilot, from planning through final delivery.
           </p>
@@ -112,17 +106,8 @@ export default function HomePage() {
             <Reveal key={service.title} delay={(i % 3) * 100}>
               <Link
                 href={service.href}
-                className={`group relative flex h-full flex-col justify-between rounded-2xl border p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(0,0,0,0.35)] ${
-                  service.badge
-                    ? "border-fg/40 bg-panel"
-                    : "border-border hover:border-fg/30"
-                }`}
+                className="group relative flex h-full flex-col justify-between rounded-2xl border p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(0,0,0,0.35)] border-border hover:border-fg/30"
               >
-                {service.badge && (
-                  <span className="absolute -top-3 left-8 rounded-full bg-fg px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-bg">
-                    {service.badge}
-                  </span>
-                )}
                 <div>
                   <h3 className="font-serif text-2xl font-bold">{service.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-fg-muted">
@@ -216,7 +201,7 @@ export default function HomePage() {
       </section>
 
       <p className="border-t border-border py-8 text-center text-sm text-fg-muted">
-        Serving Utah businesses with monthly content partnerships.
+        Serving businesses across Provo and Utah County.
       </p>
 
       <section className="border-t border-border bg-panel">

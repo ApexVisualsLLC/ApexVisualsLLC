@@ -6,19 +6,19 @@ const rows = [
     label: "Starting At",
     aerial: "$175",
     cinematic: "$400",
-    social: "$350/mo",
+    social: "Custom quote",
   },
   {
     label: "Turnaround",
     aerial: "5 business days (7 with the video bundle)",
     cinematic: "7 business days",
-    social: "Ongoing monthly",
+    social: "Set in your quote",
   },
   {
     label: "Best For",
     aerial: "Real estate & property listings",
     cinematic: "Brand films & event coverage",
-    social: "Consistent content & social growth",
+    social: "Reels, TikTok & Shorts",
   },
 ];
 
@@ -38,12 +38,7 @@ export default function PackageComparison() {
               <span className="font-serif text-lg font-bold text-fg">Cinematic Video</span>
             </th>
             <th scope="col" className="px-4 py-4 align-bottom">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="font-serif text-lg font-bold text-fg">Social Media Content</span>
-                <span className="rounded-full bg-fg px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-bg">
-                  Popular
-                </span>
-              </div>
+              <span className="font-serif text-lg font-bold text-fg">Social Media Content</span>
             </th>
           </tr>
         </thead>

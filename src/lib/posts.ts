@@ -118,7 +118,7 @@ export const posts: Post[] = [
       {
         paragraphs: [
           "Utah County is growing quickly. Saratoga Springs and Eagle Mountain were Utah's two fastest-growing cities over 20,000 people in 2024-25, and Lehi has been in the state's top 10 every year this decade. For builders and developers, that means more projects to document and more competition to sell.",
-          "Recurring drone flights cover both jobs at once.",
+          "Repeat drone flights cover both jobs at once.",
         ],
       },
       {

@@ -216,7 +216,7 @@ export default function JellystoneZionPage() {
           </h2>
           <p className="mt-4 max-w-2xl leading-relaxed text-fg-muted">
             Resorts, campgrounds and water parks can book a single shoot &mdash; aerial photos, a
-            promotional video, or both &mdash; or talk through recurring content. Tell Russell what
+            promotional video, or both. Tell Russell what
             you have in mind and he will confirm the scope before anything is scheduled.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -230,10 +230,10 @@ export default function JellystoneZionPage() {
             </Magnetic>
             <Magnetic>
               <Link
-                href="/services#social-media"
+                href="/services/resorts-and-campgrounds"
                 className="inline-block rounded-full border border-fg/30 px-6 py-3 text-sm font-semibold tracking-wide transition-colors hover:border-fg hover:bg-fg hover:text-bg"
               >
-                See recurring content options
+                See resort and campground services
               </Link>
             </Magnetic>
           </div>

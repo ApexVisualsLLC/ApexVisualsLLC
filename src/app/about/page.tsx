@@ -18,8 +18,8 @@ const lede = "I'm Russell — the founder of Apex Visuals and the person behind 
 const bio = [
   "I grew up in Maui, Hawaii, and started filming because I couldn't stop noticing things other people walked right past. A canyon nobody had mapped. A waterfall tucked inside a jungle most tourists never find. A desert road that looked completely different from 400 feet in the air. I bought a drone, then a cinema camera, then another drone — and over four years, it grew from a passion into a business.",
   "I moved from Maui to St. George, Utah, where I filmed red rock canyons and desert roads, and then to Provo, where I'm studying Information Systems full time at BYU. I hold an FAA Part 107 commercial drone license and shoot with only the gear each project actually calls for.",
-  "In St. George I created aerial photography, guest-experience photos and promotional videos for Jellystone Zion, and drone content for Glampers RV. Now I bring that experience to businesses, real estate agents and home builders across Utah County, from Provo and Orem to Lehi, Saratoga Springs and Spanish Fork.",
-  "I work with a select number of businesses on a monthly basis to keep their content fresh and their brand visible. My work has taken me from the jungles of Maui to the red rock canyons of Southern Utah — and I bring that same obsessive attention to detail to every client project.",
+  "In St. George I created aerial photography, guest-experience photos and promotional videos for Jellystone Zion, and short social media videos for Glampers RV. Now I bring that experience to businesses, real estate agents and home builders across Utah County, from Provo and Orem to Lehi, Saratoga Springs and Spanish Fork.",
+  "My work has taken me from the jungles of Maui to the red rock canyons of Southern Utah — and I bring that same obsessive attention to detail to every client project.",
   "If you're looking for someone who actually cares about the shot — not just the deliverable — let's work together and create something incredible.",
 ];
 
@@ -27,7 +27,7 @@ const bio = [
 const credentials = [
   { label: "License", value: "FAA Part 107 Remote Pilot Certificate" },
   { label: "Based in", value: "Provo, Utah — serving all of Utah County" },
-  { label: "Drones", value: "DJI Mavic 4 Pro, DJI Avata 360, iFlight ProTek35 cinewhoop for FPV" },
+  { label: "Drones", value: "DJI Mavic 4 Pro, DJI Avata 360" },
   { label: "Camera", value: "Sony A7 IV for ground and brand footage" },
   { label: "Clients", value: "Jellystone Zion and Glampers RV in St. George, Utah" },
 ];
@@ -88,8 +88,7 @@ export default function AboutPage() {
             <p className="mt-6 text-sm text-fg-muted">
               See what I offer:{" "}
               <Link href="/services/real-estate-drone-photography" className="underline hover:text-fg">real estate aerials</Link>,{" "}
-              <Link href="/services/construction-progress" className="underline hover:text-fg">construction progress</Link>,{" "}
-              <Link href="/services/fpv-fly-throughs" className="underline hover:text-fg">FPV fly-throughs</Link> and{" "}
+              <Link href="/services/construction-progress" className="underline hover:text-fg">construction progress</Link> and{" "}
               <Link href="/services/brand-films" className="underline hover:text-fg">brand films</Link>.
             </p>
           </section>

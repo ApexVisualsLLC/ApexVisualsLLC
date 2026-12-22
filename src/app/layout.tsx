@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     template: "%s | Apex Visuals",
   },
   description:
-    "FAA Part 107 certified drone photography and cinematic video in Provo and Utah County: real estate aerials from $175, construction progress, FPV fly-throughs, brand films and social content.",
+    "FAA Part 107 certified drone photography and cinematic video in Provo and Utah County: real estate aerials from $175, construction progress, brand films and social content.",
   applicationName: site.name,
   authors: [{ name: site.founder, url: `${site.url}/about` }],
   creator: site.founder,
