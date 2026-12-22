@@ -20,7 +20,7 @@ const PHOTO_GRADE = "[filter:sepia(0.2)_contrast(1.05)_saturate(1.05)]";
 
 const facts = [
   { label: "Client", value: "Jellystone Zion" },
-  { label: "Location", value: "St. George, Utah" },
+  { label: "Location", value: "Hurricane, Utah (near St. George)" },
   { label: "When", value: "Summer 2026" },
   { label: "Scope", value: "Aerial and ground photography, promotional video" },
 ];
@@ -40,7 +40,7 @@ const videoSchema = {
   "@type": "VideoObject",
   name: "Jellystone Zion Camp-Resort — Park Highlight Video",
   description:
-    "A look at the guest experience at Jellystone Zion Camp-Resort in St. George, Utah — pool deck activities at golden hour.",
+    "A look at the guest experience at Jellystone Zion Camp-Resort in Hurricane, Utah, near St. George — pool deck activities at golden hour.",
   thumbnailUrl: [`${siteUrl}/jellystone/park-highlight-poster.jpg`],
   uploadDate: "2026-08-31T15:27:22-07:00",
   embedUrl: "https://www.youtube.com/embed/OIJLkrlNbNk",
@@ -121,7 +121,7 @@ export default function JellystoneZionPage() {
         <Reveal>
           <h2 className="font-serif text-2xl font-bold sm:text-3xl">The property</h2>
           <p className="mt-4 leading-relaxed text-fg-muted">
-            Jellystone Zion is a kids camp-resort and water park in St. George, Utah. Guests stay
+            Jellystone Zion is a kids camp-resort and water park in Hurricane, Utah, near St. George. Guests stay
             on the property and spend their days at a water park with a lazy river, pools and a
             tall slide tower, and the resort hosts guest events, including evening activities on
             the pool deck.

@@ -34,7 +34,7 @@ const JELLYSTONE_PROJECT = "/work/jellystone-zion";
 const items: WorkItem[] = [
   {
     title: "Jellystone Zion Camp-Resort — Park Highlight Video",
-    location: "St. George, Utah",
+    location: "Hurricane, Utah",
     categories: ["Commercial"],
     youtubeId: "OIJLkrlNbNk",
     projectHref: JELLYSTONE_PROJECT,
@@ -42,7 +42,7 @@ const items: WorkItem[] = [
   },
   {
     title: "Jellystone Zion — Friday Night Party Video",
-    location: "St. George, Utah",
+    location: "Hurricane, Utah",
     categories: ["Commercial"],
     youtubeId: "jWHG1yUGaK4",
     projectHref: JELLYSTONE_PROJECT,
@@ -50,7 +50,7 @@ const items: WorkItem[] = [
   },
   {
     title: "Jellystone Zion Water Park — Golden Hour Video",
-    location: "St. George, Utah",
+    location: "Hurricane, Utah",
     categories: ["Commercial"],
     youtubeId: "3S_L09IBwYM",
     projectHref: JELLYSTONE_PROJECT,
@@ -58,7 +58,7 @@ const items: WorkItem[] = [
   },
   {
     title: "Jellystone Zion Racing Water Slides — 360 Aerial Video",
-    location: "St. George, Utah",
+    location: "Hurricane, Utah",
     categories: ["Commercial", "Aerial"],
     youtubeId: "IWPkTmCEmZE",
     projectHref: JELLYSTONE_PROJECT,
@@ -66,7 +66,7 @@ const items: WorkItem[] = [
   },
   {
     title: "Jellystone Zion Water Slide — 360° Tiny Planet Video",
-    location: "St. George, Utah",
+    location: "Hurricane, Utah",
     categories: ["Commercial", "Aerial"],
     youtubeId: "-TgBc5kIQK8",
     projectHref: JELLYSTONE_PROJECT,
@@ -74,7 +74,7 @@ const items: WorkItem[] = [
   },
   {
     title: "Jellystone Zion Park Overview",
-    location: "St. George, Utah",
+    location: "Hurricane, Utah",
     categories: ["Commercial"],
     youtubeId: "DDhS_1Op-RI",
     projectHref: JELLYSTONE_PROJECT,

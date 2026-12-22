@@ -45,7 +45,7 @@ export default function JellystoneVideos() {
           <div>
             <h3 className="font-serif text-2xl font-bold sm:text-3xl">Park Highlight Video</h3>
             <p className="mt-4 leading-relaxed text-fg-muted">
-              A short look at the guest experience at Jellystone Zion in St. George, Utah &mdash;
+              A short look at the guest experience at Jellystone Zion in Hurricane, Utah &mdash;
               pool deck activities at golden hour. Filmed and edited by Apex Visuals.
             </p>
           </div>

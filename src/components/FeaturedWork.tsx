@@ -25,7 +25,7 @@ type FeaturedItem = {
 const featured: FeaturedItem[] = [
   {
     title: "Jellystone Zion Camp-Resort — Park Highlight Video",
-    location: "St. George, Utah",
+    location: "Hurricane, Utah",
     category: "Commercial",
     youtubeId: "OIJLkrlNbNk",
     pillarboxed: true,

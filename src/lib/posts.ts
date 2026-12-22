@@ -160,7 +160,7 @@ export const posts: Post[] = [
       {
         paragraphs: [
           "The most useful set for a campground is short: one wide aerial that shows the whole property, one straight-down aerial that works as a map, ground photos of each type of site, and a short video of guests using the amenities. Those four cover your website, booking listings and social posts.",
-          "This list comes from my work at Jellystone Zion in St. George, where I spent July and part of August 2026 shooting aerials, events, ground photos and promotional videos.",
+          "This list comes from my work at Jellystone Zion in Hurricane, near St. George, where I spent July and part of August 2026 shooting aerials, events, ground photos and promotional videos.",
         ],
       },
       {
