@@ -13,18 +13,18 @@ export const metadata = pageMetadata({
 
 export default function BookPage() {
   return (
-    <div className="mx-auto max-w-3xl px-6 py-20 md:px-10 md:py-28">
+    <div className="mx-auto max-w-5xl px-6 py-16 md:px-10 md:py-24">
       <Reveal>
-        <Eyebrow>Book a Project</Eyebrow>
-        <h1 className="mt-4 font-serif text-4xl font-bold sm:text-5xl">Let&apos;s Get You Scheduled</h1>
+        <Eyebrow>Start a Project</Eyebrow>
+        <h1 className="mt-4 font-serif text-4xl font-bold sm:text-5xl">What Do You Want Filmed?</h1>
         <p className="mt-4 text-fg-muted">
-          Tell us about your project, then pick a time that works for you. We&apos;ll confirm
-          within 24 hours.
+          Tap one, tell us a little about it, then pick a time. We&apos;ll confirm within 24
+          hours.
         </p>
       </Reveal>
 
       <Reveal delay={100}>
-        <div className="mt-14 border-t border-border pt-12">
+        <div className="mt-10">
           <IntakeForm />
         </div>
       </Reveal>
