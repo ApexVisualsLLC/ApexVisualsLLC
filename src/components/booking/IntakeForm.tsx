@@ -10,20 +10,19 @@ const labels = Object.fromEntries(PROJECT_TYPES.map((type) => [type.value, type.
 const pictures: { value: ProjectType; note: string; src: string; position?: string }[] = [
   { value: "brand", note: "Starting at $400", src: "/gallery/race-car.jpg", position: "object-[60%_50%]" },
   { value: "resort", note: "Starting at $175", src: "/gallery/slides-golden.jpg", position: "object-[70%_50%]" },
-  { value: "social", note: "Starting at $175", src: "/gallery/hammock-lake.jpg", position: "object-left" },
+  { value: "social", note: "Starting at $300", src: "/gallery/hammock-lake.jpg", position: "object-left" },
   { value: "aerial", note: "Starting at $175", src: "/gallery/ridge-clouds.jpg" },
 ];
 
 /* No photos of these jobs yet, so they stay plain rather than borrow a picture. */
 const plain: ProjectType[] = ["real-estate", "construction", "other"];
 
-/* Lowest price for each choice, from the Services page. Where that page gives none, this is the
-   $175 project minimum. The full price only comes with the quote. */
+/* Lowest price for each choice: photos start at $175 and anything with video at $300, except where
+   the Services page starts higher. The full price only comes with the quote. */
 const startingAt = (type: ProjectType, format: string) => {
   if (format === "Not sure yet") return "We'll help you pick";
-  if (type === "resort" && format !== "Photos") return "Starting at $400";
-  if ((type === "aerial" || type === "real-estate") && format === "Both") return "Starting at $300";
-  return "Starting at $175";
+  if (format === "Photos") return "Starting at $175";
+  return type === "resort" ? "Starting at $400" : "Starting at $300";
 };
 
 /* Brand films and social videos are always video, so only the rest are asked. */

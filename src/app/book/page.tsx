@@ -35,7 +35,8 @@ export default function BookPage() {
           <p className="mt-3 max-w-3xl text-fg-muted">
             Every project, however small, involves travel, flight time, FAA-licensed piloting,
             professional camera and drone equipment, and editing, so this covers the baseline cost
-            of doing it right. From there, your quote depends on what you need.
+            of doing it right. Projects with video start at $300. From there, your quote depends on what
+            you need.
           </p>
         </section>
       </Reveal>
