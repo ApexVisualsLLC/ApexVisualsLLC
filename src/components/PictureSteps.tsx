@@ -18,9 +18,8 @@ const steps = [
   },
   {
     title: "We edit and color",
-    text: "Camera file on the left, finished on the right.",
+    text: "Color, music and pacing.",
     src: "/steps/edit-after.jpg",
-    before: "/steps/edit-before.jpg",
     position: "object-[45%_50%]",
   },
   {
@@ -39,18 +38,6 @@ export default function PictureSteps() {
           <Reveal delay={i * 80}>
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl sm:aspect-[3/4]">
               <Image src={step.src} alt="" fill sizes={sizes} className={`object-cover ${step.position}`} />
-              {step.before && (
-                <>
-                  <Image
-                    src={step.before}
-                    alt=""
-                    fill
-                    sizes={sizes}
-                    className={`object-cover [clip-path:inset(0_50%_0_0)] ${step.position}`}
-                  />
-                  <div className="absolute inset-y-0 left-1/2 w-px bg-white/80" />
-                </>
-              )}
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-6">
                 <h3 className="font-serif text-2xl font-bold">

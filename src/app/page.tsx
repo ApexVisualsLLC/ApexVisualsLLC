@@ -5,6 +5,7 @@ import FilmHero from "@/components/FilmHero";
 import ServiceTiles from "@/components/ServiceTiles";
 import Reveal from "@/components/Reveal";
 import Eyebrow from "@/components/Eyebrow";
+import GradeSlider from "@/components/GradeSlider";
 import PictureSteps from "@/components/PictureSteps";
 import WhyApexVisuals from "@/components/WhyApexVisuals";
 import StatsBar from "@/components/StatsBar";
@@ -127,6 +128,24 @@ export default function HomePage() {
           <div className="mt-12">
             <PictureSteps />
           </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="edit">
+        <div className="mx-auto max-w-7xl px-6 pb-8 pt-20 md:px-10 md:pb-10 md:pt-28">
+          <Reveal>
+            <h2 id="edit" className="font-serif text-4xl font-bold sm:text-6xl">
+              See What the Edit Does
+            </h2>
+            <p className="mt-4 text-lg text-fg-muted">Same photo. Drag across it.</p>
+          </Reveal>
+        </div>
+        <div className="mx-auto max-w-7xl px-6 pb-20 md:px-10 md:pb-28">
+          <GradeSlider
+            before="/steps/edit-before.jpg"
+            after="/steps/edit-after.jpg"
+            alt="Mountain lake below a rocky ridge in low golden light, graded by Apex Visuals"
+          />
         </div>
       </section>
 
