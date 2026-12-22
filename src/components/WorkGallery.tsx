@@ -33,52 +33,12 @@ const JELLYSTONE_PROJECT = "/work/jellystone-zion";
    fall back to the static placeholder thumbnail (or photoSrc still, if set). */
 const items: WorkItem[] = [
   {
-    title: "Jellystone Zion Camp-Resort — Park Highlight Video",
-    location: "Hurricane, Utah",
+    title: "Resort Highlight Video",
+    location: "Jellystone Zion",
     categories: ["Commercial"],
     youtubeId: "OIJLkrlNbNk",
     projectHref: JELLYSTONE_PROJECT,
     pillarboxed: true,
-  },
-  {
-    title: "Jellystone Zion — Friday Night Party Video",
-    location: "Hurricane, Utah",
-    categories: ["Commercial"],
-    youtubeId: "jWHG1yUGaK4",
-    projectHref: JELLYSTONE_PROJECT,
-    vertical: true,
-  },
-  {
-    title: "Jellystone Zion Water Park — Golden Hour Video",
-    location: "Hurricane, Utah",
-    categories: ["Commercial"],
-    youtubeId: "3S_L09IBwYM",
-    projectHref: JELLYSTONE_PROJECT,
-    vertical: true,
-  },
-  {
-    title: "Jellystone Zion Racing Water Slides — 360 Aerial Video",
-    location: "Hurricane, Utah",
-    categories: ["Commercial", "Aerial"],
-    youtubeId: "IWPkTmCEmZE",
-    projectHref: JELLYSTONE_PROJECT,
-    vertical: true,
-  },
-  {
-    title: "Jellystone Zion Water Slide — 360° Tiny Planet Video",
-    location: "Hurricane, Utah",
-    categories: ["Commercial", "Aerial"],
-    youtubeId: "-TgBc5kIQK8",
-    projectHref: JELLYSTONE_PROJECT,
-    vertical: true,
-  },
-  {
-    title: "Jellystone Zion Park Overview",
-    location: "Hurricane, Utah",
-    categories: ["Commercial"],
-    youtubeId: "DDhS_1Op-RI",
-    projectHref: JELLYSTONE_PROJECT,
-    vertical: true,
   },
   {
     title: "Desert Run",
@@ -87,10 +47,30 @@ const items: WorkItem[] = [
     youtubeId: "zgsXgRL6i6w",
   },
   {
+    title: "Racing Water Slides — 360 Aerial",
+    location: "Jellystone Zion",
+    categories: ["Commercial", "Aerial"],
+    youtubeId: "IWPkTmCEmZE",
+    vertical: true,
+  },
+  {
     title: "Peace",
     location: "Utah",
     categories: ["Cinematic"],
     youtubeId: "zar_fTE1TUs",
+  },
+  {
+    title: "Maui Landscape",
+    location: "Maui, Hawaii",
+    categories: ["Cinematic"],
+    youtubeId: "qeaulLbKas4",
+  },
+  {
+    title: "Friday Night Party",
+    location: "Jellystone Zion",
+    categories: ["Commercial"],
+    youtubeId: "jWHG1yUGaK4",
+    vertical: true,
   },
   {
     title: "Nothing With You",
@@ -99,10 +79,11 @@ const items: WorkItem[] = [
     youtubeId: "xKVCmB_V0qY",
   },
   {
-    title: "Maui Landscape",
-    location: "Maui, Hawaii",
-    categories: ["Cinematic"],
-    youtubeId: "qeaulLbKas4",
+    title: "360° Tiny Planet",
+    location: "Jellystone Zion",
+    categories: ["Commercial", "Aerial"],
+    youtubeId: "-TgBc5kIQK8",
+    vertical: true,
   },
 ];
 
@@ -172,7 +153,7 @@ export default function WorkGallery() {
                 href={item.projectHref}
                 className="mt-3 inline-block text-sm font-medium text-fg-muted transition-colors hover:text-fg"
               >
-                View the Jellystone Zion project <span aria-hidden="true">&rarr;</span>
+                See more from this project <span aria-hidden="true">&rarr;</span>
               </Link>
             )}
           </Reveal>

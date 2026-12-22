@@ -18,7 +18,7 @@ const lede = "I'm Russell — the founder of Apex Visuals and the person behind 
 const bio = [
   "I grew up in Maui, Hawaii, and started filming because I couldn't stop noticing things other people walked right past. A canyon nobody had mapped. A waterfall tucked inside a jungle most tourists never find. A desert road that looked completely different from 400 feet in the air. I bought a drone, then a cinema camera, then another drone — and over four years, it grew from a passion into a business.",
   "I moved from Maui to St. George, Utah, where I filmed red rock canyons and desert roads, and then to Provo, where I'm studying Information Systems full time at BYU. I hold an FAA Part 107 commercial drone license and shoot with only the gear each project actually calls for.",
-  "In the St. George area I created aerial photography, guest-experience photos and promotional videos for Jellystone Zion, and short social media videos for Glampers RV. Now I bring that experience to businesses, real estate agents and home builders across Utah County, from Provo and Orem to Lehi, Saratoga Springs and Spanish Fork.",
+  "I create aerial photography, guest-experience photos, promotional videos and short social media videos for resorts and campgrounds, including Jellystone Zion and Glampers RV. I bring that same experience to businesses, real estate agents and home builders across Utah County, from Provo and Orem to Lehi, Saratoga Springs and Spanish Fork.",
   "My work has taken me from the jungles of Maui to the red rock canyons of Southern Utah — and I bring that same obsessive attention to detail to every client project.",
   "If you're looking for someone who actually cares about the shot — not just the deliverable — let's work together and create something incredible.",
 ];
@@ -29,7 +29,6 @@ const credentials = [
   { label: "Based in", value: "Provo, Utah — serving all of Utah County" },
   { label: "Drones", value: "DJI Mavic 4 Pro, DJI Avata 360" },
   { label: "Camera", value: "Sony A7 IV for ground and brand footage" },
-  { label: "Clients", value: "Jellystone Zion and Glampers RV in the St. George, Utah area" },
 ];
 
 export default function AboutPage() {

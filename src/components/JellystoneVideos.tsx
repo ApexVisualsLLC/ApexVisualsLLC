@@ -18,43 +18,31 @@ const FEATURED: Clip = {
 
 const MORE: Clip[] = [
   { title: "Friday Night Party", youtubeId: "jWHG1yUGaK4", category: "Commercial", vertical: true },
-  { title: "Golden Hour", youtubeId: "3S_L09IBwYM", category: "Commercial", vertical: true },
   { title: "Racing Water Slides — 360 Aerial", youtubeId: "IWPkTmCEmZE", category: "Aerial", vertical: true },
   { title: "360° Tiny Planet", youtubeId: "-TgBc5kIQK8", category: "Aerial", vertical: true },
-  { title: "Park Overview", youtubeId: "DDhS_1Op-RI", category: "Commercial", vertical: true },
 ];
 
 export default function JellystoneVideos() {
   const [open, setOpen] = useState<Clip | null>(null);
 
   return (
-    <div>
+    <div className="grid gap-4 lg:grid-cols-2 lg:items-center">
       <Reveal>
-        <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-14">
-          <VideoThumb
-            title={FEATURED.title}
-            location="Jellystone Zion"
-            category={FEATURED.category}
-            featured
-            photoSrc="/jellystone/park-highlight-poster.jpg"
-            aspectClassName="aspect-[4/3]"
-            youtubeId={FEATURED.youtubeId}
-            onClick={() => setOpen(FEATURED)}
-            className="rounded-2xl"
-          />
-          <div>
-            <h3 className="font-serif text-2xl font-bold sm:text-3xl">Park Highlight Video</h3>
-            <p className="mt-4 leading-relaxed text-fg-muted">
-              A short look at the guest experience at Jellystone Zion in Hurricane, Utah &mdash;
-              pool deck activities at golden hour. Filmed and edited by Apex Visuals.
-            </p>
-          </div>
-        </div>
+        <VideoThumb
+          title={FEATURED.title}
+          location="Jellystone Zion"
+          category={FEATURED.category}
+          featured
+          photoSrc="/jellystone/park-highlight-poster.jpg"
+          aspectClassName="aspect-[4/3]"
+          youtubeId={FEATURED.youtubeId}
+          onClick={() => setOpen(FEATURED)}
+          className="rounded-2xl"
+        />
       </Reveal>
 
       <Reveal>
-        <h3 className="mt-16 font-serif text-xl font-bold">More from this project</h3>
-        <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="grid grid-cols-3 gap-3">
           {MORE.map((clip) => (
             <VideoThumb
               key={clip.youtubeId}

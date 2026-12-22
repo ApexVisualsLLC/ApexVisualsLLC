@@ -24,8 +24,8 @@ type FeaturedItem = {
    fall back to the static placeholder thumbnail. */
 const featured: FeaturedItem[] = [
   {
-    title: "Jellystone Zion Camp-Resort — Park Highlight Video",
-    location: "Hurricane, Utah",
+    title: "Resort Highlight Video",
+    location: "Jellystone Zion",
     category: "Commercial",
     youtubeId: "OIJLkrlNbNk",
     pillarboxed: true,
@@ -79,7 +79,7 @@ export default function FeaturedWork() {
               href={item.projectHref}
               className="mt-3 inline-block text-sm font-medium text-fg-muted transition-colors hover:text-fg"
             >
-              View the Jellystone Zion project <span aria-hidden="true">&rarr;</span>
+              See more from this project <span aria-hidden="true">&rarr;</span>
             </Link>
           )}
         </Reveal>

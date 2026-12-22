@@ -283,7 +283,7 @@ export const services: ServiceContent[] = [
     eyebrow: "Resorts & Campgrounds",
     h1: "Resort & Campground Photography and Video",
     intro:
-      "Guests book a stay when they can picture themselves there. Apex Visuals created aerial photography, guest-experience photos and promotional video for Jellystone Zion and short social media videos for Glampers RV, both in the St. George area, and brings the same approach to resorts, campgrounds, RV parks and attractions across Utah.",
+      "Guests book a stay when they can picture themselves there. Apex Visuals created aerial photography, guest-experience photos and promotional video for Jellystone Zion and short social media videos for Glampers RV, and brings the same approach to resorts, campgrounds, RV parks and attractions across Utah.",
     heroImage: {
       src: "/jellystone/aerial-lazy-river.jpg",
       alt: "Aerial photo of the lazy river and slide tower at Jellystone Zion, photographed by Apex Visuals",

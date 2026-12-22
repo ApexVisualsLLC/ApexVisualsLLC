@@ -46,7 +46,7 @@ const services = [
   },
   {
     title: "Resorts & Campgrounds",
-    description: "Aerial, guest-experience and promotional content, as done for Jellystone Zion.",
+    description: "Aerial, guest-experience and promotional content.",
     href: "/services/resorts-and-campgrounds",
   },
 ];
