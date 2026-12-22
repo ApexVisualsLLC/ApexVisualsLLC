@@ -39,6 +39,16 @@ export const generalFaqs: FaqItem[] = [
     answer:
       "Request a project through the online booking form. Once the project is accepted and priced, a 50% deposit locks in the shoot date. The remaining 50% is due when your watermarked preview gallery is ready, and full-quality files unlock as soon as it is paid.",
   },
+  {
+    question: "Do you only do drone work, or ground photography and video too?",
+    answer:
+      "Both. Apex Visuals shoots aerial photography and video by drone, and ground photography and video on a Sony A7 IV. Many projects combine the two, such as resort promotions and business videos.",
+  },
+  {
+    question: "Who will film and edit my project?",
+    answer:
+      "Russell Bowden, the founder of Apex Visuals. Russell plans the shoot, flies the drone, films on the ground and edits the final photos and video, so you work with one person from the first message to delivery.",
+  },
 ];
 
 export const pricingFaqs: FaqItem[] = [

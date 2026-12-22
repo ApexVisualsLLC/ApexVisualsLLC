@@ -27,7 +27,7 @@ const body = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Drone Photography & Video in Provo, Utah | Apex Visuals LLC",
+    default: "Drone Photographer & Videographer in Provo, Utah | Apex Visuals LLC",
     template: "%s | Apex Visuals",
   },
   description:

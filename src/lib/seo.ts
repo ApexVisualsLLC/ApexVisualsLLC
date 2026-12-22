@@ -53,7 +53,7 @@ export function businessSchema() {
     name: site.name,
     alternateName: site.shortName,
     description:
-      "FAA Part 107 certified drone photography and cinematic video company in Provo, Utah. Real estate aerial photography, construction progress photos and video, brand films and social media video across Utah County.",
+      "Aerial photographer and videographer in Provo, Utah, founded by FAA Part 107 certified drone pilot Russell Bowden. Drone and ground photography and video for real estate, construction, resorts and local businesses across Utah County.",
     url: site.url,
     logo: absoluteUrl("/logo-full-white.png"),
     image: [absoluteUrl("/hero-timp-sunset.jpg"), absoluteUrl("/logo-full-white.png")],
@@ -79,6 +79,9 @@ export function businessSchema() {
     sameAs: [...site.sameAs],
     knowsAbout: [
       "Drone photography",
+      "Aerial photography",
+      "Business videography",
+      "Resort and campground photography",
       "Aerial videography",
       "Real estate photography",
       "Construction progress documentation",
@@ -100,6 +103,7 @@ export function businessSchema() {
         offer("Cinematic brand video", 400, "/services/brand-films"),
         offer("Social media video", null, "/services/social-media-content"),
         offer("Construction progress photos and video", null, "/services/construction-progress"),
+        offer("Resort and campground photo and video", 400, "/services/resorts-and-campgrounds"),
       ],
     },
   };
@@ -128,7 +132,7 @@ export function personSchema() {
     "@type": "Person",
     "@id": personId,
     name: site.founder,
-    jobTitle: "FAA Part 107 drone pilot and cinematographer",
+    jobTitle: "Drone photographer and videographer",
     worksFor: { "@id": businessId },
     url: absoluteUrl("/about"),
     image: absoluteUrl("/about-portrait-golden-hour.jpg"),

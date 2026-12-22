@@ -149,6 +149,60 @@ export const posts: Post[] = [
     ],
     cta: { text: "See construction progress packages", href: "/services/construction-progress" },
   },
+  {
+    slug: "campground-rv-park-drone-video-shot-list-utah",
+    title: "Drone Photos and Video for Utah Campgrounds and RV Parks: A Shot List",
+    description:
+      "What to photograph and film at a campground, RV park or glamping resort, when to shoot it, and the Utah drone rules to check first.",
+    published: "2026-12-21",
+    readMinutes: 4,
+    sections: [
+      {
+        paragraphs: [
+          "The most useful set for a campground is short: one wide aerial that shows the whole property, one straight-down aerial that works as a map, ground photos of each type of site, and a short video of guests using the amenities. Those four cover your website, booking listings and social posts.",
+          "This list comes from my work at Jellystone Zion in St. George, where I spent July and part of August 2026 shooting aerials, events, ground photos and promotional videos.",
+        ],
+      },
+      {
+        heading: "The shot list",
+        paragraphs: ["If you only have one day, shoot these first:"],
+        list: [
+          "Wide aerial with the landscape behind it, so guests see where they would wake up.",
+          "Top-down aerial of the grounds. It shows how close the sites are to the pool, store and bathrooms.",
+          "One clean photo of every site type: tent, RV, cabin and glamping.",
+          "The main amenity from the air and from guest height.",
+          "An evening moment, such as a fire, a movie night or a pool activity.",
+          "Vertical clips of the same moments for Reels, TikTok and Shorts.",
+        ],
+      },
+      {
+        heading: "When to shoot",
+        paragraphs: [
+          "Plan aerials for early morning or the hour before sunset. Midday sun in southern Utah is harsh, and it flattens red rock and water. Wind matters too, so keep a backup day.",
+          "Shoot while the park is busy. An empty pool photographs well, but it doesn't show what a stay feels like. Post a notice that filming is happening, and get a parent's permission before featuring any child up close.",
+        ],
+      },
+      {
+        heading: "Drone rules to check first",
+        paragraphs: [
+          "National parks don't allow drones to launch, land or be flown from park land, and that includes Zion. A private campground outside the park can usually be filmed from its own property, once the airspace is checked.",
+          "Utah state parks need written permission from the park manager. Any flight that promotes a business also needs a pilot with an FAA Part 107 certificate.",
+        ],
+      },
+      {
+        heading: "What it costs",
+        paragraphs: [
+          "At Apex Visuals, a promotional video for a resort or campground starts at $400. Aerial and ground photo days are quoted by the size of the property. Any travel is included in the quote, so you see the full price before you book.",
+        ],
+      },
+    ],
+    sources: [
+      { label: "National Park Service: Uncrewed aircraft in the national parks", url: "https://www.nps.gov/articles/uncrewed-aircraft-in-the-national-parks.htm" },
+      { label: "Utah Admin. Code R651-602-8", url: "https://www.law.cornell.edu/regulations/utah/Utah-Admin-Code-R651-602-8" },
+      { label: "FAA: Part 107 certification", url: "https://www.faa.gov/uas/commercial_operators" },
+    ],
+    cta: { text: "See resort and campground services", href: "/services/resorts-and-campgrounds" },
+  },
 ];
 
 export const getPost = (slug: string) => posts.find((p) => p.slug === slug);

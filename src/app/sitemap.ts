@@ -5,7 +5,7 @@ import { posts } from "@/lib/posts";
 
 /* Update a date when that page's content really changes; search engines trust lastmod
    only when it is accurate. */
-const SITE_UPDATED = "2026-12-19";
+const SITE_UPDATED = "2026-12-21";
 
 const staticPages: { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" }[] = [
   { path: "", priority: 1, changeFrequency: "weekly" },

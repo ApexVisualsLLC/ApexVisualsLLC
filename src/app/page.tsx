@@ -12,13 +12,14 @@ import ViewfinderHUD from "@/components/ViewfinderHUD";
 import BookingStatus from "@/components/BookingStatus";
 import Magnetic from "@/components/Magnetic";
 import { PlaceholderPhoto } from "@/components/PlaceholderMedia";
+import ExampleProjects from "@/components/ExampleProjects";
 import FeaturedWork from "@/components/FeaturedWork";
 import FeaturedProject from "@/components/FeaturedProject";
 
 export const metadata = pageMetadata({
-  title: "Drone Photography & Video in Provo, Utah | Apex Visuals LLC",
+  title: "Drone Photographer & Videographer in Provo, Utah | Apex Visuals LLC",
   description:
-    "FAA Part 107 certified drone photography and cinematic video in Provo and Utah County. Real estate aerials from $175, construction progress, brand films and social content.",
+    "Aerial photography and videography in Provo and Utah County by an FAA Part 107 certified pilot. Real estate aerials from $175, business videos from $400, construction and resorts.",
   path: "/",
 });
 
@@ -71,13 +72,13 @@ export default function HomePage() {
         <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
           <h1 className="mx-auto flex w-fit items-center justify-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-fg-faint">
             <span aria-hidden="true" className="h-px w-6 bg-fg-faint" />
-            Drone Photography &amp; Video — Provo &amp; Utah County
+            Aerial Photography &amp; Videography — Provo &amp; Utah County
           </h1>
           <p className="mt-5 font-serif text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl md:text-7xl">
             We See What Others Miss.
           </p>
           <p className="mx-auto mt-6 max-w-2xl text-base text-fg-muted sm:text-lg">
-            Drone photography, cinematic video and social media content for businesses
+            Drone and ground photography, video and social media content for businesses
             in Provo, Orem, Lehi and Utah County. Work directly with Russell Bowden, an FAA
             Part 107 certified drone pilot, from planning through final delivery.
           </p>
@@ -155,6 +156,18 @@ export default function HomePage() {
 
           <div className="mt-12">
             <ProcessSteps />
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-border">
+        <div className="mx-auto max-w-7xl px-6 py-20 md:px-10 md:py-28">
+          <Reveal>
+            <Eyebrow>Example Projects</Eyebrow>
+            <h2 className="mt-4 font-serif text-3xl font-bold sm:text-4xl">What It Costs</h2>
+          </Reveal>
+          <div className="mt-10">
+            <ExampleProjects />
           </div>
         </div>
       </section>
