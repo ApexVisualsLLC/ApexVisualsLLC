@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { VideoThumb } from "@/components/PlaceholderMedia";
 import VideoLightbox from "@/components/VideoLightbox";
@@ -28,15 +28,15 @@ type WorkItem = {
 
 const JELLYSTONE_PROJECT = "/work/jellystone-zion";
 
-/* REPLACE: add `previewSrc: "/videos/<file>.mp4"` to any item below once Russell drops a
-   short muted preview clip into public/videos/ — it'll autoplay on hover. Until then these
-   fall back to the static placeholder thumbnail (or photoSrc still, if set). */
+/* previewSrc: a few silent seconds cut from the finished film, original color, no close-ups of
+   children. Items without one show their still. */
 const items: WorkItem[] = [
   {
     title: "Resort Highlight Video",
     location: "Jellystone Zion",
     categories: ["Commercial"],
     youtubeId: "OIJLkrlNbNk",
+    previewSrc: "/videos/work/resort-highlight.mp4",
     projectHref: JELLYSTONE_PROJECT,
     pillarboxed: true,
   },
@@ -45,12 +45,14 @@ const items: WorkItem[] = [
     location: "Southern Utah",
     categories: ["Aerial"],
     youtubeId: "zgsXgRL6i6w",
+    previewSrc: "/videos/work/desert-run.mp4",
   },
   {
     title: "Racing Water Slides — 360 Aerial",
     location: "Jellystone Zion",
     categories: ["Commercial", "Aerial"],
     youtubeId: "IWPkTmCEmZE",
+    previewSrc: "/videos/work/slides-360.mp4",
     vertical: true,
   },
   {
@@ -58,6 +60,7 @@ const items: WorkItem[] = [
     location: "Utah",
     categories: ["Cinematic"],
     youtubeId: "zar_fTE1TUs",
+    previewSrc: "/videos/work/peace.mp4",
   },
   {
     title: "Maui Landscape",
@@ -70,6 +73,7 @@ const items: WorkItem[] = [
     location: "Jellystone Zion",
     categories: ["Commercial"],
     youtubeId: "jWHG1yUGaK4",
+    previewSrc: "/videos/work/friday-night.mp4",
     vertical: true,
   },
   {
@@ -77,17 +81,34 @@ const items: WorkItem[] = [
     location: "Utah",
     categories: ["Cinematic", "Aerial"],
     youtubeId: "xKVCmB_V0qY",
+    previewSrc: "/videos/work/nothing-with-you.mp4",
   },
   {
     title: "360° Tiny Planet",
     location: "Jellystone Zion",
     categories: ["Commercial", "Aerial"],
     youtubeId: "-TgBc5kIQK8",
+    previewSrc: "/videos/work/tiny-planet.mp4",
     vertical: true,
   },
 ];
 
+const REDUCED = "(prefers-reduced-motion: reduce)";
+function watchReducedMotion(onChange: () => void) {
+  const query = window.matchMedia(REDUCED);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
 export default function WorkGallery() {
+  /* Previews start on their own unless the visitor prefers reduced motion; the button wins. */
+  const reduced = useSyncExternalStore(
+    watchReducedMotion,
+    () => window.matchMedia(REDUCED).matches,
+    () => true,
+  );
+  const [choice, setChoice] = useState<boolean | null>(null);
+  const paused = choice ?? reduced;
   const [active, setActive] = useState<(typeof tabs)[number]>("All");
   const [openVideo, setOpenVideo] = useState<{ id: string; title: string; vertical: boolean } | null>(
     null
@@ -97,6 +118,7 @@ export default function WorkGallery() {
 
   return (
     <div>
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
       <div
         role="tablist"
         aria-label="Filter portfolio by category"
@@ -118,6 +140,17 @@ export default function WorkGallery() {
           </button>
         ))}
       </div>
+      <button
+        type="button"
+        onClick={() => setChoice(!paused)}
+        className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-fg-muted transition-colors hover:text-fg"
+      >
+        <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true">
+          {paused ? <path d="M8 5v14l11-7z" /> : <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />}
+        </svg>
+        {paused ? "Play previews" : "Pause previews"}
+      </button>
+      </div>
 
       <div className="mt-10 columns-1 gap-6 sm:columns-2 lg:columns-3">
         {visible.map((item, i) => (
@@ -132,6 +165,7 @@ export default function WorkGallery() {
               category={item.categories[0]}
               photoSrc={item.photoSrc}
               previewSrc={item.previewSrc}
+              previewPaused={paused || !!openVideo}
               youtubeId={item.youtubeId}
               vertical={item.vertical}
               pillarboxed={item.pillarboxed}

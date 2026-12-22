@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import CardPreview from "@/components/CardPreview";
 
 const LINE_MOTIF =
   "repeating-linear-gradient(115deg, rgba(244,243,240,0.06) 0px, rgba(244,243,240,0.06) 1.5px, transparent 1.5px, transparent 34px)";
@@ -64,6 +65,7 @@ export function VideoThumb({
   featured = false,
   photoSrc,
   previewSrc,
+  previewPaused = false,
   youtubeId,
   vertical = false,
   aspectClassName,
@@ -85,10 +87,10 @@ export function VideoThumb({
   /* Optional static poster photo (e.g. "/desert-road.jpg") shown in place of the gradient
      placeholder — a real still until a video preview/embed is ready. */
   photoSrc?: string;
-  /* Optional short muted clip (e.g. "/videos/jellystone-aerial.mp4") that plays on hover.
-     Drop files into public/videos/ and pass the path here once real footage is ready —
-     until then this stays undefined and the static placeholder is shown. */
+  /* Optional few silent seconds of the finished film (in public/videos/work/) that play while the
+     card is on screen. Cards with a preview skip the film-grade filter, so the film keeps its own color. */
   previewSrc?: string;
+  previewPaused?: boolean;
   /* YouTube video ID — when set, the card becomes clickable and uses the video's own
      thumbnail as the poster (unless photoSrc is also set). Pair with onClick to open
      a VideoLightbox. */
@@ -121,7 +123,7 @@ export function VideoThumb({
           : undefined
       }
       aria-label={onClick ? `Play video: ${title}` : undefined}
-      className={`group relative flex ${aspectClassName ?? (vertical ? "aspect-[9/16]" : "aspect-video")} w-full items-center justify-center overflow-hidden bg-gradient-to-br from-[#231a10] via-[#181209] to-[#0a0704] transition-transform duration-300 hover:-translate-y-1 ${FILM_GRADE} ${
+      className={`group relative flex ${aspectClassName ?? (vertical ? "aspect-[9/16]" : "aspect-video")} w-full items-center justify-center overflow-hidden bg-gradient-to-br from-[#231a10] via-[#181209] to-[#0a0704] transition-transform duration-300 hover:-translate-y-1 ${previewSrc ? "" : FILM_GRADE} ${
         onClick ? "cursor-pointer" : ""
       } ${className}`}
     >
@@ -150,16 +152,7 @@ export function VideoThumb({
       )}
       {!poster && <div className="absolute inset-0" style={{ backgroundImage: LINE_MOTIF }} />}
       <div className="absolute inset-0" style={{ backgroundImage: VIGNETTE }} />
-      {previewSrc && (
-        <video
-          src={previewSrc}
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        />
-      )}
+      {previewSrc && <CardPreview src={previewSrc} paused={previewPaused} />}
 
       <span
         className={`absolute left-4 top-4 uppercase tracking-[0.2em] text-fg-faint ${
