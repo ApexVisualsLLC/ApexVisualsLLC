@@ -27,8 +27,8 @@ function formatBookingTime(date: Date): string {
 }
 
 /**
- * Notifies Russell that a client picked a time and the booking is ready for
- * review in the admin dashboard. Never throws — a failed send must not block
+ * Notifies Russell when someone describes a project, and again when they pick a
+ * time and the booking is ready for review in the admin dashboard. Never throws — a failed send must not block
  * the client's own flow; the failure is logged for the admin retry banner
  * instead, same as every other transactional email here.
  */
@@ -38,13 +38,11 @@ export async function sendNewRequestEmail(booking: Booking): Promise<void> {
     await logEmailResult(booking.id, "failed", "RESEND_FROM_EMAIL is not set.");
     return;
   }
-  if (!booking.requestedStartAt) {
-    await logEmailResult(booking.id, "failed", "Booking has no requested time yet.");
-    return;
-  }
 
   const packageLabel = PACKAGE_LABELS[booking.package as BookingPackage] ?? booking.package;
-  const timeLines = booking.requestedStartAtAlt
+  const timeLines = !booking.requestedStartAt
+    ? ["Requested time: none picked yet. You'll get another email if they pick one."]
+    : booking.requestedStartAtAlt
     ? [
         `Option 1: ${formatBookingTime(booking.requestedStartAt)}`,
         `Option 2: ${formatBookingTime(booking.requestedStartAtAlt)}`,
@@ -56,9 +54,13 @@ export async function sendNewRequestEmail(booking: Booking): Promise<void> {
     const { error } = await resend.emails.send({
       from: fromEmail,
       to: ADMIN_EMAIL,
-      subject: `New booking request — ${booking.clientName}`,
+      subject: booking.requestedStartAt
+        ? `Time picked: ${booking.clientName}`
+        : `New project request: ${booking.clientName}`,
       text: [
-        `${booking.clientName} requested a shoot.`,
+        booking.requestedStartAt
+          ? `${booking.clientName} picked a time for their project.`
+          : `${booking.clientName} described a project and wants a quote.`,
         "",
         `Package: ${packageLabel}`,
         ...timeLines,

@@ -6,6 +6,7 @@ import { bookings } from "@/lib/db/schema";
 import { generateBookingToken } from "@/lib/booking/token";
 import { FORMATS, projectTypeLabel } from "@/lib/booking/project-types";
 import { intakeSchema } from "@/lib/booking/validation";
+import { sendNewRequestEmail } from "@/lib/email/send-new-request-email";
 
 export type IntakeFormState = {
   error?: string;
@@ -34,7 +35,7 @@ export async function createBooking(
 
   const bookingToken = generateBookingToken();
 
-  await db.insert(bookings).values({
+  const [booking] = await db.insert(bookings).values({
     bookingToken,
     status: "pending",
     package: parsed.data.package,
@@ -42,7 +43,15 @@ export async function createBooking(
     clientEmail: parsed.data.clientEmail,
     clientPhone: parsed.data.clientPhone,
     projectDetails: `Project: ${projectType}\n${format ? `Wants: ${format}\n` : ""}\n${parsed.data.projectDetails}`,
-  });
+  }).returning();
+
+  /* Sent now rather than after they pick a time, so nobody who stops here is missed. The request is
+     already saved, so a problem with the email must not show the visitor an error. */
+  try {
+    if (booking) await sendNewRequestEmail(booking);
+  } catch (err) {
+    console.error("New request email error:", err instanceof Error ? err.message : err);
+  }
 
   redirect(`/book/${bookingToken}`);
 }

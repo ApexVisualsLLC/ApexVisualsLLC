@@ -8,14 +8,23 @@ import { FORMATS, PROJECT_TYPES, type ProjectType } from "@/lib/booking/project-
 const labels = Object.fromEntries(PROJECT_TYPES.map((type) => [type.value, type.label])) as Record<ProjectType, string>;
 
 const pictures: { value: ProjectType; note: string; src: string; position?: string }[] = [
-  { value: "brand", note: "Show what you do", src: "/gallery/race-car.jpg", position: "object-[60%_50%]" },
-  { value: "resort", note: "Photos, video or both", src: "/gallery/slides-golden.jpg", position: "object-[70%_50%]" },
-  { value: "social", note: "Ready to post", src: "/gallery/hammock-lake.jpg", position: "object-left" },
-  { value: "aerial", note: "Show it from above", src: "/gallery/ridge-clouds.jpg" },
+  { value: "brand", note: "Starting at $400", src: "/gallery/race-car.jpg", position: "object-[60%_50%]" },
+  { value: "resort", note: "Starting at $175", src: "/gallery/slides-golden.jpg", position: "object-[70%_50%]" },
+  { value: "social", note: "Starting at $175", src: "/gallery/hammock-lake.jpg", position: "object-left" },
+  { value: "aerial", note: "Starting at $175", src: "/gallery/ridge-clouds.jpg" },
 ];
 
 /* No photos of these jobs yet, so they stay plain rather than borrow a picture. */
 const plain: ProjectType[] = ["real-estate", "construction", "other"];
+
+/* Lowest price for each choice, from the Services page. Where that page gives none, this is the
+   $175 project minimum. The full price only comes with the quote. */
+const startingAt = (type: ProjectType, format: string) => {
+  if (format === "Not sure yet") return "We'll help you pick";
+  if (type === "resort" && format !== "Photos") return "Starting at $400";
+  if ((type === "aerial" || type === "real-estate") && format === "Both") return "Starting at $300";
+  return "Starting at $175";
+};
 
 /* Brand films and social videos are always video, so only the rest are asked. */
 const alwaysVideo: ProjectType[] = ["brand", "social"];
@@ -90,6 +99,7 @@ export default function IntakeForm() {
             <label key={value} className={`${choice} font-medium`}>
               {radio(value)}
               {labels[value]}
+              <span className="mt-0.5 block text-sm font-normal opacity-75">Starting at $175</span>
             </label>
           ))}
         </div>
@@ -100,7 +110,7 @@ export default function IntakeForm() {
           <legend className="font-serif text-2xl font-bold">Photos, video or both?</legend>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {FORMATS.map((item) => (
-              <label key={item} className={`${choice} font-medium`}>
+              <label key={item} className={choice}>
                 <input
                   type="radio"
                   name="format"
@@ -109,7 +119,8 @@ export default function IntakeForm() {
                   onChange={() => setFormat(item)}
                   className="sr-only"
                 />
-                {item}
+                <span className="block font-semibold">{item}</span>
+                <span className="mt-0.5 block text-sm opacity-75">{startingAt(type, item)}</span>
               </label>
             ))}
           </div>

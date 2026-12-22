@@ -155,7 +155,7 @@ export async function retryEmail(formData: FormData): Promise<void> {
 
   const [booking] = await db.select().from(bookings).where(eq(bookings.id, bookingId)).limit(1);
   if (booking) {
-    if (emailType === "new_request" && booking.status === "pending" && booking.requestedStartAt) {
+    if (emailType === "new_request" && booking.status === "pending") {
       await sendNewRequestEmail(booking);
     } else if (emailType === "acceptance" && booking.status === "accepted") {
       await sendAcceptanceEmail(booking);
