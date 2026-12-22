@@ -3,34 +3,28 @@
 import { useActionState, useState } from "react";
 import Image from "next/image";
 import { createBooking, type IntakeFormState } from "@/app/book/actions";
-import { PROJECT_TYPES, type ProjectType } from "@/lib/booking/project-types";
+import { FORMATS, PROJECT_TYPES, type ProjectType } from "@/lib/booking/project-types";
 
 const labels = Object.fromEntries(PROJECT_TYPES.map((type) => [type.value, type.label])) as Record<ProjectType, string>;
 
 const pictures: { value: ProjectType; note: string; src: string; position?: string }[] = [
-  { value: "brand", note: "From $400", src: "/gallery/race-car.jpg", position: "object-[60%_50%]" },
+  { value: "brand", note: "Show what you do", src: "/gallery/race-car.jpg", position: "object-[60%_50%]" },
   { value: "resort", note: "Photos, video or both", src: "/gallery/slides-golden.jpg", position: "object-[70%_50%]" },
   { value: "social", note: "Ready to post", src: "/gallery/hammock-lake.jpg", position: "object-left" },
-  { value: "aerial", note: "From $175", src: "/gallery/ridge-clouds.jpg" },
+  { value: "aerial", note: "Show it from above", src: "/gallery/ridge-clouds.jpg" },
 ];
 
 /* No photos of these jobs yet, so they stay plain rather than borrow a picture. */
 const plain: ProjectType[] = ["real-estate", "construction", "other"];
 
-/* The set-price packages fit these two; everything else is quoted. */
-const priced: ProjectType[] = ["aerial", "real-estate"];
-
-const packages = [
-  { value: "20-photos", label: "Photos", note: "$175, up to 15 edited" },
-  { value: "photo-video-bundle", label: "Photos and video", note: "$300, one visit" },
-  { value: "other", label: "Not sure yet", note: "We'll help you pick" },
-];
+/* Brand films and social videos are always video, so only the rest are asked. */
+const alwaysVideo: ProjectType[] = ["brand", "social"];
 
 const placeholders: Partial<Record<ProjectType, string>> = {
   brand: "What does your business do, and where would you like the video to be seen?",
   resort: "Where is it, and what do you most want guests to see?",
   social: "What are you posting about, and about how many videos do you need?",
-  "real-estate": "The address, and when the listing goes live.",
+  "real-estate": "The address, when the listing goes live, and what makes the place stand out.",
   construction: "Where is the site, and how often do you need updates?",
 };
 
@@ -42,8 +36,7 @@ const initialState: IntakeFormState = {};
 export default function IntakeForm() {
   const [state, formAction, isPending] = useActionState(createBooking, initialState);
   const [type, setType] = useState<ProjectType>();
-  const [pkg, setPkg] = useState("other");
-  const hasPackages = type !== undefined && priced.includes(type);
+  const [format, setFormat] = useState<string>("Not sure yet");
 
   const radio = (value: ProjectType) => (
     <input
@@ -59,7 +52,8 @@ export default function IntakeForm() {
 
   return (
     <form action={formAction} className="space-y-6">
-      <input type="hidden" name="package" value={hasPackages ? pkg : "other"} />
+      {/* Every project is quoted after it is described, so none is stored as a set-price package. */}
+      <input type="hidden" name="package" value="other" />
 
       <fieldset>
         <legend className="sr-only">What do you want filmed?</legend>
@@ -101,29 +95,42 @@ export default function IntakeForm() {
         </div>
       </fieldset>
 
-      {hasPackages && (
+      {type && !alwaysVideo.includes(type) && (
         <fieldset>
-          <legend className="font-serif text-2xl font-bold">Photos, or photos and video?</legend>
-          <div className="mt-4 grid gap-3 sm:grid-cols-3">
-            {packages.map((item) => (
-              <label key={item.value} className={choice}>
+          <legend className="font-serif text-2xl font-bold">Photos, video or both?</legend>
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {FORMATS.map((item) => (
+              <label key={item} className={`${choice} font-medium`}>
                 <input
                   type="radio"
-                  name="packageChoice"
-                  value={item.value}
-                  checked={pkg === item.value}
-                  onChange={() => setPkg(item.value)}
+                  name="format"
+                  value={item}
+                  checked={format === item}
+                  onChange={() => setFormat(item)}
                   className="sr-only"
                 />
-                <span className="block font-semibold">{item.label}</span>
-                <span className="mt-0.5 block text-sm opacity-75">{item.note}</span>
+                {item}
               </label>
             ))}
           </div>
         </fieldset>
       )}
 
-      <h2 className="pt-6 font-serif text-2xl font-bold sm:text-3xl">Tell Us About It</h2>
+      <h2 className="pt-6 font-serif text-2xl font-bold sm:text-3xl">What Are You Looking For?</h2>
+
+      <label className="block">
+        <span className="text-sm font-medium text-fg-muted">Describe your project *</span>
+        <textarea
+          required
+          name="projectDetails"
+          rows={5}
+          placeholder={
+            (type && placeholders[type]) ??
+            "Where it is, what you want captured, and what you want it to do for you."
+          }
+          className="mt-2 w-full rounded-lg border border-border bg-transparent px-4 py-3 text-sm text-fg outline-none placeholder:text-fg-faint/60 focus:border-fg/50"
+        />
+      </label>
 
       <div className="grid gap-6 sm:grid-cols-2">
         <label className="block">
@@ -159,20 +166,6 @@ export default function IntakeForm() {
         />
       </label>
 
-      <label className="block">
-        <span className="text-sm font-medium text-fg-muted">Project Details *</span>
-        <textarea
-          required
-          name="projectDetails"
-          rows={5}
-          placeholder={
-            (type && placeholders[type]) ??
-            "Location, what you need captured, and anything else that helps us plan the shoot."
-          }
-          className="mt-2 w-full rounded-lg border border-border bg-transparent px-4 py-3 text-sm text-fg outline-none placeholder:text-fg-faint/60 focus:border-fg/50"
-        />
-      </label>
-
       {state.error && <p className="text-sm text-fg">{state.error}</p>}
 
       <button
@@ -180,8 +173,12 @@ export default function IntakeForm() {
         disabled={isPending}
         className="w-full rounded-full bg-fg px-8 py-3.5 text-sm font-semibold tracking-wide text-bg transition-opacity hover:opacity-85 disabled:opacity-50 sm:w-auto"
       >
-        {isPending ? "Submitting…" : "Continue to Scheduling"}
+        {isPending ? "Submitting…" : "Next: Pick a Time"}
       </button>
+      <p className="text-sm text-fg-muted">
+        You&apos;ll offer a time or two that could work, and we&apos;ll reply within 24 hours. Nothing is
+        charged until you&apos;ve seen your quote.
+      </p>
     </form>
   );
 }

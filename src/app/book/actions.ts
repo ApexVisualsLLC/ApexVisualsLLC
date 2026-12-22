@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { db } from "@/lib/db/client";
 import { bookings } from "@/lib/db/schema";
 import { generateBookingToken } from "@/lib/booking/token";
-import { projectTypeLabel } from "@/lib/booking/project-types";
+import { FORMATS, projectTypeLabel } from "@/lib/booking/project-types";
 import { intakeSchema } from "@/lib/booking/validation";
 
 export type IntakeFormState = {
@@ -17,6 +17,8 @@ export async function createBooking(
 ): Promise<IntakeFormState> {
   const projectType = projectTypeLabel(formData.get("projectType"));
   if (!projectType) return { error: "Pick what you want filmed." };
+
+  const format = FORMATS.find((item) => item === formData.get("format"));
 
   const parsed = intakeSchema.safeParse({
     package: formData.get("package"),
@@ -39,7 +41,7 @@ export async function createBooking(
     clientName: parsed.data.clientName,
     clientEmail: parsed.data.clientEmail,
     clientPhone: parsed.data.clientPhone,
-    projectDetails: `Project: ${projectType}\n\n${parsed.data.projectDetails}`,
+    projectDetails: `Project: ${projectType}\n${format ? `Wants: ${format}\n` : ""}\n${parsed.data.projectDetails}`,
   });
 
   redirect(`/book/${bookingToken}`);

@@ -12,6 +12,8 @@ export const PROJECT_TYPES = [
 
 export type ProjectType = (typeof PROJECT_TYPES)[number]["value"];
 
+export const FORMATS = ["Photos", "Video", "Both", "Not sure yet"] as const;
+
 export function projectTypeLabel(value: unknown): string | undefined {
   return PROJECT_TYPES.find((type) => type.value === value)?.label;
 }
