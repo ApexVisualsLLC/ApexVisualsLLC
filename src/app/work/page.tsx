@@ -3,6 +3,7 @@ import { videoListSchema } from "@/lib/videos";
 import JsonLd from "@/components/JsonLd";
 import Link from "next/link";
 import WorkGallery from "@/components/WorkGallery";
+import PhotoReel from "@/components/PhotoReel";
 import LookAround from "@/components/LookAround";
 import Eyebrow from "@/components/Eyebrow";
 import Reveal from "@/components/Reveal";
@@ -26,12 +27,38 @@ export default function WorkPage() {
           A selection of aerial photography, cinematic video, and commercial projects
           from across Utah and beyond.
         </p>
+        <nav aria-label="Jump to" className="mt-8 flex flex-wrap gap-3">
+          {[
+            ["#videos", "Videos"],
+            ["#photos", "Photos"],
+          ].map(([href, label]) => (
+            <a
+              key={href}
+              href={href}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-fg/30 px-6 text-sm font-semibold tracking-wide transition-colors hover:border-fg hover:bg-fg hover:text-bg"
+            >
+              {label} <span aria-hidden="true">&darr;</span>
+            </a>
+          ))}
+        </nav>
       </Reveal>
 
-      <div className="mt-12">
+      <section id="videos" className="mt-12 scroll-mt-24">
         <h2 className="mb-6 font-serif text-2xl font-bold sm:text-3xl">Commercial, aerial and cinematic projects</h2>
         <WorkGallery />
-      </div>
+      </section>
+
+      <section id="photos" className="mt-20 scroll-mt-24" aria-labelledby="photos-heading">
+        <Reveal>
+          <h2 id="photos-heading" className="font-serif text-2xl font-bold sm:text-3xl">
+            Photos
+          </h2>
+          <p className="mb-6 mt-3 max-w-xl text-balance text-fg-muted">
+            We shoot photo projects too, from the ground and from the air, starting at $175.
+          </p>
+        </Reveal>
+        <PhotoReel />
+      </section>
 
       <section className="mt-20" aria-labelledby="look-around">
         <Reveal>
