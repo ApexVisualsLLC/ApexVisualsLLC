@@ -66,6 +66,14 @@ const items: WorkItem[] = [
     vertical: true,
   },
   {
+    title: "Golden Hour Karts",
+    location: "West Desert Karting",
+    categories: ["Commercial", "Cinematic"],
+    photoSrc: "/work-posters/golden-hour-karts.jpg",
+    previewSrc: "/videos/work/golden-hour-karts.mp4",
+    filmSrc: "/videos/films/golden-hour-karts.mp4",
+  },
+  {
     title: "Peace",
     location: "Utah",
     categories: ["Cinematic"],
