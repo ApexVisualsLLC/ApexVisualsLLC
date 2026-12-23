@@ -3,6 +3,7 @@ import { videoListSchema } from "@/lib/videos";
 import JsonLd from "@/components/JsonLd";
 import Link from "next/link";
 import WorkGallery from "@/components/WorkGallery";
+import LookAround from "@/components/LookAround";
 import Eyebrow from "@/components/Eyebrow";
 import Reveal from "@/components/Reveal";
 import Magnetic from "@/components/Magnetic";
@@ -31,6 +32,27 @@ export default function WorkPage() {
         <h2 className="mb-6 font-serif text-2xl font-bold sm:text-3xl">Commercial, aerial and cinematic projects</h2>
         <WorkGallery />
       </div>
+
+      <section className="mt-20" aria-labelledby="look-around">
+        <Reveal>
+          <h2 id="look-around" className="font-serif text-2xl font-bold sm:text-3xl">
+            Look around from the air
+          </h2>
+          <p className="mb-6 mt-3 max-w-xl text-fg-muted">
+            One 360&deg; picture from our drone, right beside the racing slides at sunset.
+          </p>
+          <LookAround
+            src="/360/racing-slides.webp"
+            smallSrc="/360/racing-slides-small.webp"
+            still="/360/racing-slides-still.jpg"
+            alt="360 degree aerial view of the Jellystone Zion water park at sunset, beside the racing water slides."
+            title="Racing Water Slides at Sunset"
+            location="Jellystone Zion"
+            yaw={112}
+            pitch={-12}
+          />
+        </Reveal>
+      </section>
 
       <div className="mt-20 flex flex-wrap items-center gap-4 border-t border-border pt-10">
         <p className="text-fg-muted">Like what you see?</p>
