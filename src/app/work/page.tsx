@@ -3,14 +3,12 @@ import { featuredTestimonial } from "@/lib/testimonials";
 import { videoListSchema } from "@/lib/videos";
 import { workPhotos } from "@/lib/workPhotos";
 import JsonLd from "@/components/JsonLd";
-import Link from "next/link";
 import WorkGallery from "@/components/WorkGallery";
 import PhotoReel from "@/components/PhotoReel";
 import LookAround from "@/components/LookAround";
-import FilmEnding from "@/components/FilmEnding";
+import MakeYours from "@/components/MakeYours";
 import Eyebrow from "@/components/Eyebrow";
 import Reveal from "@/components/Reveal";
-import Magnetic from "@/components/Magnetic";
 
 export const metadata = pageMetadata({
   title: "Drone Video & Photo Portfolio in Provo, Utah | Apex Visuals",
@@ -98,36 +96,7 @@ export default function WorkPage() {
       </Reveal>
     </div>
 
-    <FilmEnding src="/videos/work-ending.mp4" phoneSrc="/videos/work-ending-phone.mp4" poster="/gallery/work-ending.jpg">
-      <Reveal>
-        <h2 id="ending" className="text-balance font-serif text-5xl font-bold leading-[1.05] sm:text-7xl">
-          Now let&apos;s make yours.
-        </h2>
-        <p className="mx-auto mt-6 max-w-xl text-balance text-lg leading-relaxed text-fg/85">
-          You&apos;ve seen what we can do. Tell us what you have in mind, and we&apos;ll send a quote
-          made for it.
-        </p>
-        <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <Magnetic>
-            <Link
-              href="/book"
-              className="inline-block rounded-full bg-fg px-10 py-4 text-base font-semibold tracking-wide text-bg transition-opacity hover:opacity-85"
-            >
-              Start a Project
-            </Link>
-          </Magnetic>
-          <Magnetic>
-            <Link
-              href="/services"
-              className="inline-block rounded-full border border-fg/50 bg-black/30 px-10 py-4 text-base font-semibold tracking-wide transition-colors hover:border-fg hover:bg-fg hover:text-bg"
-            >
-              View Services &amp; Pricing
-            </Link>
-          </Magnetic>
-        </div>
-        <p className="mt-7 text-sm text-fg/75">Photos starting at $175. Videos starting at $300.</p>
-      </Reveal>
-    </FilmEnding>
+    <MakeYours text="You've seen what we can do. Tell us what you have in mind, and we'll send a quote made for it." />
     </>
   );
 }

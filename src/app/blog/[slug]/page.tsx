@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Eyebrow from "@/components/Eyebrow";
-import Magnetic from "@/components/Magnetic";
+import MakeYours from "@/components/MakeYours";
 import JsonLd from "@/components/JsonLd";
 import { posts, getPost } from "@/lib/posts";
 import { pageMetadata, breadcrumbSchema, businessId, personId } from "@/lib/seo";
@@ -38,6 +38,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const date = new Date(`${post.published}T12:00:00-07:00`);
 
   return (
+    <>
     <article className="mx-auto max-w-3xl px-6 py-20 md:px-10 md:py-28">
       <JsonLd
         data={[
@@ -114,17 +115,9 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           </ul>
         </section>
       )}
-
-      <div className="mt-14 rounded-2xl border border-border bg-panel p-8 text-center">
-        <Magnetic className="inline-block">
-          <Link
-            href={post.cta.href}
-            className="inline-block rounded-full bg-fg px-8 py-3.5 text-sm font-semibold tracking-wide text-bg transition-opacity hover:opacity-85"
-          >
-            {post.cta.text}
-          </Link>
-        </Magnetic>
-      </div>
     </article>
+
+      <MakeYours second={post.cta} />
+    </>
   );
 }

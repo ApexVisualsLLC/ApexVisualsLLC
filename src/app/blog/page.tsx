@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Eyebrow from "@/components/Eyebrow";
+import MakeYours from "@/components/MakeYours";
 import Reveal from "@/components/Reveal";
 import { posts } from "@/lib/posts";
 import { pageMetadata } from "@/lib/seo";
@@ -13,6 +14,7 @@ export const metadata = pageMetadata({
 
 export default function BlogIndex() {
   return (
+    <>
     <div className="mx-auto max-w-4xl px-6 py-20 md:px-10 md:py-28">
       <Reveal>
         <Eyebrow>Guides</Eyebrow>
@@ -38,5 +40,8 @@ export default function BlogIndex() {
         ))}
       </ul>
     </div>
+
+      <MakeYours />
+    </>
   );
 }

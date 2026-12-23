@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Eyebrow from "@/components/Eyebrow";
+import MakeYours from "@/components/MakeYours";
 import Reveal from "@/components/Reveal";
 import JsonLd from "@/components/JsonLd";
 import FaqList from "@/components/FaqList";
@@ -22,6 +23,7 @@ const groups = [
 
 export default function FaqPage() {
   return (
+    <>
     <div className="mx-auto max-w-4xl px-6 py-20 md:px-10 md:py-28">
       <JsonLd
         data={[
@@ -56,5 +58,8 @@ export default function FaqPage() {
         </section>
       ))}
     </div>
+
+      <MakeYours />
+    </>
   );
 }

@@ -1,6 +1,7 @@
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Eyebrow from "@/components/Eyebrow";
+import MakeYours from "@/components/MakeYours";
 import Reveal from "@/components/Reveal";
 import Faq from "@/components/Faq";
 import Magnetic from "@/components/Magnetic";
@@ -273,6 +274,8 @@ export default function ServicesPage() {
           </div>
         </div>
       </div>
+
+      <MakeYours second={{ href: "/work", text: "See Our Work" }} />
     </>
   );
 }

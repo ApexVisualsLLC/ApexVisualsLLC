@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Eyebrow from "@/components/Eyebrow";
+import MakeYours from "@/components/MakeYours";
 import Reveal from "@/components/Reveal";
-import Magnetic from "@/components/Magnetic";
 import JellystoneVideos from "@/components/JellystoneVideos";
 import { pageMetadata } from "@/lib/seo";
 
@@ -74,6 +74,7 @@ function Photo({
 
 export default function JellystoneZionPage() {
   return (
+    <>
     <div className="mx-auto max-w-6xl px-6 py-20 md:px-10 md:py-28">
       <script
         type="application/ld+json"
@@ -139,37 +140,12 @@ export default function JellystoneZionPage() {
           </ul>
         </Reveal>
       </section>
-
-      <section className="mt-20 border-t border-border pt-16" aria-labelledby="similar-project">
-        <Reveal>
-          <h2 id="similar-project" className="font-serif text-2xl font-bold sm:text-3xl">
-            Planning something similar?
-          </h2>
-          <p className="mt-4 max-w-2xl leading-relaxed text-fg-muted">
-            Resorts, campgrounds and water parks can book a single shoot &mdash; aerial photos, a
-            promotional video, or both. Tell us what you have in mind and you&apos;ll get a clear
-            quote before anything is scheduled.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Magnetic>
-              <Link
-                href="/book"
-                className="inline-block rounded-full bg-fg px-6 py-3 text-sm font-semibold tracking-wide text-bg transition-opacity hover:opacity-85"
-              >
-                Start a Project
-              </Link>
-            </Magnetic>
-            <Magnetic>
-              <Link
-                href="/services/resorts-and-campgrounds"
-                className="inline-block rounded-full border border-fg/30 px-6 py-3 text-sm font-semibold tracking-wide transition-colors hover:border-fg hover:bg-fg hover:text-bg"
-              >
-                See resort and campground services
-              </Link>
-            </Magnetic>
-          </div>
-        </Reveal>
-      </section>
     </div>
+
+      <MakeYours
+        text="Resorts, campgrounds and water parks can book aerial photos, a promotional video, or both in one shoot."
+        second={{ href: "/services/resorts-and-campgrounds", text: "See Resort Services" }}
+      />
+    </>
   );
 }

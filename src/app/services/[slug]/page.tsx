@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Eyebrow from "@/components/Eyebrow";
+import MakeYours from "@/components/MakeYours";
 import Reveal from "@/components/Reveal";
-import Magnetic from "@/components/Magnetic";
 import JsonLd from "@/components/JsonLd";
 import FaqList from "@/components/FaqList";
 import { PlaceholderPhoto } from "@/components/PlaceholderMedia";
@@ -203,22 +203,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             </div>
           </section>
         )}
-
-        <section className="mt-20 rounded-2xl border border-border bg-panel p-10 text-center">
-          <h2 className="font-serif text-3xl font-bold">Ready to get started?</h2>
-          <p className="mx-auto mt-3 max-w-xl text-fg-muted">
-            Tell us about your project and pick a time. You&apos;ll get a confirmation within 24 hours.
-          </p>
-          <Magnetic className="mt-8 inline-block">
-            <Link
-              href="/book"
-              className="inline-block rounded-full bg-fg px-8 py-3.5 text-sm font-semibold tracking-wide text-bg transition-opacity hover:opacity-85"
-            >
-              START A PROJECT
-            </Link>
-          </Magnetic>
-        </section>
       </div>
+
+      <MakeYours second={{ href: "/work", text: "See Our Work" }} />
     </div>
   );
 }
