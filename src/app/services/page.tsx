@@ -81,14 +81,14 @@ const cinematicTiers: Tier[] = [
 
 const socialTiers: Tier[] = [
   {
-    name: "Social Video Shoot",
+    name: "Social Media Video Shoot",
     price: "Starting at $300",
     description: "One shoot at your location, edited into vertical videos that are ready to post. We agree on the number of videos before you book.",
   },
   {
     name: "Add to Another Shoot",
     price: "Let's Talk",
-    description: "Add vertical social clips to an aerial or cinematic shoot. Contact for quote.",
+    description: "Add vertical social media videos to an aerial or cinematic shoot. Contact for quote.",
   },
 ];
 
@@ -181,9 +181,9 @@ export default function ServicesPage() {
       <JsonLd data={faqSchema(generalFaqs)} />
 
       <FilmHero
-        src="/videos/services-top.mp4"
-        phoneSrc="/videos/services-top-phone.mp4"
-        poster="/videos/posters/services-top.jpg"
+        src="/videos/services-top-2.mp4"
+        phoneSrc="/videos/services-top-2-phone.mp4"
+        poster="/videos/posters/services-top-2.jpg"
         alt="First light on a mountain lake, filmed from a drone"
         height="min-h-[78svh]"
         shade="bg-[linear-gradient(to_top,var(--color-bg),transparent_45%),linear-gradient(to_bottom,rgb(0_0_0/0.45),transparent_25%),linear-gradient(to_right,rgb(0_0_0/0.65),rgb(0_0_0/0.4)_45%,transparent_85%)]"

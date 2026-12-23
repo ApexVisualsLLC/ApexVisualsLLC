@@ -253,7 +253,7 @@ export const services: ServiceContent[] = [
     ],
     packages: [
       {
-        name: "Social Video Shoot",
+        name: "Social Media Video Shoot",
         price: "Starting at $300",
         priceValue: 300,
         items: ["One shoot at your location", "Edited vertical videos, ready to post", "Number of videos agreed before you book"],
@@ -262,7 +262,7 @@ export const services: ServiceContent[] = [
         name: "Add to Another Shoot",
         price: "Quoted per project",
         priceValue: null,
-        items: ["Vertical social clips added to an aerial or brand film shoot"],
+        items: ["Vertical social media videos added to an aerial or brand film shoot"],
       },
     ],
     process: [

@@ -25,7 +25,7 @@ const startingAt = (type: ProjectType, format: string) => {
   return type === "resort" ? "Starting at $400" : "Starting at $300";
 };
 
-/* Brand films and social videos are always video, so only the rest are asked. */
+/* Brand films and social media videos are always video, so only the rest are asked. */
 const alwaysVideo: ProjectType[] = ["brand", "social"];
 
 const placeholders: Partial<Record<ProjectType, string>> = {

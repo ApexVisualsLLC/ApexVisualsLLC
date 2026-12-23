@@ -1,6 +1,7 @@
 import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
+import FilmEnding from "@/components/FilmEnding";
 import FilmHero from "@/components/FilmHero";
 import ServiceTiles from "@/components/ServiceTiles";
 import Reveal from "@/components/Reveal";
@@ -54,6 +55,32 @@ export default function HomePage() {
           </Link>
         </div>
       </FilmHero>
+
+      <FilmEnding
+        src="/videos/home-karts.mp4"
+        phoneSrc="/videos/home-karts-phone.mp4"
+        poster="/gallery/home-karts.jpg"
+        labelledBy="example"
+        layout="mt-2 min-h-[70svh] items-end md:mt-3 md:min-h-[85svh]"
+        shade="bg-[linear-gradient(to_top,rgb(0_0_0/0.85),rgb(0_0_0/0.6)_60%,transparent_90%)] md:bg-[linear-gradient(to_top,rgb(0_0_0/0.75),transparent_60%),linear-gradient(to_right,rgb(0_0_0/0.6),transparent_60%)]"
+        content="max-w-7xl pb-20 pt-40 md:px-10 md:pb-16"
+      >
+        <Reveal>
+          <p className="text-sm font-semibold text-fg/85">Example project</p>
+          <h2 id="example" className="mt-3 max-w-3xl text-balance font-serif text-4xl font-bold leading-tight sm:text-6xl">
+            West Desert Karting
+          </h2>
+          <p className="mt-4 max-w-md text-balance text-lg leading-relaxed text-fg/85">
+            Fast, close and cinematic, from the ground and the air.
+          </p>
+          <Link
+            href="/work/west-desert-karting"
+            className="mt-7 inline-block rounded-full border border-fg/50 bg-black/30 px-8 py-3.5 text-sm font-semibold tracking-wide transition-colors hover:border-fg hover:bg-fg hover:text-bg"
+          >
+            See the project
+          </Link>
+        </Reveal>
+      </FilmEnding>
 
       <section aria-labelledby="what-we-film">
         <div className="mx-auto max-w-7xl px-6 pb-12 pt-24 md:px-10 md:pb-16 md:pt-36">
@@ -184,36 +211,31 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="relative flex min-h-[80vh] items-center overflow-hidden" aria-labelledby="start">
-        <Image
-          src="/gallery/ridge-lake.jpg"
-          alt=""
-          fill
-          sizes="100vw"
-          quality={90}
-          className="object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/45 to-black/25" />
-        <div className="relative mx-auto w-full max-w-4xl px-6 pb-64 pt-20 text-center">
-          <Reveal>
-            <h2 id="start" className="text-balance font-serif text-4xl font-bold leading-tight sm:text-6xl">
-              What should we film for you?
-            </h2>
-            <p className="mx-auto mt-5 max-w-lg text-lg text-fg/85">
-              Serving businesses across Provo and Utah County, with a clear quote before anything is
-              scheduled.
-            </p>
-            <Magnetic className="mt-9 inline-block">
-              <Link
-                href="/book"
-                className="inline-block rounded-full bg-fg px-8 py-3.5 text-sm font-semibold tracking-wide text-bg transition-opacity hover:opacity-85"
-              >
-                Start a Project
-              </Link>
-            </Magnetic>
-          </Reveal>
-        </div>
-      </section>
+      <FilmEnding
+        src="/videos/home-ending.mp4"
+        phoneSrc="/videos/home-ending-phone.mp4"
+        poster="/gallery/home-ending.jpg"
+        labelledBy="start"
+        shade="bg-gradient-to-b from-black/60 via-black/45 to-black/25"
+      >
+        <Reveal>
+          <h2 id="start" className="text-balance font-serif text-4xl font-bold leading-tight sm:text-6xl">
+            What should we film for you?
+          </h2>
+          <p className="mx-auto mt-5 max-w-lg text-lg text-fg/85">
+            Serving businesses across Provo and Utah County, with a clear quote before anything is
+            scheduled.
+          </p>
+          <Magnetic className="mt-9 inline-block">
+            <Link
+              href="/book"
+              className="inline-block rounded-full bg-fg px-8 py-3.5 text-sm font-semibold tracking-wide text-bg transition-opacity hover:opacity-85"
+            >
+              Start a Project
+            </Link>
+          </Magnetic>
+        </Reveal>
+      </FilmEnding>
     </>
   );
 }

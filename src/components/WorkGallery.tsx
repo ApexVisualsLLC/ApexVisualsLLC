@@ -70,7 +70,7 @@ const items: WorkItem[] = [
   {
     title: "Racing Water Slides — 360 Aerial",
     location: "Jellystone Zion",
-    purpose: "Social clip that puts you right beside the slides",
+    purpose: "Social media video that puts you right beside the slides",
     categories: ["Commercial", "Aerial"],
     youtubeId: "IWPkTmCEmZE",
     previewSrc: "/videos/work/slides-360.mp4",
@@ -86,7 +86,7 @@ const items: WorkItem[] = [
   {
     title: "Friday Night Party",
     location: "Jellystone Zion",
-    purpose: "Social clip that shows off the Friday night fun",
+    purpose: "Social media video that shows off the Friday night fun",
     categories: ["Commercial"],
     youtubeId: "jWHG1yUGaK4",
     previewSrc: "/videos/work/friday-night.mp4",
@@ -116,7 +116,7 @@ const items: WorkItem[] = [
   {
     title: "360° Tiny Planet",
     location: "Jellystone Zion",
-    purpose: "Social clip made to stop the scroll",
+    purpose: "Social media video made to stop the scroll",
     categories: ["Commercial", "Aerial"],
     youtubeId: "-TgBc5kIQK8",
     previewSrc: "/videos/work/tiny-planet.mp4",

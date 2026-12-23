@@ -3,7 +3,7 @@
 export const PROJECT_TYPES = [
   { value: "brand", label: "Brand film" },
   { value: "resort", label: "Resort or campground" },
-  { value: "social", label: "Social videos" },
+  { value: "social", label: "Social media videos" },
   { value: "aerial", label: "Aerial photos or video" },
   { value: "real-estate", label: "Real estate listing" },
   { value: "construction", label: "Construction progress" },

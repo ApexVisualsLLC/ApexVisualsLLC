@@ -13,7 +13,7 @@ const tiles: Tile[] = [
     wide: true,
   },
   {
-    title: "Social videos",
+    title: "Social media videos",
     body: "Vertical clips, edited and ready to post.",
     href: "/services/social-media-content",
     src: "/gallery/hammock-lake.jpg",

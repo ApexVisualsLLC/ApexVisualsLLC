@@ -2,7 +2,7 @@ import { testimonials } from "@/lib/testimonials";
 
 export default function Testimonials() {
   return (
-    <div className="mx-auto grid max-w-3xl gap-6 sm:grid-cols-2">
+    <div className="grid gap-6 md:grid-cols-3">
       {testimonials.map((t, i) => (
         <figure key={i} className="flex flex-col rounded-2xl border border-border p-8">
           <span className="font-serif text-4xl leading-none text-fg-faint">&ldquo;</span>

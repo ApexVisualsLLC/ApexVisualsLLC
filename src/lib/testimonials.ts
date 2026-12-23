@@ -20,6 +20,13 @@ export const testimonials: Testimonial[] = [
     name: "Glampers RV",
     role: "RV & Glamping Resort",
   },
+  /* From a text message. Russell asked for the business only, never the sender's name. */
+  {
+    quote:
+      "I love the video you guys made. … I think it's absolutely perfect. Thank you for doing it.",
+    name: "West Desert Karting",
+    role: "Kart track, Utah",
+  },
 ];
 
 /* The one quote shown large on the Work page. Point this at a Google review when one comes in. */

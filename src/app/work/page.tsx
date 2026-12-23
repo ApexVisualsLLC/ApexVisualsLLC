@@ -13,7 +13,7 @@ import Reveal from "@/components/Reveal";
 export const metadata = pageMetadata({
   title: "Drone Video & Photo Portfolio in Provo, Utah | Apex Visuals",
   description:
-    "Watch films and social clips and see aerial photos by Apex Visuals, a Provo, Utah drone videographer. Work for Jellystone Zion, West Desert Karting and more.",
+    "Watch films and social media videos and see aerial photos by Apex Visuals, a Provo, Utah drone videographer. Work for Jellystone Zion, West Desert Karting and more.",
   path: "/work",
 });
 

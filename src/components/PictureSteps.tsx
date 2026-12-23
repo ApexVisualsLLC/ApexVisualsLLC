@@ -29,7 +29,7 @@ const steps = [
     title: "You post it",
     text: "Usually within 5-7 business days.",
     src: "/videos/posters/jellystone-social-06.jpg",
-    alt: "Vertical social video of the racing water slides at a Utah water park",
+    alt: "Vertical social media video of the racing water slides at a Utah water park",
     position: "object-[50%_35%]",
   },
 ];

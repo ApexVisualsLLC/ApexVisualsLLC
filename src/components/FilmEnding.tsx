@@ -4,18 +4,27 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import FilmToggle from "@/components/FilmToggle";
 
-/* Nearly full-screen silent film behind the last words of a page. The film loads and plays only
+/* Nearly full-screen silent film behind a few words, usually the last ones on a page. The film loads and plays only
    once it's on screen, and stays a still for anyone who prefers reduced motion. */
 export default function FilmEnding({
   src,
   phoneSrc,
   poster,
+  labelledBy = "ending",
+  layout = "min-h-[85svh] items-center",
+  shade = "bg-gradient-to-b from-bg via-black/60 to-bg",
+  content = "max-w-5xl py-28 text-center",
   children,
 }: {
   src: string;
   /* Smaller file for phones, cropped to the part a tall screen shows. */
   phoneSrc?: string;
   poster: string;
+  /* The id of the heading inside. */
+  labelledBy?: string;
+  layout?: string;
+  shade?: string;
+  content?: string;
   children: React.ReactNode;
 }) {
   const video = useRef<HTMLVideoElement>(null);
@@ -43,8 +52,8 @@ export default function FilmEnding({
 
   return (
     <section
-      aria-labelledby="ending"
-      className="relative flex min-h-[85svh] items-center overflow-hidden bg-[#0a0704]"
+      aria-labelledby={labelledBy}
+      className={`relative flex ${layout} overflow-hidden bg-[#0a0704]`}
     >
       <Image src={poster} alt="" fill sizes="100vw" quality={90} className="object-cover" />
       <video
@@ -67,8 +76,8 @@ export default function FilmEnding({
         {phoneSrc && <source media="(max-width: 639px)" src={phoneSrc} type="video/mp4" />}
         <source src={src} type="video/mp4" />
       </video>
-      <div className="absolute inset-0 bg-gradient-to-b from-bg via-black/60 to-bg" />
-      <div className="relative z-10 mx-auto w-full max-w-5xl px-6 py-28 text-center">{children}</div>
+      <div className={`absolute inset-0 ${shade}`} />
+      <div className={`relative z-10 mx-auto w-full px-6 ${content}`}>{children}</div>
       <FilmToggle playing={playing} onClick={toggle} className="bottom-6 right-6 md:right-10" />
     </section>
   );

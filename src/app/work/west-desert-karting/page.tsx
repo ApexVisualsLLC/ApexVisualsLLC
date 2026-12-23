@@ -14,7 +14,7 @@ const path = "/work/west-desert-karting";
 export const metadata: Metadata = pageMetadata({
   title: "Cinematic Business Videos in Utah | Apex Visuals",
   description:
-    "Clean, cinematic video for any business in Utah: brand films, promos, social videos, events and drone shots. See an example filmed with West Desert Karting.",
+    "Clean, cinematic video for any business in Utah: brand films, promos, social media videos, events and drone shots. See an example filmed with West Desert Karting.",
   path,
 });
 
@@ -50,7 +50,7 @@ const photos = [
 const abilities = [
   { title: "Brand films", body: "Show people what it feels like to be your customer.", href: "/services/brand-films" },
   { title: "Promos and ads", body: "Short, fast cuts that make people stop and book.", href: "/services/brand-films" },
-  { title: "Social videos", body: "Vertical clips, edited and ready to post.", href: "/services/social-media-content" },
+  { title: "Social media videos", body: "Vertical clips, edited and ready to post.", href: "/services/social-media-content" },
   { title: "Events", body: "The energy of the day, cut into something worth sharing.", href: "/contact" },
   { title: "Drone shots", body: "The angle nobody else has of your place.", href: "/services" },
 ];
