@@ -22,9 +22,30 @@ const places = [
   {
     name: "Maui",
     text: "Where I grew up and started filming.",
-    src: "/about-hero-maui-ravine.jpg",
-    alt: "Russell standing on a rock overlooking a green ravine in Maui, Hawaii",
-    position: "object-[68%_50%]",
+    src: "/places/maui-valley.jpg",
+    alt: "Russell standing on a boulder with arms wide in a green valley in Maui, Hawaii",
+    position: "object-[66%_50%]",
+  },
+  {
+    name: "Capitol Reef",
+    text: "Badlands that look like another planet.",
+    src: "/places/capitol-reef.jpg",
+    alt: "Russell on a rock tip high above gray, rippled badlands near Capitol Reef, Utah",
+    position: "object-[50%_100%]",
+  },
+  {
+    name: "Alta",
+    text: "Snow, pines and still water.",
+    src: "/places/alta.jpg",
+    alt: "Russell on red rocks beside a mountain lake with fresh snow at Alta, Utah",
+    position: "object-[50%_70%]",
+  },
+  {
+    name: "Fish Lake",
+    text: "A green lake ringed by fall color.",
+    src: "/places/fish-lake.jpg",
+    alt: "Russell with arms wide on a rocky ridge above a green lake and yellow aspens",
+    position: "object-[64%_50%]",
   },
   {
     name: "Southern Utah",
@@ -35,10 +56,10 @@ const places = [
   },
   {
     name: "Provo",
-    text: "Home now, with the mountains right outside.",
-    src: "/gallery/mountain-sunset.jpg",
-    alt: "Pink sunset clouds and glowing mountains above a Utah valley",
-    position: "object-[50%_80%]",
+    text: "Home now, with sunsets over Utah Lake.",
+    src: "/places/provo-sunset.jpg",
+    alt: "Russell looking out over Provo and Utah Lake at sunset",
+    position: "object-[48%_50%]",
   },
 ];
 
@@ -105,16 +126,20 @@ export default function AboutPage() {
               The places that taught me to see
             </h2>
           </Reveal>
-          <ul className="mt-12 grid gap-3 md:grid-cols-3">
+          <ul
+            tabIndex={0}
+            aria-label="Places, scroll sideways on a phone"
+            className="-mx-6 mt-12 flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 pb-3 [scroll-padding-inline:1.5rem] md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0"
+          >
             {places.map((place, i) => (
-              <li key={place.name}>
-                <Reveal delay={i * 80}>
-                  <div className="group relative aspect-[4/3] overflow-hidden rounded-2xl md:aspect-[3/4]">
+              <li key={place.name} className="w-[78%] shrink-0 snap-start sm:w-[46%] md:w-auto">
+                <Reveal delay={(i % 3) * 80}>
+                  <div className="group relative aspect-[4/5] overflow-hidden rounded-2xl">
                     <Image
                       src={place.src}
                       alt={place.alt}
                       fill
-                      sizes="(min-width: 768px) 60vw, 100vw"
+                      sizes="(min-width: 768px) 60vw, 130vw"
                       quality={90}
                       className={`object-cover transition-transform duration-700 motion-safe:group-hover:scale-105 ${place.position}`}
                     />
