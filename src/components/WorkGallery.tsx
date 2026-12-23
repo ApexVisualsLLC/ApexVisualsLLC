@@ -30,7 +30,9 @@ type WorkItem = {
 
 const JELLYSTONE_PROJECT = "/work/jellystone-zion";
 
-/* previewSrc: a few silent seconds cut from the finished film, original color, no close-ups of
+/* Order fills three even columns (two wide films and one tall film each) between the full-width
+   first and last cards, so keep that balance when adding films.
+   previewSrc: a few silent seconds cut from the finished film, original color, no close-ups of
    children. Items without one show their still. */
 const items: WorkItem[] = [
   {
@@ -66,33 +68,11 @@ const items: WorkItem[] = [
     vertical: true,
   },
   {
-    title: "Golden Hour Karts",
-    location: "West Desert Karting",
-    categories: ["Commercial", "Cinematic"],
-    photoSrc: "/work-posters/golden-hour-karts.jpg",
-    previewSrc: "/videos/work/golden-hour-karts.mp4",
-    filmSrc: "/videos/films/golden-hour-karts.mp4",
-  },
-  {
     title: "Peace",
     location: "Utah",
     categories: ["Cinematic"],
     youtubeId: "zar_fTE1TUs",
     previewSrc: "/videos/work/peace.mp4",
-  },
-  {
-    title: "Mountain Hike",
-    location: "Utah",
-    categories: ["Cinematic"],
-    photoSrc: "/work-posters/mountain-hike.jpg",
-    previewSrc: "/videos/work/mountain-hike.mp4",
-    filmSrc: "/videos/films/mountain-hike.mp4",
-  },
-  {
-    title: "Maui Landscape",
-    location: "Maui, Hawaii",
-    categories: ["Cinematic"],
-    youtubeId: "qeaulLbKas4",
   },
   {
     title: "Friday Night Party",
@@ -103,11 +83,26 @@ const items: WorkItem[] = [
     vertical: true,
   },
   {
-    title: "Nothing With You",
+    title: "Mountain Hike",
     location: "Utah",
-    categories: ["Cinematic", "Aerial"],
-    youtubeId: "xKVCmB_V0qY",
-    previewSrc: "/videos/work/nothing-with-you.mp4",
+    categories: ["Cinematic"],
+    photoSrc: "/work-posters/mountain-hike.jpg",
+    previewSrc: "/videos/work/mountain-hike.mp4",
+    filmSrc: "/videos/films/mountain-hike.mp4",
+  },
+  {
+    title: "Golden Hour Karts",
+    location: "West Desert Karting",
+    categories: ["Commercial", "Cinematic"],
+    photoSrc: "/work-posters/golden-hour-karts.jpg",
+    previewSrc: "/videos/work/golden-hour-karts.mp4",
+    filmSrc: "/videos/films/golden-hour-karts.mp4",
+  },
+  {
+    title: "Maui Landscape",
+    location: "Maui, Hawaii",
+    categories: ["Cinematic"],
+    youtubeId: "qeaulLbKas4",
   },
   {
     title: "360° Tiny Planet",
@@ -116,6 +111,13 @@ const items: WorkItem[] = [
     youtubeId: "-TgBc5kIQK8",
     previewSrc: "/videos/work/tiny-planet.mp4",
     vertical: true,
+  },
+  {
+    title: "Nothing With You",
+    location: "Utah",
+    categories: ["Cinematic", "Aerial"],
+    youtubeId: "xKVCmB_V0qY",
+    previewSrc: "/videos/work/nothing-with-you.mp4",
   },
 ];
 
@@ -177,11 +179,13 @@ export default function WorkGallery() {
       </div>
 
       <div className="mt-10 columns-1 gap-6 sm:columns-2 lg:columns-3">
-        {visible.map((item, i) => (
+        {visible.map((item, i) => {
+          const wide = i === 0 || (active === "All" && i === visible.length - 1);
+          return (
           <Reveal
             key={item.title}
             delay={Math.min(i, 5) * 80}
-            className={`mb-6 break-inside-avoid ${i === 0 ? "[column-span:all]" : ""}`}
+            className={`mb-6 break-inside-avoid ${wide ? "[column-span:all]" : ""}`}
           >
             <VideoThumb
               title={item.title}
@@ -194,7 +198,7 @@ export default function WorkGallery() {
               vertical={item.vertical}
               pillarboxed={item.pillarboxed}
               onClick={item.youtubeId || item.filmSrc ? () => setOpenVideo(item) : undefined}
-              featured={i === 0}
+              featured={wide}
               className="rounded-2xl"
             />
             {item.projectHref && (
@@ -206,7 +210,8 @@ export default function WorkGallery() {
               </Link>
             )}
           </Reveal>
-        ))}
+          );
+        })}
       </div>
 
       {openVideo && (
