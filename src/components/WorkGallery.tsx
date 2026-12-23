@@ -1,10 +1,12 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { VideoThumb } from "@/components/PlaceholderMedia";
 import VideoLightbox from "@/components/VideoLightbox";
+import PreviewToggle from "@/components/PreviewToggle";
 import Reveal from "@/components/Reveal";
+import { usePreviewPause } from "@/lib/usePreviewPause";
 
 type Category = "Commercial" | "Aerial" | "Cinematic";
 const tabs: ("All" | Category)[] = ["All", "Commercial", "Aerial", "Cinematic"];
@@ -29,6 +31,7 @@ type WorkItem = {
 };
 
 const JELLYSTONE_PROJECT = "/work/jellystone-zion";
+const WEST_DESERT_PROJECT = "/work/west-desert-karting";
 
 /* Order fills three even columns (two wide films and one tall film each) between the full-width
    first and last cards, so keep that balance when adding films.
@@ -51,6 +54,7 @@ const items: WorkItem[] = [
     photoSrc: "/work-posters/west-desert.jpg",
     previewSrc: "/videos/work/west-desert.mp4",
     filmSrc: "/videos/films/west-desert.mp4",
+    projectHref: WEST_DESERT_PROJECT,
   },
   {
     title: "Desert Run",
@@ -121,22 +125,8 @@ const items: WorkItem[] = [
   },
 ];
 
-const REDUCED = "(prefers-reduced-motion: reduce)";
-function watchReducedMotion(onChange: () => void) {
-  const query = window.matchMedia(REDUCED);
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
-}
-
 export default function WorkGallery() {
-  /* Previews start on their own unless the visitor prefers reduced motion; the button wins. */
-  const reduced = useSyncExternalStore(
-    watchReducedMotion,
-    () => window.matchMedia(REDUCED).matches,
-    () => true,
-  );
-  const [choice, setChoice] = useState<boolean | null>(null);
-  const paused = choice ?? reduced;
+  const [paused, togglePreviews] = usePreviewPause();
   const [active, setActive] = useState<(typeof tabs)[number]>("All");
   const [openVideo, setOpenVideo] = useState<WorkItem | null>(null);
   const visible =
@@ -166,16 +156,7 @@ export default function WorkGallery() {
           </button>
         ))}
       </div>
-      <button
-        type="button"
-        onClick={() => setChoice(!paused)}
-        className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-fg-muted transition-colors hover:text-fg"
-      >
-        <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true">
-          {paused ? <path d="M8 5v14l11-7z" /> : <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />}
-        </svg>
-        {paused ? "Play previews" : "Pause previews"}
-      </button>
+      <PreviewToggle paused={paused} onClick={togglePreviews} />
       </div>
 
       <div className="mt-10 columns-1 gap-6 sm:columns-2 lg:columns-3">

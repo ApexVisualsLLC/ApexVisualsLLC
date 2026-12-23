@@ -1,5 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
 import { videoListSchema } from "@/lib/videos";
+import { workPhotos } from "@/lib/workPhotos";
 import JsonLd from "@/components/JsonLd";
 import Link from "next/link";
 import WorkGallery from "@/components/WorkGallery";
@@ -57,7 +58,7 @@ export default function WorkPage() {
             We shoot photo projects too, from the ground and from the air, starting at $175.
           </p>
         </Reveal>
-        <PhotoReel />
+        <PhotoReel photos={workPhotos} />
       </section>
 
       <section className="mt-20" aria-labelledby="look-around">

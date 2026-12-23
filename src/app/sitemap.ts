@@ -12,6 +12,7 @@ const staticPages: { path: string; priority: number; changeFrequency: "weekly" |
   { path: "/services", priority: 0.9, changeFrequency: "monthly" },
   { path: "/work", priority: 0.8, changeFrequency: "monthly" },
   { path: "/work/jellystone-zion", priority: 0.7, changeFrequency: "yearly" },
+  { path: "/work/west-desert-karting", priority: 0.7, changeFrequency: "yearly" },
   { path: "/about", priority: 0.7, changeFrequency: "monthly" },
   { path: "/faq", priority: 0.7, changeFrequency: "monthly" },
   { path: "/areas/utah-county", priority: 0.7, changeFrequency: "monthly" },
