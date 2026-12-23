@@ -21,8 +21,8 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-6 py-14 md:px-10">
         <div className="grid gap-10 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
           <div className="max-w-sm">
-            <Image src="/logo-mark-white.png" alt="Apex Visuals LLC" width={40} height={40} />
-            <p className="mt-4 text-sm leading-relaxed text-fg-muted">
+            <Image src="/apex-visuals-logo-stacked.png" alt="Apex Visuals LLC" width={960} height={766} sizes="224px" className="w-56" />
+            <p className="mt-6 text-sm leading-relaxed text-fg-muted">
               FAA Part 107 certified drone photography and cinematic video for businesses,
               agents and builders across Provo, Orem, Lehi and Utah County.
             </p>

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import Magnetic from "@/components/Magnetic";
 
@@ -11,8 +10,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <div className="flex min-h-[70vh] flex-col items-center justify-center px-6 text-center">
-      <Image src="/logo-mark-white.png" alt="Apex Visuals LLC" width={48} height={48} />
-      <p className="mt-8 font-serif text-7xl font-bold text-fg-faint sm:text-8xl">404</p>
+      <p className="font-serif text-7xl font-bold text-fg-faint sm:text-8xl">404</p>
       <h1 className="mt-4 font-serif text-3xl font-bold sm:text-4xl">
         Looks Like This Page Flew Off the Map.
       </h1>

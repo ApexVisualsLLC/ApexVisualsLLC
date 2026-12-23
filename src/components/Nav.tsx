@@ -35,18 +35,20 @@ export default function Nav() {
           : "bg-transparent border-b border-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 md:px-10">
-        <Link href="/" className="flex items-center gap-2" aria-label="Apex Visuals LLC home">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 md:px-10 xl:py-3">
+        <Link href="/" className="shrink-0" aria-label="Apex Visuals LLC home">
           <Image
-            src="/logo-mark-white.png"
+            src="/apex-visuals-logo-wide.png"
             alt="Apex Visuals LLC"
-            width={34}
-            height={34}
+            width={1212}
+            height={192}
+            sizes="320px"
             priority
+            className="h-10 w-auto max-[359px]:h-8 xl:h-12"
           />
         </Link>
 
-        <nav className="hidden md:flex md:absolute md:left-1/2 md:-translate-x-1/2 md:items-center md:gap-10">
+        <nav className="hidden lg:flex lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:items-center lg:gap-10">
           {links.map((link) => {
             const active = pathname === link.href;
             return (
@@ -66,7 +68,7 @@ export default function Nav() {
           })}
         </nav>
 
-        <Magnetic className="hidden md:inline-block">
+        <Magnetic className="ml-auto mr-4 hidden md:inline-block lg:mr-0">
           <Link
             href="/book"
             className="inline-block rounded-full bg-fg px-5 py-2.5 text-sm font-semibold tracking-wide text-bg transition-opacity hover:opacity-85"
@@ -80,7 +82,7 @@ export default function Nav() {
           onClick={() => setMenuOpen((v) => !v)}
           aria-expanded={menuOpen}
           aria-label="Toggle menu"
-          className="flex h-10 w-10 items-center justify-center md:hidden"
+          className="flex h-10 w-10 items-center justify-center lg:hidden"
         >
           <span className="relative block h-4 w-6">
             <span
@@ -98,7 +100,7 @@ export default function Nav() {
       </div>
 
       {menuOpen && (
-        <nav className="flex flex-col gap-1 border-t border-border bg-bg px-6 pb-6 pt-2 md:hidden">
+        <nav className="flex flex-col gap-1 border-t border-border bg-bg px-6 pb-6 pt-2 md:px-10 lg:hidden">
           {links.map((link) => {
             const active = pathname === link.href;
             return (

@@ -33,7 +33,7 @@ export default function GlobalError({
   return (
     <html lang="en" className={`${editorial.variable} ${body.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col items-center justify-center bg-bg px-6 text-center text-fg">
-        <Image src="/logo-mark-white.png" alt="Apex Visuals LLC" width={48} height={48} />
+        <Image src="/apex-visuals-logo-stacked.png" alt="Apex Visuals LLC" width={960} height={766} sizes="208px" className="w-52" />
         <h1 className="mt-8 font-serif text-3xl font-bold sm:text-4xl">Something Went Wrong.</h1>
         <p className="mt-4 max-w-md text-fg-muted">
           We hit an unexpected error loading this page. Try again, or head back home.

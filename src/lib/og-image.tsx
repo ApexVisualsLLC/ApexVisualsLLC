@@ -5,7 +5,7 @@ import { ImageResponse } from "next/og";
 export const ogImageSize = { width: 1200, height: 630 };
 
 export function buildOgImage() {
-  const logoPath = join(process.cwd(), "public", "logo-mark-white.png");
+  const logoPath = join(process.cwd(), "public", "apex-visuals-logo-stacked.png");
   const logoSrc = `data:image/png;base64,${readFileSync(logoPath).toString("base64")}`;
 
   return new ImageResponse(
@@ -22,22 +22,11 @@ export function buildOgImage() {
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={logoSrc} width={130} height={130} alt="" />
+        <img src={logoSrc} width={500} height={399} alt="" />
         <div
           style={{
-            marginTop: 36,
-            fontSize: 58,
-            fontWeight: 800,
-            letterSpacing: 6,
-            color: "#f4f3f0",
-          }}
-        >
-          APEX VISUALS LLC
-        </div>
-        <div
-          style={{
-            marginTop: 18,
-            fontSize: 26,
+            marginTop: 44,
+            fontSize: 30,
             letterSpacing: 1,
             color: "rgba(244,243,240,0.62)",
           }}

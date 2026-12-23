@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import Magnetic from "@/components/Magnetic";
 
@@ -18,8 +17,7 @@ export default function Error({
 
   return (
     <div className="flex min-h-[70vh] flex-col items-center justify-center px-6 text-center">
-      <Image src="/logo-mark-white.png" alt="Apex Visuals LLC" width={48} height={48} />
-      <h1 className="mt-8 font-serif text-3xl font-bold sm:text-4xl">
+      <h1 className="font-serif text-3xl font-bold sm:text-4xl">
         Something Went Wrong.
       </h1>
       <p className="mt-4 max-w-md text-fg-muted">
