@@ -187,7 +187,7 @@ export const services: ServiceContent[] = [
     whoFor: [
       "Local businesses launching a new website or campaign",
       "Resorts, campgrounds and attractions selling an experience",
-      "Lehi and Silicon Slopes companies that need a polished company video",
+      "Companies that want one great video showing who they are",
       "Businesses that repeat the same safety talk, welcome or training every day",
       "Anyone who wants aerial and ground footage in one produced piece",
     ],

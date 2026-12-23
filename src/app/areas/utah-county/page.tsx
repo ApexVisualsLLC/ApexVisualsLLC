@@ -25,7 +25,7 @@ const areas = [
   },
   {
     name: "Lehi, American Fork & Pleasant Grove",
-    text: "North Utah County's tech corridor and fast-growing neighborhoods. A strong fit for real estate aerials, company brand films for Silicon Slopes businesses and construction progress content.",
+    text: "North Utah County's tech corridor and fast-growing neighborhoods. A strong fit for real estate aerials, brand films for local companies and construction progress content.",
   },
   {
     name: "Saratoga Springs & Eagle Mountain",
