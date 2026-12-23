@@ -171,15 +171,15 @@ export const services: ServiceContent[] = [
   },
   {
     slug: "brand-films",
-    name: "Cinematic Brand Films",
-    serviceType: "Cinematic brand video production",
-    title: "Business Videographer in Provo, Utah: Brand Films | Apex Visuals",
+    name: "Videography & Brand Films",
+    serviceType: "Videography and video production",
+    title: "Videographer in Provo, Utah: Videos From $300 | Apex Visuals",
     description:
-      "Provo videographer for Utah County businesses. Cinematic brand films and promotional videos with drone and ground footage, starting at $400.",
+      "Provo videographer for businesses across Utah County. Brand films, social media videos and promos, filmed from the ground and the air. Videos start at $300.",
     eyebrow: "Brand Films",
-    h1: "Business Videographer in Provo & Utah County",
+    h1: "Videographer in Provo, Utah",
     intro:
-      "Apex Visuals films and edits videos for businesses in Provo, Orem, Lehi and across Utah County. A brand film tells people what it feels like to be your customer: drone footage and ground footage shot on a Sony A7 IV, edited and color graded into a short film for your website, ads and social channels.",
+      "Clean, cinematic video for any business in Utah County, filmed from the ground and the air.",
     heroImage: {
       src: "/hero-timp-fence.jpg",
       alt: "Mountain framed by tall grass and a wooden fence, photographed by Apex Visuals",
@@ -188,7 +188,6 @@ export const services: ServiceContent[] = [
       "Local businesses launching a new website or campaign",
       "Resorts, campgrounds and attractions selling an experience",
       "Companies that want one great video showing who they are",
-      "Businesses that repeat the same safety talk, welcome or training every day",
       "Anyone who wants aerial and ground footage in one produced piece",
     ],
     included: [
@@ -214,7 +213,7 @@ export const services: ServiceContent[] = [
         name: "Custom",
         price: "Quoted per project",
         priceValue: null,
-        items: ["Multi-day shoots, events and commercial productions", "Orientation, safety and training videos"],
+        items: ["Multi-day shoots, events and commercial productions", "Training and welcome videos"],
       },
     ],
     process: [
@@ -222,7 +221,7 @@ export const services: ServiceContent[] = [
       { title: "Shoot", text: "Aerial and ground footage are captured in one coordinated shoot." },
       { title: "Edit and grade", text: "The film is cut, color graded and set to music, then delivered in the formats you need." },
     ],
-    faqs: [generalFaqs[7], generalFaqs[1], generalFaqs[3], deliverableFaqs[1]],
+    faqs: [pricingFaqs[3], generalFaqs[7], generalFaqs[0], generalFaqs[1], generalFaqs[3], deliverableFaqs[1]],
     related: ["social-media-content", "resorts-and-campgrounds"],
   },
   {

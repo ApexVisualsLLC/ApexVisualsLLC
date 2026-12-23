@@ -7,7 +7,7 @@ import Reveal from "@/components/Reveal";
 import VideoLightbox from "@/components/VideoLightbox";
 import { usePreviewPause } from "@/lib/usePreviewPause";
 
-type Film = { title: string; location: string; category: string; photoSrc: string; previewSrc: string; filmSrc: string };
+type Film = { title: string; location: string; category: string; photoSrc?: string; previewSrc: string; filmSrc?: string; youtubeId?: string; pillarboxed?: boolean };
 
 /* Two finished films side by side. Each moves on its own and opens in full with sound. */
 export default function FilmPair({ heading, films }: { heading: string; films: Film[] }) {
@@ -29,6 +29,8 @@ export default function FilmPair({ heading, films }: { heading: string; films: F
               category={film.category}
               photoSrc={film.photoSrc}
               previewSrc={film.previewSrc}
+              youtubeId={film.youtubeId}
+              pillarboxed={film.pillarboxed}
               previewPaused={paused || !!open}
               onClick={() => setOpen(film)}
               className="rounded-2xl"
@@ -36,7 +38,7 @@ export default function FilmPair({ heading, films }: { heading: string; films: F
           </Reveal>
         ))}
       </div>
-      {open && <VideoLightbox filmSrc={open.filmSrc} title={open.title} onClose={() => setOpen(null)} />}
+      {open && <VideoLightbox filmSrc={open.filmSrc} youtubeId={open.youtubeId} title={open.title} onClose={() => setOpen(null)} />}
     </>
   );
 }

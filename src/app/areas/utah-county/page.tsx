@@ -94,6 +94,13 @@ export default function UtahCountyPage() {
           </Reveal>
         </div>
         <ServiceTiles />
+        <p className="mx-auto max-w-7xl px-6 pt-10 text-lg text-fg-muted md:px-10">
+          Need more than drone footage? Meet your{" "}
+          <Link href="/services/brand-films" className="tap underline hover:text-fg">
+            videographer in Provo
+          </Link>
+          .
+        </p>
       </section>
 
       <section aria-labelledby="cost">

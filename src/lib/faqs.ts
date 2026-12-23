@@ -67,6 +67,11 @@ export const pricingFaqs: FaqItem[] = [
     answer:
       "For projects farther from Provo, any travel cost is included in your quote, so you see the full price before you book.",
   },
+  {
+    question: "How much does a videographer cost in Provo?",
+    answer:
+      "At Apex Visuals, any project with video starts at $300. Social media videos start at $300, and brand films start at $400 for up to 2 hours of filming and a 60-90 second edited video with music. You get a quote for your project before you commit to anything.",
+  },
 ];
 
 export const flightFaqs: FaqItem[] = [

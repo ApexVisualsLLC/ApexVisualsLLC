@@ -14,7 +14,8 @@ import { site } from "@/lib/site";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return services.map((s) => ({ slug: s.slug }));
+  /* Brand films has its own page in ../brand-films. */
+  return services.filter((s) => s.slug !== "brand-films").map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({
