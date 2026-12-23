@@ -91,12 +91,11 @@ const items: WorkItem[] = [
     filmSrc: "/videos/films/mountain-hike.mp4",
   },
   {
-    title: "Golden Hour Karts",
-    location: "West Desert Karting",
-    categories: ["Commercial", "Cinematic"],
-    photoSrc: "/work-posters/golden-hour-karts.jpg",
-    previewSrc: "/videos/work/golden-hour-karts.mp4",
-    filmSrc: "/videos/films/golden-hour-karts.mp4",
+    title: "Nothing With You",
+    location: "Utah",
+    categories: ["Cinematic", "Aerial"],
+    youtubeId: "xKVCmB_V0qY",
+    previewSrc: "/videos/work/nothing-with-you.mp4",
   },
   {
     title: "Maui Landscape",
@@ -113,11 +112,12 @@ const items: WorkItem[] = [
     vertical: true,
   },
   {
-    title: "Nothing With You",
-    location: "Utah",
-    categories: ["Cinematic", "Aerial"],
-    youtubeId: "xKVCmB_V0qY",
-    previewSrc: "/videos/work/nothing-with-you.mp4",
+    title: "Golden Hour Karts",
+    location: "West Desert Karting",
+    categories: ["Commercial", "Cinematic"],
+    photoSrc: "/work-posters/golden-hour-karts.jpg",
+    previewSrc: "/videos/work/golden-hour-karts.mp4",
+    filmSrc: "/videos/films/golden-hour-karts.mp4",
   },
 ];
 
