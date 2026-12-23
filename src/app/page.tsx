@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import FilmEnding from "@/components/FilmEnding";
 import FilmHero from "@/components/FilmHero";
+import SlideOver from "@/components/SlideOver";
 import ServiceTiles from "@/components/ServiceTiles";
 import Reveal from "@/components/Reveal";
 import Eyebrow from "@/components/Eyebrow";
@@ -26,61 +27,66 @@ export const metadata = pageMetadata({
 export default function HomePage() {
   return (
     <>
-      <FilmHero
-        src="/videos/home-reel-2.mp4"
-        phoneSrc="/videos/home-reel-2-phone.mp4"
-        poster="/gallery/home-opening.jpg"
-        alt="Karts racing along a guardrail in the last light of the day, filmed by Apex Visuals"
-      >
-        <h1 className="text-sm font-semibold text-fg/85">
-          Aerial photography &amp; videography in Provo &amp; Utah County
-        </h1>
-        <p className="mt-4 max-w-4xl text-balance font-serif text-5xl font-bold leading-[1.02] tracking-tight sm:text-7xl lg:text-8xl">
-          We See What Others Miss.
-        </p>
-        <p className="mt-6 max-w-xl text-lg leading-relaxed text-fg/85">
-          Clean, cinematic video and photos for any business, from the air and on the ground.
-        </p>
-        <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4 pr-14">
-          <Magnetic className="inline-block">
-            <Link
-              href="/book"
-              className="inline-block rounded-full bg-fg px-8 py-3.5 text-sm font-semibold tracking-wide text-bg transition-opacity hover:opacity-85"
-            >
-              Start a Project
-            </Link>
-          </Magnetic>
-          <Link href="/work" className="tap text-sm font-semibold text-fg underline underline-offset-4 hover:text-fg/80">
-            See our work
-          </Link>
-        </div>
-      </FilmHero>
-
-      <FilmEnding
-        src="/videos/home-karts.mp4"
-        phoneSrc="/videos/home-karts-phone.mp4"
-        poster="/gallery/home-karts.jpg"
-        labelledBy="example"
-        layout="mt-2 min-h-[70svh] items-end md:mt-3 md:min-h-[85svh]"
-        shade="bg-[linear-gradient(to_top,rgb(0_0_0/0.85),rgb(0_0_0/0.6)_60%,transparent_90%)] md:bg-[linear-gradient(to_top,rgb(0_0_0/0.75),transparent_60%),linear-gradient(to_right,rgb(0_0_0/0.6),transparent_60%)]"
-        content="max-w-7xl pb-20 pt-40 md:px-10 md:pb-16"
-      >
-        <Reveal>
-          <p className="text-sm font-semibold text-fg/85">Example project</p>
-          <h2 id="example" className="mt-3 max-w-3xl text-balance font-serif text-4xl font-bold leading-tight sm:text-6xl">
-            West Desert Karting
-          </h2>
-          <p className="mt-4 max-w-md text-balance text-lg leading-relaxed text-fg/85">
-            Fast, close and cinematic, from the ground and the air.
-          </p>
-          <Link
-            href="/work/west-desert-karting"
-            className="mt-7 inline-block rounded-full border border-fg/50 bg-black/30 px-8 py-3.5 text-sm font-semibold tracking-wide transition-colors hover:border-fg hover:bg-fg hover:text-bg"
+      <SlideOver
+        first={
+          <FilmHero
+            src="/videos/home-reel-2.mp4"
+            phoneSrc="/videos/home-reel-2-phone.mp4"
+            poster="/gallery/home-opening.jpg"
+            alt="Karts racing along a guardrail in the last light of the day, filmed by Apex Visuals"
           >
-            See the project
-          </Link>
-        </Reveal>
-      </FilmEnding>
+            <h1 className="text-sm font-semibold text-fg/85">
+              Aerial photography &amp; videography in Provo &amp; Utah County
+            </h1>
+            <p className="mt-4 max-w-4xl text-balance font-serif text-5xl font-bold leading-[1.02] tracking-tight sm:text-7xl lg:text-8xl">
+              We See What Others Miss.
+            </p>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-fg/85">
+              Clean, cinematic video and photos for any business, from the air and on the ground.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4 pr-14">
+              <Magnetic className="inline-block">
+                <Link
+                  href="/book"
+                  className="inline-block rounded-full bg-fg px-8 py-3.5 text-sm font-semibold tracking-wide text-bg transition-opacity hover:opacity-85"
+                >
+                  Start a Project
+                </Link>
+              </Magnetic>
+              <Link href="/work" className="tap text-sm font-semibold text-fg underline underline-offset-4 hover:text-fg/80">
+                See our work
+              </Link>
+            </div>
+          </FilmHero>
+        }
+        second={
+          <FilmEnding
+            src="/videos/home-karts.mp4"
+            phoneSrc="/videos/home-karts-phone.mp4"
+            poster="/gallery/home-karts.jpg"
+            labelledBy="example"
+            layout="min-h-[100svh] items-end"
+            shade="bg-[linear-gradient(to_top,rgb(0_0_0/0.85),rgb(0_0_0/0.6)_60%,transparent_90%)] md:bg-[linear-gradient(to_top,rgb(0_0_0/0.75),transparent_60%),linear-gradient(to_right,rgb(0_0_0/0.6),transparent_60%)]"
+            content="max-w-7xl pb-20 pt-40 md:px-10 md:pb-16"
+          >
+            <Reveal>
+              <p className="text-sm font-semibold text-fg/85">Example project</p>
+              <h2 id="example" className="mt-3 max-w-3xl text-balance font-serif text-4xl font-bold leading-tight sm:text-6xl">
+                West Desert Karting
+              </h2>
+              <p className="mt-4 max-w-md text-balance text-lg leading-relaxed text-fg/85">
+                Fast, close and cinematic, from the ground and the air.
+              </p>
+              <Link
+                href="/work/west-desert-karting"
+                className="mt-7 inline-block rounded-full border border-fg/50 bg-black/30 px-8 py-3.5 text-sm font-semibold tracking-wide transition-colors hover:border-fg hover:bg-fg hover:text-bg"
+              >
+                See the project
+              </Link>
+            </Reveal>
+          </FilmEnding>
+        }
+      />
 
       <section aria-labelledby="what-we-film">
         <div className="mx-auto max-w-7xl px-6 pb-12 pt-24 md:px-10 md:pb-16 md:pt-36">
