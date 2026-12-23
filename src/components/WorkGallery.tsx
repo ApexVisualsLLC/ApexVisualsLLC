@@ -19,6 +19,8 @@ type WorkItem = {
   photoSrc?: string;
   previewSrc?: string;
   youtubeId?: string;
+  /* Finished film hosted on the site (public/videos/films/), for films that aren't on YouTube. */
+  filmSrc?: string;
   vertical?: boolean;
   /* 4:3 footage whose YouTube thumbnail has black side bars baked in — see VideoThumb. */
   pillarboxed?: boolean;
@@ -41,6 +43,14 @@ const items: WorkItem[] = [
     pillarboxed: true,
   },
   {
+    title: "West Desert Karting",
+    location: "Utah",
+    categories: ["Commercial", "Aerial"],
+    photoSrc: "/work-posters/west-desert.jpg",
+    previewSrc: "/videos/work/west-desert.mp4",
+    filmSrc: "/videos/films/west-desert.mp4",
+  },
+  {
     title: "Desert Run",
     location: "Southern Utah",
     categories: ["Aerial"],
@@ -61,6 +71,14 @@ const items: WorkItem[] = [
     categories: ["Cinematic"],
     youtubeId: "zar_fTE1TUs",
     previewSrc: "/videos/work/peace.mp4",
+  },
+  {
+    title: "Mountain Hike",
+    location: "Utah",
+    categories: ["Cinematic"],
+    photoSrc: "/work-posters/mountain-hike.jpg",
+    previewSrc: "/videos/work/mountain-hike.mp4",
+    filmSrc: "/videos/films/mountain-hike.mp4",
   },
   {
     title: "Maui Landscape",
@@ -110,9 +128,7 @@ export default function WorkGallery() {
   const [choice, setChoice] = useState<boolean | null>(null);
   const paused = choice ?? reduced;
   const [active, setActive] = useState<(typeof tabs)[number]>("All");
-  const [openVideo, setOpenVideo] = useState<{ id: string; title: string; vertical: boolean } | null>(
-    null
-  );
+  const [openVideo, setOpenVideo] = useState<WorkItem | null>(null);
   const visible =
     active === "All" ? items : items.filter((item) => item.categories.includes(active));
 
@@ -169,16 +185,7 @@ export default function WorkGallery() {
               youtubeId={item.youtubeId}
               vertical={item.vertical}
               pillarboxed={item.pillarboxed}
-              onClick={
-                item.youtubeId
-                  ? () =>
-                      setOpenVideo({
-                        id: item.youtubeId!,
-                        title: item.title,
-                        vertical: !!item.vertical,
-                      })
-                  : undefined
-              }
+              onClick={item.youtubeId || item.filmSrc ? () => setOpenVideo(item) : undefined}
               featured={i === 0}
               className="rounded-2xl"
             />
@@ -196,7 +203,8 @@ export default function WorkGallery() {
 
       {openVideo && (
         <VideoLightbox
-          youtubeId={openVideo.id}
+          youtubeId={openVideo.youtubeId}
+          filmSrc={openVideo.filmSrc}
           title={openVideo.title}
           vertical={openVideo.vertical}
           onClose={() => setOpenVideo(null)}

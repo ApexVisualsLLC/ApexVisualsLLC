@@ -70,11 +70,14 @@ const RETRY_DELAYS_MS = [250, 750, 1500, 3000];
 
 export default function VideoLightbox({
   youtubeId,
+  filmSrc,
   title,
   vertical = false,
   onClose,
 }: {
-  youtubeId: string;
+  youtubeId?: string;
+  /* Plays a film hosted on the site instead of a YouTube embed. */
+  filmSrc?: string;
   title: string;
   vertical?: boolean;
   onClose: () => void;
@@ -95,6 +98,7 @@ export default function VideoLightbox({
   }, [onClose]);
 
   useEffect(() => {
+    if (!youtubeId) return;
     let cancelled = false;
     const retryTimers: ReturnType<typeof setTimeout>[] = [];
 
@@ -160,14 +164,25 @@ export default function VideoLightbox({
         }`}
         onClick={(e) => e.stopPropagation()}
       >
-        <iframe
-          ref={iframeRef}
-          src={`https://www.youtube.com/embed/${youtubeId}?autoplay=1&rel=0&enablejsapi=1&vq=hd1080&origin=${encodeURIComponent(window.location.origin)}`}
-          title={title}
-          className="absolute inset-0 h-full w-full"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowFullScreen
-        />
+        {youtubeId ? (
+          <iframe
+            ref={iframeRef}
+            src={`https://www.youtube.com/embed/${youtubeId}?autoplay=1&rel=0&enablejsapi=1&vq=hd1080&origin=${encodeURIComponent(window.location.origin)}`}
+            title={title}
+            className="absolute inset-0 h-full w-full"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+          />
+        ) : (
+          <video
+            src={filmSrc}
+            title={title}
+            className="absolute inset-0 h-full w-full"
+            controls
+            autoPlay
+            playsInline
+          />
+        )}
       </div>
     </div>
   );
