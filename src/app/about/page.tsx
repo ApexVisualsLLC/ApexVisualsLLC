@@ -15,7 +15,7 @@ export const metadata = pageMetadata({
 
 const bio = [
   "I started filming because I couldn't stop noticing things other people walked right past. I bought a drone, then a cinema camera, then another drone. Over four years, it grew from a passion into a business.",
-  "Now I film for resorts, campgrounds, a go-kart track and local businesses, and I study Information Systems at BYU. When you hire Apex Visuals, you talk to me, I film it, and I edit it.",
+  "Now I film for resorts, campgrounds, a go-kart track and local businesses, and I study creative advertising at BYU. When you hire Apex Visuals, you talk to me, I film it, and I edit it.",
 ];
 
 const places = [
