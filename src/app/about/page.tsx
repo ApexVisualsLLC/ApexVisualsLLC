@@ -27,11 +27,25 @@ const places = [
     position: "object-[66%_50%]",
   },
   {
+    name: "The Tetons",
+    text: "Trails that end at giant peaks.",
+    src: "/places/tetons.jpg",
+    alt: "Russell on a trail with an orange backpack, facing the snowy Grand Teton in Wyoming",
+    position: "object-[50%_60%]",
+  },
+  {
     name: "Capitol Reef",
-    text: "Badlands that look like another planet.",
+    text: "Like walking on the moon.",
     src: "/places/capitol-reef.jpg",
     alt: "Russell on a rock tip high above gray, rippled badlands near Capitol Reef, Utah",
     position: "object-[50%_100%]",
+  },
+  {
+    name: "New Mexico",
+    text: "Shiprock and big desert skies.",
+    src: "/places/new-mexico.jpg",
+    alt: "Russell standing in the desert in front of Shiprock, New Mexico, under a golden sky",
+    position: "object-[50%_50%]",
   },
   {
     name: "Alta",
@@ -41,6 +55,13 @@ const places = [
     position: "object-[50%_70%]",
   },
   {
+    name: "Southern Utah",
+    text: "Red rock and desert roads.",
+    src: "/about-hero-arch.jpg",
+    alt: "Russell standing on a small red rock arch at sunset",
+    position: "object-[68%_50%]",
+  },
+  {
     name: "Fish Lake",
     text: "A green lake ringed by fall color.",
     src: "/places/fish-lake.jpg",
@@ -48,15 +69,8 @@ const places = [
     position: "object-[64%_50%]",
   },
   {
-    name: "Southern Utah",
-    text: "Red rock canyons and long desert roads.",
-    src: "/about-hero-arch.jpg",
-    alt: "Russell standing on a small red rock arch at sunset",
-    position: "object-[68%_50%]",
-  },
-  {
     name: "Provo",
-    text: "Home now, with sunsets over Utah Lake.",
+    text: "Home now, above Utah Lake.",
     src: "/places/provo-sunset.jpg",
     alt: "Russell looking out over Provo and Utah Lake at sunset",
     position: "object-[48%_50%]",
@@ -129,22 +143,22 @@ export default function AboutPage() {
           <ul
             tabIndex={0}
             aria-label="Places, scroll sideways on a phone"
-            className="-mx-6 mt-12 flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 pb-3 [scroll-padding-inline:1.5rem] md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0"
+            className="-mx-6 mt-12 flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 pb-3 [scroll-padding-inline:1.5rem] md:mx-0 md:grid md:grid-cols-2 md:overflow-visible lg:grid-cols-4 md:px-0 md:pb-0"
           >
             {places.map((place, i) => (
               <li key={place.name} className="w-[78%] shrink-0 snap-start sm:w-[46%] md:w-auto">
-                <Reveal delay={(i % 3) * 80}>
-                  <div className="group relative aspect-[4/5] overflow-hidden rounded-2xl">
+                <Reveal delay={(i % 4) * 80}>
+                  <div className="group relative aspect-[3/4] overflow-hidden rounded-2xl">
                     <Image
                       src={place.src}
                       alt={place.alt}
                       fill
-                      sizes="(min-width: 768px) 60vw, 130vw"
+                      sizes="(min-width: 1024px) 45vw, (min-width: 768px) 80vw, 130vw"
                       quality={90}
                       className={`object-cover transition-transform duration-700 motion-safe:group-hover:scale-105 ${place.position}`}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
-                    <div className="absolute inset-x-0 bottom-0 p-6">
+                    <div className="absolute inset-x-0 bottom-0 p-5">
                       <h3 className="font-serif text-2xl font-bold">{place.name}</h3>
                       <p className="mt-1 text-sm text-fg/85">{place.text}</p>
                     </div>
