@@ -31,7 +31,7 @@ const DRIFT = 0.05; // radians a second
 
 type Props = {
   src: string;
-  /* Up to 4096px wide, for phones and older graphics chips. */
+  /* About 5760px wide, for phones. */
   smallSrc: string;
   /* Flat still of the opening view; stays up until the 360 picture is ready, or if it can't run. */
   still: string;
@@ -124,7 +124,7 @@ export default function LookAround({ src, smallSrc, still, alt, title, location,
       } else {
         last = 0;
       }
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      const ratio = Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 3 : 2);
       const w = Math.round(el.clientWidth * ratio);
       const h = Math.round(el.clientHeight * ratio);
       if (el.width !== w || el.height !== h) {
@@ -142,19 +142,31 @@ export default function LookAround({ src, smallSrc, still, alt, title, location,
     };
     redraw.current = ask;
 
-    const big = gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 8192 && window.innerWidth >= 768;
+    const max = gl.getParameter(gl.MAX_TEXTURE_SIZE);
+    const big = max >= 8192 && window.innerWidth >= 768;
     const picture = new window.Image();
-    picture.onload = () => {
+    picture.src = big ? src : smallSrc;
+    const show = () => {
       if (cancelled) return;
+      /* Older graphics chips can't hold the full picture, so shrink it to fit. */
+      let pixels: TexImageSource = picture;
+      if (picture.width > max) {
+        const fit = document.createElement("canvas");
+        fit.width = max;
+        fit.height = max / 2;
+        fit.getContext("2d")!.drawImage(picture, 0, 0, max, max / 2);
+        pixels = fit;
+      }
       gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, picture);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, pixels);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       loaded = true;
       ask();
       setReady(true);
     };
-    picture.src = big ? src : smallSrc;
+    /* Unpacks off to the side first, so the page doesn't stutter. A failure leaves the still up. */
+    picture.decode().then(show, () => {});
 
     const lost = (e: Event) => {
       e.preventDefault();

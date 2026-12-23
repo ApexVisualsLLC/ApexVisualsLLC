@@ -16,6 +16,8 @@ type WorkItem = {
      the card to that tab too — e.g. a Commercial video that's also drone footage can list
      ["Commercial", "Aerial"] to appear under both without leaving Commercial. */
   categories: Category[];
+  /* Client work only: one line on what the video was made for. Russell checks these. */
+  purpose?: string;
   photoSrc?: string;
   previewSrc?: string;
   youtubeId?: string;
@@ -38,6 +40,7 @@ const items: WorkItem[] = [
   {
     title: "Resort Highlight Video",
     location: "Jellystone Zion",
+    purpose: "Shows families all there is to do",
     categories: ["Commercial"],
     youtubeId: "OIJLkrlNbNk",
     previewSrc: "/videos/work/resort-highlight.mp4",
@@ -47,6 +50,7 @@ const items: WorkItem[] = [
   {
     title: "West Desert Karting",
     location: "Utah",
+    purpose: "Orientation video for new drivers",
     categories: ["Commercial", "Aerial"],
     photoSrc: "/work-posters/west-desert.jpg",
     previewSrc: "/videos/work/west-desert.mp4",
@@ -62,6 +66,7 @@ const items: WorkItem[] = [
   {
     title: "Racing Water Slides — 360 Aerial",
     location: "Jellystone Zion",
+    purpose: "Social clip that puts you right beside the slides",
     categories: ["Commercial", "Aerial"],
     youtubeId: "IWPkTmCEmZE",
     previewSrc: "/videos/work/slides-360.mp4",
@@ -77,6 +82,7 @@ const items: WorkItem[] = [
   {
     title: "Friday Night Party",
     location: "Jellystone Zion",
+    purpose: "Social clip that shows off the Friday night fun",
     categories: ["Commercial"],
     youtubeId: "jWHG1yUGaK4",
     previewSrc: "/videos/work/friday-night.mp4",
@@ -106,6 +112,7 @@ const items: WorkItem[] = [
   {
     title: "360° Tiny Planet",
     location: "Jellystone Zion",
+    purpose: "Social clip made to stop the scroll",
     categories: ["Commercial", "Aerial"],
     youtubeId: "-TgBc5kIQK8",
     previewSrc: "/videos/work/tiny-planet.mp4",
@@ -114,6 +121,7 @@ const items: WorkItem[] = [
   {
     title: "Golden Hour Karts",
     location: "West Desert Karting",
+    purpose: "Instagram edit that shows the thrill of the track",
     categories: ["Commercial", "Cinematic"],
     photoSrc: "/work-posters/golden-hour-karts.jpg",
     previewSrc: "/videos/work/golden-hour-karts.mp4",
@@ -190,6 +198,7 @@ export default function WorkGallery() {
             <VideoThumb
               title={item.title}
               location={item.location}
+              purpose={item.purpose}
               category={item.categories[0]}
               photoSrc={item.photoSrc}
               previewSrc={item.previewSrc}

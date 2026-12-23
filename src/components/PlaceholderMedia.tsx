@@ -71,10 +71,13 @@ export function VideoThumb({
   aspectClassName,
   pillarboxed = false,
   onClick,
+  purpose,
   className = "",
 }: {
   title: string;
   location: string;
+  /* Optional line on what the video was made for. */
+  purpose?: string;
   category: string;
   featured?: boolean;
   /* Overrides the card's aspect ratio (e.g. "aspect-[4/3]") for footage that is neither
@@ -176,11 +179,12 @@ export function VideoThumb({
         </svg>
       </span>
 
-      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0a0704]/90 to-transparent p-4">
+      <div className={`absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0a0704]/90 ${purpose ? "via-[#0a0704]/60 " : ""}to-transparent p-4`}>
         <p className={featured ? "text-lg font-medium text-fg" : "text-sm font-medium text-fg"}>
           {title}
         </p>
         <p className="text-xs text-fg-faint">{location}</p>
+        {purpose && <p className={`mt-1.5 text-fg/90 ${featured ? "text-sm sm:text-base" : "text-sm"}`}>{purpose}</p>}
       </div>
     </div>
   );

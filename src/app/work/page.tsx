@@ -1,10 +1,12 @@
 import { pageMetadata } from "@/lib/seo";
+import { featuredTestimonial } from "@/lib/testimonials";
 import { videoListSchema } from "@/lib/videos";
 import JsonLd from "@/components/JsonLd";
 import Link from "next/link";
 import WorkGallery from "@/components/WorkGallery";
 import PhotoReel from "@/components/PhotoReel";
 import LookAround from "@/components/LookAround";
+import FilmEnding from "@/components/FilmEnding";
 import Eyebrow from "@/components/Eyebrow";
 import Reveal from "@/components/Reveal";
 import Magnetic from "@/components/Magnetic";
@@ -18,7 +20,8 @@ export const metadata = pageMetadata({
 
 export default function WorkPage() {
   return (
-    <div className="mx-auto max-w-7xl px-6 py-20 md:px-10 md:py-28">
+    <>
+    <div className="mx-auto max-w-7xl px-6 pb-24 pt-20 md:px-10 md:pb-32 md:pt-28">
       <JsonLd data={videoListSchema()} />
       <Reveal>
         <Eyebrow>Portfolio</Eyebrow>
@@ -69,9 +72,9 @@ export default function WorkPage() {
             One 360&deg; picture from our drone, right beside the racing slides at sunset.
           </p>
           <LookAround
-            src="/360/racing-slides.webp"
-            smallSrc="/360/racing-slides-small.webp"
-            still="/360/racing-slides-still.jpg"
+            src="/360/racing-slides-8k.webp"
+            smallSrc="/360/racing-slides-phone.webp"
+            still="/360/racing-slides-view.jpg"
             alt="360 degree aerial view of the Jellystone Zion water park at sunset, beside the racing water slides."
             title="Racing Water Slides at Sunset"
             location="Jellystone Zion"
@@ -81,25 +84,49 @@ export default function WorkPage() {
         </Reveal>
       </section>
 
-      <div className="mt-20 flex flex-wrap items-center gap-4 border-t border-border pt-10">
-        <p className="text-fg-muted">Like what you see?</p>
-        <Magnetic>
-          <Link
-            href="/services"
-            className="inline-block rounded-full border border-fg/30 px-5 py-2.5 text-sm font-semibold tracking-wide transition-colors hover:border-fg hover:bg-fg hover:text-bg"
-          >
-            View Services & Pricing
-          </Link>
-        </Magnetic>
-        <Magnetic>
-          <Link
-            href="/book"
-            className="inline-block rounded-full bg-fg px-5 py-2.5 text-sm font-semibold tracking-wide text-bg transition-opacity hover:opacity-85"
-          >
-            Start a Project
-          </Link>
-        </Magnetic>
-      </div>
+      <Reveal>
+        <figure className="mx-auto mt-24 max-w-4xl text-center md:mt-32">
+          <blockquote className="text-balance font-serif text-2xl leading-snug sm:text-4xl sm:leading-snug">
+            &ldquo;{featuredTestimonial.quote}&rdquo;
+          </blockquote>
+          <figcaption className="mt-8">
+            <span className="block font-medium">{featuredTestimonial.name}</span>
+            <span className="text-sm text-fg-muted">{featuredTestimonial.role}</span>
+          </figcaption>
+        </figure>
+      </Reveal>
     </div>
+
+    <FilmEnding src="/videos/work-ending.mp4" poster="/gallery/work-ending.jpg">
+      <Reveal>
+        <h2 id="ending" className="text-balance font-serif text-5xl font-bold leading-[1.05] sm:text-7xl">
+          Now let&apos;s make yours.
+        </h2>
+        <p className="mx-auto mt-6 max-w-xl text-balance text-lg leading-relaxed text-fg/85">
+          You&apos;ve seen what we can do. Tell us what you have in mind, and we&apos;ll send a quote
+          made for it.
+        </p>
+        <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <Magnetic>
+            <Link
+              href="/book"
+              className="inline-block rounded-full bg-fg px-10 py-4 text-base font-semibold tracking-wide text-bg transition-opacity hover:opacity-85"
+            >
+              Start a Project
+            </Link>
+          </Magnetic>
+          <Magnetic>
+            <Link
+              href="/services"
+              className="inline-block rounded-full border border-fg/50 bg-black/30 px-10 py-4 text-base font-semibold tracking-wide transition-colors hover:border-fg hover:bg-fg hover:text-bg"
+            >
+              View Services &amp; Pricing
+            </Link>
+          </Magnetic>
+        </div>
+        <p className="mt-7 text-sm text-fg/75">Photos starting at $175. Videos starting at $300.</p>
+      </Reveal>
+    </FilmEnding>
+    </>
   );
 }
