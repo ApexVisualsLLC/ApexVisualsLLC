@@ -12,10 +12,9 @@ export default function GrainOverlay() {
           animation: "grain-shift 0.5s steps(10) infinite",
         }}
       />
-      {/* Below the header (z-50), so the dark corners never dim the logo. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-[49]"
+        className="pointer-events-none fixed inset-0 z-[59]"
         style={{
           background:
             "radial-gradient(ellipse at center, transparent 45%, rgba(6,4,2,0.55) 100%)",

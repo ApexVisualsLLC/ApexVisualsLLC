@@ -22,7 +22,7 @@ export function buildOgImage() {
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={logoSrc} width={500} height={399} alt="" />
+        <img src={logoSrc} width={410} height={327} alt="" />
         <div
           style={{
             marginTop: 44,

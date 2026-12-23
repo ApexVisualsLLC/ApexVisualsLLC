@@ -35,16 +35,16 @@ export default function Nav() {
           : "bg-transparent border-b border-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 md:px-10 xl:py-3">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 md:px-10">
         <Link href="/" className="shrink-0" aria-label="Apex Visuals LLC home">
           <Image
             src="/apex-visuals-logo-wide.png"
             alt="Apex Visuals LLC"
             width={1212}
             height={192}
-            sizes="320px"
+            sizes="240px"
             priority
-            className="h-10 w-auto max-[359px]:h-8 xl:h-12"
+            className="h-8 w-auto xl:h-[38px]"
           />
         </Link>
 
