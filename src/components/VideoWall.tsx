@@ -8,14 +8,14 @@ const FADE_WINDOW = 0.18;
 type Clip = { src: string; label: string; focus: string };
 
 const clips: Clip[] = [
-  { src: "/videos/jellystone-social-01.mp4", label: "Water slide", focus: "50% 75%" },
-  { src: "/videos/jellystone-social-02.mp4", label: "Racing slides", focus: "50% 88%" },
-  { src: "/videos/jellystone-social-04.mp4", label: "Toilet bowl slide", focus: "50% 55%" },
-  { src: "/videos/jellystone-social-05.mp4", label: "Lazy river", focus: "50% 68%" },
-  { src: "/videos/jellystone-social-06.mp4", label: "Racing slides", focus: "50% 58%" },
-  { src: "/videos/jellystone-social-07.mp4", label: "Lazy river tubes", focus: "50% 62%" },
-  { src: "/videos/jellystone-social-08.mp4", label: "Toilet bowl slide", focus: "50% 50%" },
-  { src: "/videos/jellystone-social-09.mp4", label: "Splash boat", focus: "50% 65%" },
+  { src: "/videos/social/01.mp4", label: "Water slide", focus: "50% 75%" },
+  { src: "/videos/social/02.mp4", label: "Racing slides", focus: "50% 88%" },
+  { src: "/videos/social/04.mp4", label: "Toilet bowl slide", focus: "50% 55%" },
+  { src: "/videos/social/05.mp4", label: "Lazy river", focus: "50% 68%" },
+  { src: "/videos/social/06.mp4", label: "Racing slides", focus: "50% 58%" },
+  { src: "/videos/social/07.mp4", label: "Lazy river tubes", focus: "50% 62%" },
+  { src: "/videos/social/08.mp4", label: "Toilet bowl slide", focus: "50% 50%" },
+  { src: "/videos/social/09.mp4", label: "Splash boat", focus: "50% 65%" },
 ];
 
 function LoopingClip({
@@ -80,9 +80,9 @@ function LoopingClip({
       loop
       playsInline
       /* Nothing downloads until the clip scrolls into view and play() runs; the poster
-         fills the tile until then. Together the clips are about 13 MB. */
+         fills the tile until then. Together the clips are about 6 MB. */
       preload="none"
-      poster={src.replace("/videos/", "/videos/posters/").replace(".mp4", ".jpg")}
+      poster={src.replace("/videos/social/", "/videos/posters/jellystone-social-").replace(".mp4", ".jpg")}
       style={{ objectPosition: focus }}
       className={`transition-opacity duration-75 ease-linear ${className}`}
     />
@@ -98,7 +98,7 @@ export default function VideoWall() {
       <div className="grid grid-cols-4 auto-rows-[90px] gap-1.5 overflow-hidden rounded-2xl sm:auto-rows-[110px] md:auto-rows-[130px]">
         <div className="relative col-span-2 row-span-2 overflow-hidden">
           <LoopingClip
-            src="/videos/jellystone-social-featured.mp4"
+            src="/videos/social/featured.mp4"
             focus="50% 48%"
             className={`h-full w-full object-cover ${FILM_GRADE}`}
           />
