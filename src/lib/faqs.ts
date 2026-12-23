@@ -7,7 +7,7 @@ export const generalFaqs: FaqItem[] = [
   {
     question: "What areas do you serve?",
     answer:
-      "Apex Visuals is based in Provo and serves all of Utah County, including Orem, Lehi, American Fork, Pleasant Grove, Lindon, Vineyard, Springville, Spanish Fork, Mapleton, Salem, Saratoga Springs and Eagle Mountain. Larger projects elsewhere in Utah are welcome; mention your location when you reach out.",
+      "Apex Visuals is based in Provo and serves all of Utah County, including Orem, Lehi, American Fork, Pleasant Grove, Lindon, Vineyard, Springville, Spanish Fork, Mapleton, Salem, Saratoga Springs and Eagle Mountain. Places within about an hour of Provo, such as Salt Lake City, Park City and Heber City, are welcome too. Farther out in Utah, Apex Visuals takes on large projects. Mention your location when you reach out.",
   },
   {
     question: "How long does delivery take?",

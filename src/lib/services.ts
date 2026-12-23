@@ -37,9 +37,9 @@ export const services: ServiceContent[] = [
     slug: "real-estate-drone-photography",
     name: "Real Estate Drone Photography",
     serviceType: "Real estate aerial photography",
-    title: "Real Estate Drone Photography in Provo & Utah County | Apex Visuals",
+    title: "Real Estate Drone Photography in Provo, Utah | Apex Visuals",
     description:
-      "Aerial listing photos from $175 and photo + video bundles from $300, delivered in 5-7 business days. FAA Part 107 certified drone pilot serving Provo, Orem, Lehi and Utah County.",
+      "Aerial listing photos from $175, photo + video bundles from $300, delivered in 5-7 business days. FAA certified pilot serving Provo, Orem and Utah County.",
     eyebrow: "Real Estate",
     h1: "Real Estate Drone Photography in Utah County",
     intro:
@@ -100,9 +100,9 @@ export const services: ServiceContent[] = [
     slug: "construction-progress",
     name: "Construction Progress Photos & Video",
     serviceType: "Construction progress drone photography",
-    title: "Construction Progress Drone Photos & Video in Utah County | Apex Visuals",
+    title: "Construction Progress Drone Photos in Utah County | Apex Visuals",
     description:
-      "Construction progress drone photos and video for home builders, developers and general contractors in Utah County, with matching angles from one visit to the next.",
+      "Construction progress drone photos and video for builders and contractors in Provo and Utah County, with matching angles from one visit to the next.",
     eyebrow: "Construction",
     h1: "Construction Progress Drone Photos & Video",
     intro:
@@ -173,9 +173,9 @@ export const services: ServiceContent[] = [
     slug: "brand-films",
     name: "Cinematic Brand Films",
     serviceType: "Cinematic brand video production",
-    title: "Business Videographer in Provo, Utah: Brand Films & Video | Apex Visuals",
+    title: "Business Videographer in Provo, Utah: Brand Films | Apex Visuals",
     description:
-      "Provo videographer for Utah County businesses. Brand films, promotional videos and orientation videos with drone and ground footage, from $400, filmed and edited by one person.",
+      "Provo videographer for Utah County businesses. Cinematic brand films and promotional videos with drone and ground footage, starting at $400.",
     eyebrow: "Brand Films",
     h1: "Business Videographer in Provo & Utah County",
     intro:
@@ -229,9 +229,9 @@ export const services: ServiceContent[] = [
     slug: "social-media-content",
     name: "Social Media Video Content",
     serviceType: "Short-form social media video production",
-    title: "Social Media Video Content for Utah County Businesses | Apex Visuals",
+    title: "Social Media Videos for Utah County Businesses | Apex Visuals",
     description:
-      "Short-form vertical video for Instagram Reels, TikTok and YouTube Shorts, quoted per project. Filmed and edited in Provo for businesses across Utah County.",
+      "Short-form vertical video for Instagram Reels, TikTok and YouTube Shorts, starting at $300. Filmed and edited for businesses in Provo and Utah County.",
     eyebrow: "Social Media",
     h1: "Social Media Video for Local Businesses",
     intro:
@@ -277,9 +277,9 @@ export const services: ServiceContent[] = [
     slug: "resorts-and-campgrounds",
     name: "Resort & Campground Photo and Video",
     serviceType: "Resort and campground aerial photography and video",
-    title: "Resort & Campground Drone Photography and Video in Utah | Apex Visuals",
+    title: "Resort & Campground Drone Video in Utah | Apex Visuals",
     description:
-      "Aerial photos, guest-experience imagery and promotional video for resorts, campgrounds, RV parks and attractions in Utah. See the work Apex Visuals created for Jellystone Zion.",
+      "Aerial photos, guest photos and promotional video for Utah resorts, campgrounds and RV parks. Video starts at $400. See our work for Jellystone Zion.",
     eyebrow: "Resorts & Campgrounds",
     h1: "Resort & Campground Photography and Video",
     intro:

@@ -8,10 +8,13 @@ import FilmToggle from "@/components/FilmToggle";
    once it's on screen, and stays a still for anyone who prefers reduced motion. */
 export default function FilmEnding({
   src,
+  phoneSrc,
   poster,
   children,
 }: {
   src: string;
+  /* Smaller file for phones, cropped to the part a tall screen shows. */
+  phoneSrc?: string;
   poster: string;
   children: React.ReactNode;
 }) {
@@ -46,7 +49,6 @@ export default function FilmEnding({
       <Image src={poster} alt="" fill sizes="100vw" quality={90} className="object-cover" />
       <video
         ref={video}
-        src={src}
         muted
         loop
         playsInline
@@ -61,7 +63,10 @@ export default function FilmEnding({
         className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
           started ? "opacity-100" : "opacity-0"
         }`}
-      />
+      >
+        {phoneSrc && <source media="(max-width: 639px)" src={phoneSrc} type="video/mp4" />}
+        <source src={src} type="video/mp4" />
+      </video>
       <div className="absolute inset-0 bg-gradient-to-b from-bg via-black/60 to-bg" />
       <div className="relative z-10 mx-auto w-full max-w-5xl px-6 py-28 text-center">{children}</div>
       <FilmToggle playing={playing} onClick={toggle} className="bottom-6 right-6 md:right-10" />

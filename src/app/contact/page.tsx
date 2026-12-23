@@ -27,9 +27,9 @@ const quoteSteps = [
 ];
 
 export const metadata = pageMetadata({
-  title: "Get a Drone Photography Quote in Provo & Utah County | Apex Visuals",
+  title: "Get a Drone Photo or Video Quote in Provo, Utah | Apex Visuals",
   description:
-    "Request a quote for drone photography, aerial video or social media content in Provo and Utah County. Replies within 24 hours.",
+    "Tell us about your project and get a quote for drone photography, business video or social media video in Provo and Utah County. Replies within 24 hours.",
   path: "/contact",
 });
 
@@ -63,12 +63,12 @@ export default function ContactPage() {
 
       <div className="mt-14 border-t border-border pt-8 text-sm text-fg-muted">
         <p>
-          <a href="mailto:apexvisualsutah@gmail.com" className="hover:text-fg">
+          <a href="mailto:apexvisualsutah@gmail.com" className="tap hover:text-fg">
             apexvisualsutah@gmail.com
           </a>
         </p>
         <p className="mt-1">
-          <a href="tel:+18088664664" className="hover:text-fg">
+          <a href="tel:+18088664664" className="tap hover:text-fg">
             (808) 866-4664
           </a>
         </p>

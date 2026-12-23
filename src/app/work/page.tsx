@@ -1,6 +1,7 @@
 import { pageMetadata } from "@/lib/seo";
 import { featuredTestimonial } from "@/lib/testimonials";
 import { videoListSchema } from "@/lib/videos";
+import { workPhotos } from "@/lib/workPhotos";
 import JsonLd from "@/components/JsonLd";
 import Link from "next/link";
 import WorkGallery from "@/components/WorkGallery";
@@ -12,9 +13,9 @@ import Reveal from "@/components/Reveal";
 import Magnetic from "@/components/Magnetic";
 
 export const metadata = pageMetadata({
-  title: "Drone & Aerial Video Portfolio: Utah Resorts, Brands & Landscapes | Apex Visuals",
+  title: "Drone Video & Photo Portfolio in Provo, Utah | Apex Visuals",
   description:
-    "Aerial drone photography, cinematic video and social media content by Apex Visuals, including resort work for Jellystone Zion and Glampers RV in Utah.",
+    "Watch films and social clips and see aerial photos by Apex Visuals, a Provo, Utah drone videographer. Work for Jellystone Zion, West Desert Karting and more.",
   path: "/work",
 });
 
@@ -60,7 +61,7 @@ export default function WorkPage() {
             We shoot photo projects too, from the ground and from the air, starting at $175.
           </p>
         </Reveal>
-        <PhotoReel />
+        <PhotoReel photos={workPhotos} />
       </section>
 
       <section className="mt-20" aria-labelledby="look-around">
@@ -97,7 +98,7 @@ export default function WorkPage() {
       </Reveal>
     </div>
 
-    <FilmEnding src="/videos/work-ending.mp4" poster="/gallery/work-ending.jpg">
+    <FilmEnding src="/videos/work-ending.mp4" phoneSrc="/videos/work-ending-phone.mp4" poster="/gallery/work-ending.jpg">
       <Reveal>
         <h2 id="ending" className="text-balance font-serif text-5xl font-bold leading-[1.05] sm:text-7xl">
           Now let&apos;s make yours.

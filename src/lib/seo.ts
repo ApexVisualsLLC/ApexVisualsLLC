@@ -53,7 +53,7 @@ export function businessSchema() {
     name: site.name,
     alternateName: site.shortName,
     description:
-      "Aerial photographer and videographer in Provo, Utah, founded by FAA Part 107 certified drone pilot Russell Bowden. Drone and ground photography and video for real estate, construction, resorts and local businesses across Utah County.",
+      "Aerial photographer and videographer in Provo, Utah, founded by FAA Part 107 certified drone pilot Russell Bowden. Drone and ground photography and video for real estate, construction, resorts and local businesses in Provo, Utah County and places within about an hour. Photos start at $175 and videos start at $300.",
     url: site.url,
     logo: absoluteUrl("/logo-full-white.png"),
     image: [absoluteUrl("/hero-timp-sunset.jpg"), absoluteUrl("/logo-full-white.png")],
@@ -73,7 +73,7 @@ export function businessSchema() {
     },
     areaServed: [
       { "@type": "AdministrativeArea", name: "Utah County, Utah" },
-      ...site.serviceArea.map((name) => ({ "@type": "City", name: `${name}, Utah` })),
+      ...[...site.serviceArea, ...site.nearbyArea].map((name) => ({ "@type": "City", name: `${name}, Utah` })),
     ],
     founder: { "@id": personId },
     sameAs: [...site.sameAs],

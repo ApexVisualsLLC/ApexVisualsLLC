@@ -2,10 +2,12 @@ import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 import { services } from "@/lib/services";
 import { posts } from "@/lib/posts";
+import { workPhotos } from "@/lib/workPhotos";
+import { hostedFilms } from "@/lib/videos";
 
 /* Update a date when that page's content really changes; search engines trust lastmod
    only when it is accurate. */
-const SITE_UPDATED = "2026-12-21";
+const SITE_UPDATED = "2026-12-23";
 
 const staticPages: { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" }[] = [
   { path: "", priority: 1, changeFrequency: "weekly" },
@@ -27,6 +29,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: SITE_UPDATED,
       changeFrequency: p.changeFrequency,
       priority: p.priority,
+      /* Points Google Images and Google Video at the portfolio. */
+      ...(p.path === "/work"
+        ? {
+            images: workPhotos.map((photo) => `${site.url}${photo.src}`),
+            videos: hostedFilms.map((film) => ({
+              title: film.name,
+              description: film.description,
+              thumbnail_loc: `${site.url}${film.poster}`,
+              content_loc: `${site.url}${film.src}`,
+            })),
+          }
+        : {}),
     })),
     ...services.map((s) => ({
       url: `${site.url}/services/${s.slug}`,

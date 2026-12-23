@@ -64,7 +64,7 @@ export default function FeaturedProject() {
           </ul>
           <Link
             href="/work"
-            className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-fg transition-colors hover:text-fg-muted"
+            className="tap mt-8 inline-flex items-center gap-2 text-sm font-semibold text-fg transition-colors hover:text-fg-muted"
           >
             See examples of our work <span aria-hidden="true">&rarr;</span>
           </Link>

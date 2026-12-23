@@ -83,3 +83,17 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Small text links get a taller invisible tap area on touch screens; nothing moves or looks different. */
+@media (pointer: coarse) {
+  footer a,
+  .tap {
+    position: relative;
+  }
+  footer a::after,
+  .tap::after {
+    content: "";
+    position: absolute;
+    inset: -5px 0;
+  }
+}

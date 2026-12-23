@@ -27,11 +27,11 @@ const body = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Drone Photographer & Videographer in Provo, Utah | Apex Visuals LLC",
+    default: "Drone Photographer & Videographer in Provo, Utah | Apex Visuals",
     template: "%s | Apex Visuals",
   },
   description:
-    "FAA Part 107 certified drone photography and cinematic video in Provo and Utah County: real estate aerials from $175, construction progress, brand films and social content.",
+    "Drone photography and cinematic video in Provo and Utah County by an FAA Part 107 certified pilot. Photos from $175, videos from $300.",
   applicationName: site.name,
   authors: [{ name: site.founder, url: `${site.url}/about` }],
   creator: site.founder,

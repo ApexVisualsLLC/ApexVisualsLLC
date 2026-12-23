@@ -81,7 +81,7 @@ export default function PhotoSlideshow() {
             type="button"
             aria-label={`Show ${photo.caption}`}
             onClick={() => setActive(i)}
-            className={`h-1.5 rounded-full transition-all duration-300 ${
+            className={`relative h-1.5 rounded-full after:absolute after:-inset-x-1 after:-inset-y-3 after:content-[''] transition-all duration-300 ${
               i === active ? "w-5 bg-fg" : "w-1.5 bg-fg/30 hover:bg-fg/50"
             }`}
           />

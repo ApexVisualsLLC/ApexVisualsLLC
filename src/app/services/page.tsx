@@ -16,7 +16,7 @@ import { generalFaqs } from "@/lib/faqs";
 import { faqSchema } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Drone Photography Pricing in Utah County, From $175 | Apex Visuals",
+  title: "Drone Photo & Video Prices in Provo, Utah | Apex Visuals",
   description:
     "Drone photography from $175, photo + video bundles from $300, cinematic video from $400 and social media video from $300. Serving Provo and Utah County.",
   path: "/services",
@@ -165,7 +165,7 @@ function PackageSection({
       {crossLink && (
         <Link
           href="#social-media"
-          className="mt-6 inline-block text-sm font-medium text-fg-muted hover:text-fg"
+          className="tap mt-6 inline-block text-sm font-medium text-fg-muted hover:text-fg"
         >
           Or see social media video →
         </Link>
@@ -181,6 +181,7 @@ export default function ServicesPage() {
 
       <FilmHero
         src="/videos/services-top.mp4"
+        phoneSrc="/videos/services-top-phone.mp4"
         poster="/videos/posters/services-top.jpg"
         alt="First light on a mountain lake, filmed from a drone"
         height="min-h-[78svh]"
@@ -224,6 +225,7 @@ export default function ServicesPage() {
           <PackageSection id="cinematic" number="02" title="Cinematic Video" tiers={cinematicTiers}>
             <FilmFrame
               src="/videos/services-cinematic.mp4"
+              phoneSrc="/videos/services-cinematic-phone.mp4"
               poster="/videos/posters/services-cinematic.jpg"
               alt="A truck kicking up desert dust at sunset with its headlights on"
             />

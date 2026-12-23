@@ -1,4 +1,4 @@
-import { site } from "@/lib/site";
+import { absoluteUrl, site } from "@/lib/site";
 import { businessId } from "@/lib/seo";
 
 /* Titles and upload times as shown on YouTube. Add an entry when a video is added to the
@@ -14,24 +14,56 @@ const videos: { id: string; name: string; uploaded: string; place: string }[] = 
   { id: "qeaulLbKas4", name: "Maui Landscape", uploaded: "2026-08-31T19:17:36-07:00", place: "Maui, Hawaii" },
 ];
 
+/* Finished films that live on this site instead of YouTube. uploaded is the day each went live. */
+export const hostedFilms = [
+  {
+    name: "West Desert Karting",
+    description: "Orientation video for new drivers at West Desert Karting in Utah, filmed from the air and the ground by Apex Visuals.",
+    src: "/videos/films/west-desert.mp4",
+    poster: "/work-posters/west-desert.jpg",
+    uploaded: "2026-12-22T17:10:00-07:00",
+  },
+  {
+    name: "Golden Hour Karts",
+    description: "Short cinematic edit of go-karts racing at golden hour at West Desert Karting in Utah, filmed by Apex Visuals.",
+    src: "/videos/films/golden-hour-karts.mp4",
+    poster: "/work-posters/golden-hour-karts.jpg",
+    uploaded: "2026-12-22T17:25:00-07:00",
+  },
+  {
+    name: "Mountain Hike",
+    description: "Cinematic video of a mountain hike in Utah, filmed by Apex Visuals.",
+    src: "/videos/films/mountain-hike.mp4",
+    poster: "/work-posters/mountain-hike.jpg",
+    uploaded: "2026-12-22T17:10:00-07:00",
+  },
+];
+
 export function videoListSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Apex Visuals video portfolio",
     url: `${site.url}/work`,
-    itemListElement: videos.map((v, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      item: {
-        "@type": "VideoObject",
+    itemListElement: [
+      ...videos.map((v) => ({
         name: v.name,
         description: `${v.name}, filmed in ${v.place} by Apex Visuals.`,
         thumbnailUrl: [`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`],
         uploadDate: v.uploaded,
         embedUrl: `https://www.youtube.com/embed/${v.id}`,
-        creator: { "@id": businessId },
-      },
+      })),
+      ...hostedFilms.map((film) => ({
+        name: film.name,
+        description: film.description,
+        thumbnailUrl: [absoluteUrl(film.poster)],
+        uploadDate: film.uploaded,
+        contentUrl: absoluteUrl(film.src),
+      })),
+    ].map((video, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: { "@type": "VideoObject", ...video, creator: { "@id": businessId } },
     })),
   };
 }

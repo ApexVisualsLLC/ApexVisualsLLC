@@ -77,7 +77,7 @@ export default function FeaturedWork() {
           {item.projectHref && (
             <Link
               href={item.projectHref}
-              className="mt-3 inline-block text-sm font-medium text-fg-muted transition-colors hover:text-fg"
+              className="tap mt-3 inline-block text-sm font-medium text-fg-muted transition-colors hover:text-fg"
             >
               See more from this project <span aria-hidden="true">&rarr;</span>
             </Link>

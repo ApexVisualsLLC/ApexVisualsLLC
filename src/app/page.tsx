@@ -16,9 +16,9 @@ import FeaturedWork from "@/components/FeaturedWork";
 import FeaturedProject from "@/components/FeaturedProject";
 
 export const metadata = pageMetadata({
-  title: "Drone Photographer & Videographer in Provo, Utah | Apex Visuals LLC",
+  title: "Drone Photographer & Videographer in Provo, Utah | Apex Visuals",
   description:
-    "Aerial photography and videography in Provo and Utah County by an FAA Part 107 certified pilot. Real estate aerials from $175, business videos from $400, construction and resorts.",
+    "Aerial photos and cinematic video for businesses, real estate and resorts in Provo and Utah County. FAA certified pilot. Photos from $175, videos from $300.",
   path: "/",
 });
 
@@ -27,6 +27,7 @@ export default function HomePage() {
     <>
       <FilmHero
         src="/videos/home-reel-2.mp4"
+        phoneSrc="/videos/home-reel-2-phone.mp4"
         poster="/gallery/home-opening.jpg"
         alt="Karts racing along a guardrail in the last light of the day, filmed by Apex Visuals"
       >
@@ -48,7 +49,7 @@ export default function HomePage() {
               Start a Project
             </Link>
           </Magnetic>
-          <Link href="/work" className="text-sm font-semibold text-fg underline underline-offset-4 hover:text-fg/80">
+          <Link href="/work" className="tap text-sm font-semibold text-fg underline underline-offset-4 hover:text-fg/80">
             See our work
           </Link>
         </div>
@@ -76,7 +77,7 @@ export default function HomePage() {
               <div>
                 <h2 className="font-serif text-4xl font-bold sm:text-5xl">Featured Work</h2>
               </div>
-              <Link href="/work" className="text-sm font-medium text-fg-muted hover:text-fg">
+              <Link href="/work" className="tap text-sm font-medium text-fg-muted hover:text-fg">
                 View full portfolio →
               </Link>
             </div>

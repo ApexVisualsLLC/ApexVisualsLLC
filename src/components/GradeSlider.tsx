@@ -79,7 +79,7 @@ export default function GradeSlider({
         src={after}
         alt={alt}
         fill
-        sizes="(min-width: 1280px) 1200px, (min-width: 640px) 100vw, 210vw"
+        sizes="(min-width: 1280px) 1200px, (min-width: 640px) 100vw, 140vw"
         quality={90}
         draggable={false}
         className="object-cover object-[62%_60%]"
@@ -88,7 +88,7 @@ export default function GradeSlider({
         src={before}
         alt=""
         fill
-        sizes="(min-width: 1280px) 1200px, (min-width: 640px) 100vw, 210vw"
+        sizes="(min-width: 1280px) 1200px, (min-width: 640px) 100vw, 140vw"
         quality={90}
         draggable={false}
         className="object-cover object-[62%_60%]"

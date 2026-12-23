@@ -53,17 +53,20 @@ function Photo({
   src,
   alt,
   sizes,
+  first = false,
   className = "",
 }: {
   src: string;
   alt: string;
   sizes: string;
+  /* The top photo loads right away; the rest wait until they are close. */
+  first?: boolean;
   className?: string;
 }) {
   return (
     <figure className={className}>
       <div className={`relative aspect-video overflow-hidden rounded-2xl ${PHOTO_GRADE}`}>
-        <Image src={src} alt={alt} fill sizes={sizes} quality={90} className="object-cover" />
+        <Image src={src} alt={alt} fill sizes={sizes} quality={90} loading={first ? "eager" : "lazy"} fetchPriority={first ? "high" : "auto"} className="object-cover" />
       </div>
     </figure>
   );
@@ -99,6 +102,7 @@ export default function JellystoneZionPage() {
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           <Photo
             className="md:col-span-2"
+            first
             src="/jellystone/aerial-lazy-river.jpg"
             alt="Wide aerial view of the Jellystone Zion water park: lazy river, shade structures and the slide tower under a summer sky"
             sizes="(min-width: 1152px) 1100px, 100vw"

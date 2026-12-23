@@ -7,7 +7,7 @@ import Reveal from "@/components/Reveal";
 import Magnetic from "@/components/Magnetic";
 
 export const metadata = pageMetadata({
-  title: "Russell Bowden, FAA Part 107 Drone Pilot in Provo, UT | Apex Visuals",
+  title: "Russell Bowden, Drone Pilot & Videographer in Provo | Apex Visuals",
   description:
     "Meet Russell Bowden, FAA Part 107 certified drone pilot and cinematographer in Provo, Utah, founder of Apex Visuals LLC and BYU student.",
   path: "/about",

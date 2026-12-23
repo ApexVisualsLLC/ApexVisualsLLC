@@ -45,6 +45,8 @@ export const site = {
     "Mapleton",
     "Salem",
   ],
+  /* Not in Utah County, but within about an hour of Provo. Farther out is for large projects only. */
+  nearbyArea: ["Salt Lake City", "Draper", "Sandy", "Park City", "Heber City"],
   priceRange: "$175-$650",
   credential: "FAA Part 107 Remote Pilot Certificate",
 } as const;

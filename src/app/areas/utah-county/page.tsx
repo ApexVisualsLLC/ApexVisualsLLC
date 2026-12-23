@@ -7,9 +7,9 @@ import { pageMetadata, breadcrumbSchema } from "@/lib/seo";
 import { services } from "@/lib/services";
 
 export const metadata = pageMetadata({
-  title: "Drone Photography Across Utah County: Provo, Orem, Lehi & More | Apex Visuals",
+  title: "Drone Photography in Utah County: Provo, Orem, Lehi | Apex Visuals",
   description:
-    "Provo-based drone photography and video serving every Utah County city: Orem, Lehi, American Fork, Saratoga Springs, Eagle Mountain, Vineyard, Spanish Fork and more.",
+    "Provo-based drone photography and video for all of Utah County and places within about an hour, including Salt Lake City, Park City and Heber City.",
   path: "/areas/utah-county",
 });
 
@@ -38,7 +38,7 @@ const areas = [
   },
   {
     name: "Lindon & the rest of Utah Valley",
-    text: "Anywhere in Utah County is a short drive from Provo. Projects elsewhere in Utah, such as St. George, are welcome too; any travel cost is in your quote.",
+    text: "Anywhere in Utah County is a short drive from Provo. Places within about an hour, such as Salt Lake City, Park City and Heber City, are welcome too. Farther out in Utah, we take on large projects. Any travel cost is in your quote.",
   },
 ];
 

@@ -23,7 +23,8 @@ export async function generateMetadata({
   const post = getPost(slug);
   if (!post) return {};
   return pageMetadata({
-    title: `${post.title} | Apex Visuals`,
+    /* Guide titles are long enough already; the site name would push them past what Google shows. */
+    title: post.title,
     description: post.description,
     path: `/blog/${post.slug}`,
   });
