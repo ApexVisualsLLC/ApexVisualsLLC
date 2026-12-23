@@ -1,5 +1,6 @@
 import "server-only";
 import { getResendClient } from "./resend-client";
+import { RUSSELL_EMAIL } from "./addresses";
 import { db } from "@/lib/db/client";
 import { bookingEmailLog, type Booking } from "@/lib/db/schema";
 
@@ -25,6 +26,7 @@ export async function sendDeclineEmail(booking: Booking): Promise<void> {
     const { error } = await resend.emails.send({
       from: fromEmail,
       to: booking.clientEmail,
+      replyTo: RUSSELL_EMAIL,
       subject: "About your Apex Visuals booking request",
       text: [
         `Hi ${booking.clientName},`,

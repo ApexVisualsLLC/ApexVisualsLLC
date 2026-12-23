@@ -1,5 +1,6 @@
 import "server-only";
 import { getResendClient } from "./resend-client";
+import { RUSSELL_EMAIL } from "./addresses";
 import { db } from "@/lib/db/client";
 import { bookingEmailLog, type Booking, type BookingPackage } from "@/lib/db/schema";
 
@@ -9,9 +10,6 @@ const PACKAGE_LABELS: Record<BookingPackage, string> = {
   other: "Custom Project",
 };
 
-// Where Russell actually reads his email — same address used everywhere
-// else on the site (footer, contact page, policies).
-const ADMIN_EMAIL = "apexvisualsutah@gmail.com";
 const SITE_URL = "https://apexvisualsutah.com";
 
 function formatBookingTime(date: Date): string {
@@ -53,7 +51,9 @@ export async function sendNewRequestEmail(booking: Booking): Promise<void> {
     const resend = getResendClient();
     const { error } = await resend.emails.send({
       from: fromEmail,
-      to: ADMIN_EMAIL,
+      to: RUSSELL_EMAIL,
+      // So Russell can answer the client straight from this email.
+      replyTo: booking.clientEmail,
       subject: booking.requestedStartAt
         ? `Time picked: ${booking.clientName}`
         : `New project request: ${booking.clientName}`,

@@ -181,7 +181,7 @@ export default function BookingUploadForm({
         setError(genError);
         return;
       }
-      setUploadMessage("Watermarked previews generated — the client's gallery is now live.");
+      setUploadMessage("Preview sent. The client can see it on their booking page now.");
       router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Preview generation failed.");
@@ -241,7 +241,7 @@ export default function BookingUploadForm({
 
           <label className="block">
             <span className="text-sm font-medium text-fg-muted">
-              Preview video (optional — your own watermarked/lower-res export)
+              Preview video (needed for video-only jobs; use your own watermarked or smaller export)
             </span>
             <input
               ref={previewVideoInputRef}
@@ -288,16 +288,16 @@ export default function BookingUploadForm({
       <div className="rounded-2xl border border-border p-6">
         <p className="text-sm text-fg-muted">
           {hasGeneratedPreviews
-            ? "Previews already generated. Re-run this after uploading a replacement photo to update the client's gallery."
-            : "Once photos are uploaded, generate the watermarked preview gallery the client will see."}
+            ? "The client can already see their preview. Press this again after replacing a photo or the preview video."
+            : "Upload photos, a preview video, or both, then send the preview. Photos get your watermark. The preview video is shown as you uploaded it, so use a watermarked or smaller version."}
         </p>
         <button
           type="button"
           onClick={handleGeneratePreviews}
-          disabled={isGenerating || existingPhotoCount === 0}
+          disabled={isGenerating || (existingPhotoCount === 0 && !previewVideoKey)}
           className="mt-4 rounded-full border border-border px-6 py-3 text-sm font-semibold text-fg transition-colors hover:border-fg disabled:opacity-40"
         >
-          {isGenerating ? "Generating…" : hasGeneratedPreviews ? "Regenerate Previews" : "Generate Previews"}
+          {isGenerating ? "Sending…" : hasGeneratedPreviews ? "Update Preview" : "Send Preview to Client"}
         </button>
       </div>
 

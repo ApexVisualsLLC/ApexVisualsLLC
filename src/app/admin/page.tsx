@@ -50,8 +50,20 @@ export default async function AdminPage() {
     ]);
 
     // Logs are ordered newest-first, so the first entry seen per booking is the latest.
+    const seenEmails = new Set<string>();
+    const pendingIds = new Set(allBookings.filter((b) => b.status === "pending").map((b) => b.id));
     for (const log of emailLogs) {
-      if (!emailStatusByBookingId.has(log.bookingId)) {
+      // A new request sends two emails (to Russell and to the client), so a failure of either one
+      // must show even when the other was sent later.
+      const key = `${log.bookingId}:${log.emailType}`;
+      if (seenEmails.has(key)) continue;
+      seenEmails.add(key);
+      const isRequestEmail = log.emailType === "new_request" || log.emailType === "request_received";
+      const current = emailStatusByBookingId.get(log.bookingId);
+      if (
+        !current ||
+        (log.status === "failed" && isRequestEmail && pendingIds.has(log.bookingId))
+      ) {
         emailStatusByBookingId.set(log.bookingId, {
           emailType: log.emailType as EmailStatusInfo["emailType"],
           status: log.status as "sent" | "failed",

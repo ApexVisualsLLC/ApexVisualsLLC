@@ -7,6 +7,7 @@ import { generateBookingToken } from "@/lib/booking/token";
 import { FORMATS, projectTypeLabel } from "@/lib/booking/project-types";
 import { intakeSchema } from "@/lib/booking/validation";
 import { sendNewRequestEmail } from "@/lib/email/send-new-request-email";
+import { sendRequestReceivedEmail } from "@/lib/email/send-request-received-email";
 
 export type IntakeFormState = {
   error?: string;
@@ -48,7 +49,7 @@ export async function createBooking(
   /* Sent now rather than after they pick a time, so nobody who stops here is missed. The request is
      already saved, so a problem with the email must not show the visitor an error. */
   try {
-    if (booking) await sendNewRequestEmail(booking);
+    if (booking) await Promise.all([sendNewRequestEmail(booking), sendRequestReceivedEmail(booking)]);
   } catch (err) {
     console.error("New request email error:", err instanceof Error ? err.message : err);
   }

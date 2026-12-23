@@ -63,7 +63,7 @@ export default function BookingsTable({
   return (
     <div className="space-y-6">
       {bookings.map((booking) => {
-        const readyForReview = booking.status === "pending" && booking.requestedStartAt;
+        const readyForReview = booking.status === "pending";
         const emailStatus = emailStatusByBookingId.get(booking.id);
         const calendarSyncStatus = calendarSyncStatusByBookingId.get(booking.id);
         const defaultPriceCents = CATALOG_PRICE_CENTS[booking.package as keyof typeof CATALOG_PRICE_CENTS];
@@ -169,6 +169,19 @@ export default function BookingsTable({
               <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-border pt-6">
                 <form action={acceptBooking} className="flex flex-wrap items-center gap-2">
                   <input type="hidden" name="bookingId" value={booking.id} />
+                  {!booking.requestedStartAt && (
+                    <label className="flex w-full flex-col items-start gap-1.5 text-sm">
+                      <span className="text-fg-faint">
+                        No time picked yet. Enter the time you agreed on (Utah time).
+                      </span>
+                      <input
+                        name="agreedStartAt"
+                        type="datetime-local"
+                        required
+                        className="rounded-lg border border-border bg-bg px-3 py-2 text-sm text-fg outline-none focus:border-fg/50 [color-scheme:dark]"
+                      />
+                    </label>
+                  )}
                   {booking.requestedStartAtAlt && (
                     <div className="flex w-full flex-col gap-1.5 text-sm">
                       <span className="text-fg-faint">Which time works?</span>

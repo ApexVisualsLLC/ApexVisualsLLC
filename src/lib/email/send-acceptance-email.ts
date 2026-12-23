@@ -1,5 +1,6 @@
 import "server-only";
 import { getResendClient } from "./resend-client";
+import { RUSSELL_EMAIL } from "./addresses";
 import { db } from "@/lib/db/client";
 import { bookingEmailLog, type Booking, type BookingPackage } from "@/lib/db/schema";
 import { DEPOSIT_POLICY_TEXT } from "@/lib/booking/policy";
@@ -67,6 +68,7 @@ export async function sendAcceptanceEmail(booking: Booking): Promise<void> {
     const { error } = await resend.emails.send({
       from: fromEmail,
       to: booking.clientEmail,
+      replyTo: RUSSELL_EMAIL,
       subject: "Your Apex Visuals shoot request was accepted — pay your deposit to lock it in",
       text: [
         `Hi ${booking.clientName},`,

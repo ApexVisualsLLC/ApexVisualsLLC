@@ -132,8 +132,8 @@ export default function BookingProgress({
             </p>
             <p className="mt-1 text-xs text-fg-faint">
               Paying the deposit locks in your shoot date. The remaining{" "}
-              {formatCents(booking.totalPriceCents - booking.depositAmountCents)} is due once your
-              edited photos{booking.package === "photo-video-bundle" ? "/video" : ""} are ready for
+              {formatCents(booking.totalPriceCents - booking.depositAmountCents)} is due once your{" "}
+              {booking.package === "20-photos" ? "edited photos are" : "finished work is"} ready for
               you to preview — you&apos;ll get the final files right after that&apos;s settled.
             </p>
             <p className="mt-1 text-xs text-fg-faint">

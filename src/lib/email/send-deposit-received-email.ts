@@ -1,5 +1,6 @@
 import "server-only";
 import { getResendClient } from "./resend-client";
+import { RUSSELL_EMAIL } from "./addresses";
 import { db } from "@/lib/db/client";
 import { bookingEmailLog, type Booking, type BookingPackage } from "@/lib/db/schema";
 import { RESCHEDULE_REMINDER_TEXT } from "@/lib/booking/policy";
@@ -42,6 +43,7 @@ export async function sendDepositReceivedEmail(booking: Booking): Promise<void> 
     const { error } = await resend.emails.send({
       from: fromEmail,
       to: booking.clientEmail,
+      replyTo: RUSSELL_EMAIL,
       subject: "Your deposit is in — you're locked in",
       text: [
         `Hi ${booking.clientName},`,

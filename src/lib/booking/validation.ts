@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { BOOKING_PACKAGES } from "@/lib/db/schema";
+import { BUSINESS_TIME_ZONE, zonedWallTimeToUtc } from "@/lib/availability/timezone";
 
 /** Fixed catalog pricing. "other" has no fixed price — Russell sets it at accept time. */
 export const CATALOG_PRICE_CENTS: Partial<Record<(typeof BOOKING_PACKAGES)[number], number>> = {
@@ -46,6 +47,23 @@ export const chooseStartTimeSchema = z
 
 export const DURATION_OPTIONS_MINUTES = [60, 120, 180] as const;
 
+/**
+ * A date and time typed by Russell ("2027-01-08T14:30"). The browser sends no time zone, and the
+ * server runs in UTC, so it is read as Utah time here.
+ */
+const utahDateTime = z.preprocess(
+  (v) => (v === "" || v === null ? undefined : v),
+  z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/, "Enter a date and time")
+    .transform((v) => {
+      const [year, month, day, hour, minute] = v.split(/[-T:]/).map(Number);
+      return zonedWallTimeToUtc(BUSINESS_TIME_ZONE, year, month - 1, day, hour, minute);
+    })
+    .refine((d) => d.getTime() > Date.now(), { message: "That time has already passed" })
+    .optional()
+);
+
 export const acceptBookingSchema = z
   .object({
     bookingId: z.coerce.number().int().positive(),
@@ -56,6 +74,8 @@ export const acceptBookingSchema = z
     totalPriceDollars: z.coerce.number().positive("Enter a total price"),
     // Which of the client's one or two candidate times Russell is accepting.
     chosenStartAt: optionalDate,
+    // Set by Russell when the client did not pick a time.
+    agreedStartAt: utahDateTime,
   })
   .transform((data) => ({
     ...data,

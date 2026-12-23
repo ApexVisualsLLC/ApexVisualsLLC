@@ -3,13 +3,14 @@
 import { timingSafeEqual } from "crypto";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { and, eq, inArray } from "drizzle-orm";
+import { and, eq, inArray, isNotNull } from "drizzle-orm";
 import { db } from "@/lib/db/client";
 import { bookingCalendarSyncLog, bookingEmailLog, bookings, type EmailType } from "@/lib/db/schema";
 import { createAdminSession, deleteAdminSession } from "@/lib/auth/session";
 import { verifyAdminSession } from "@/lib/auth/dal";
 import { acceptBookingSchema, declineBookingSchema } from "@/lib/booking/validation";
 import { sendNewRequestEmail } from "@/lib/email/send-new-request-email";
+import { sendRequestReceivedEmail } from "@/lib/email/send-request-received-email";
 import { sendAcceptanceEmail } from "@/lib/email/send-acceptance-email";
 import { sendDepositReceivedEmail } from "@/lib/email/send-deposit-received-email";
 import { sendDeclineEmail } from "@/lib/email/send-decline-email";
@@ -69,6 +70,7 @@ export async function acceptBooking(formData: FormData): Promise<void> {
     durationMinutes: formData.get("durationMinutes"),
     totalPriceDollars: formData.get("totalPriceDollars"),
     chosenStartAt: formData.get("chosenStartAt"),
+    agreedStartAt: formData.get("agreedStartAt"),
   });
   if (!parsed.success) {
     throw new Error(parsed.error.issues[0]?.message ?? "Invalid accept request.");
@@ -76,6 +78,7 @@ export async function acceptBooking(formData: FormData): Promise<void> {
 
   const now = new Date();
   const depositAmountCents = Math.round(parsed.data.totalPriceCents / 2);
+  const startAt = parsed.data.chosenStartAt ?? parsed.data.agreedStartAt;
   const [updated] = await db
     .update(bookings)
     .set({
@@ -87,11 +90,18 @@ export async function acceptBooking(formData: FormData): Promise<void> {
       updatedAt: now,
       // If the client offered two times, this locks in whichever Russell
       // picked as the single, final time. The other one is discarded.
-      ...(parsed.data.chosenStartAt ? { requestedStartAt: parsed.data.chosenStartAt } : {}),
+      ...(startAt ? { requestedStartAt: startAt } : {}),
       requestedStartAtAlt: null,
     })
     // Guards against a double form-submit re-triggering the email below.
-    .where(and(eq(bookings.id, parsed.data.bookingId), eq(bookings.status, "pending")))
+    // Without a time the client could never pay the deposit, so that is never accepted.
+    .where(
+      and(
+        eq(bookings.id, parsed.data.bookingId),
+        eq(bookings.status, "pending"),
+        startAt ? undefined : isNotNull(bookings.requestedStartAt)
+      )
+    )
     .returning();
 
   if (updated) {
@@ -157,6 +167,8 @@ export async function retryEmail(formData: FormData): Promise<void> {
   if (booking) {
     if (emailType === "new_request" && booking.status === "pending") {
       await sendNewRequestEmail(booking);
+    } else if (emailType === "request_received" && booking.status === "pending") {
+      await sendRequestReceivedEmail(booking);
     } else if (emailType === "acceptance" && booking.status === "accepted") {
       await sendAcceptanceEmail(booking);
     } else if (emailType === "deposit_confirmation" && booking.status === "deposit_paid") {

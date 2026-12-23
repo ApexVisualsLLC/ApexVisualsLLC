@@ -143,8 +143,13 @@ export async function generateWatermarkedPreviews(
     return { error: "This booking isn't ready for preview generation." };
   }
   const originalKeys = booking.originalPhotoKeys ?? [];
-  if (originalKeys.length === 0) {
-    return { error: "Upload at least one photo before generating previews." };
+  // A video-only job has no photos to watermark: Russell's own preview video is the whole preview.
+  if (originalKeys.length === 0 && !booking.previewVideoKey) {
+    return { error: "Upload at least one photo or a preview video first." };
+  }
+  // Paying the balance unlocks the downloads and closes uploads, so the finished video must be here first.
+  if (booking.previewVideoKey && !(booking.masterVideoKeys ?? []).length) {
+    return { error: "Upload the full-quality video too, so the client gets it as soon as they pay." };
   }
 
   const r2 = getR2Client();
