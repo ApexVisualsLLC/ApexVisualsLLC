@@ -10,7 +10,7 @@ import type { AvailabilitySlot, BusyRange } from "./types";
 const BUSINESS_HOURS_START = 8; // 8am Denver
 const BUSINESS_HOURS_END = 20; // 8pm Denver (last bookable start time is 7pm)
 const SLOT_GRANULARITY_MINUTES = 60;
-const DEFAULT_LOOKAHEAD_DAYS = 14;
+const DEFAULT_LOOKAHEAD_DAYS = 56; // 8 weeks
 
 // Real-world buffer around anything already on Russell's schedule: enough
 // time before a shoot to get home, grab gear, and drive out, and enough
