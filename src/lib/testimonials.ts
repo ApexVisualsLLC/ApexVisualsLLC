@@ -31,3 +31,6 @@ export const testimonials: Testimonial[] = [
 
 /* The one quote shown large on the Work page. Point this at a Google review when one comes in. */
 export const featuredTestimonial = testimonials[0];
+
+/* The short one beside the Start a Project form, since it fits any kind of project. */
+export const shortTestimonial = testimonials[2];

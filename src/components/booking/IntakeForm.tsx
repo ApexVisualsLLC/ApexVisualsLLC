@@ -3,14 +3,15 @@
 import { useActionState, useState } from "react";
 import Image from "next/image";
 import { createBooking, type IntakeFormState } from "@/app/book/actions";
+import { shortTestimonial as testimonial } from "@/lib/testimonials";
 import { FORMATS, PROJECT_TYPES, type ProjectType } from "@/lib/booking/project-types";
 
 const labels = Object.fromEntries(PROJECT_TYPES.map((type) => [type.value, type.label])) as Record<ProjectType, string>;
 
 const pictures: { value: ProjectType; note: string; src: string; position?: string }[] = [
-  { value: "brand", note: "Starting at $400", src: "/gallery/race-car.jpg", position: "object-[60%_50%]" },
+  { value: "brand", note: "Starting at $400", src: "/gallery/kart-driver.jpg", position: "object-[50%_25%]" },
   { value: "resort", note: "Starting at $175", src: "/gallery/slides-golden.jpg", position: "object-[70%_50%]" },
-  { value: "social", note: "Starting at $300", src: "/gallery/hammock-lake.jpg", position: "object-left" },
+  { value: "social", note: "Starting at $300", src: "/gallery/slides-racing.jpg" },
   { value: "aerial", note: "Starting at $175", src: "/gallery/ridge-clouds.jpg" },
 ];
 
@@ -30,10 +31,10 @@ const alwaysVideo: ProjectType[] = ["brand", "social"];
 
 const placeholders: Partial<Record<ProjectType, string>> = {
   brand: "What does your business do, and where would you like the video to be seen?",
-  resort: "Where is it, and what do you most want guests to see?",
+  resort: "What do you most want guests to see?",
   social: "What are you posting about, and about how many videos do you need?",
-  "real-estate": "The address, when the listing goes live, and what makes the place stand out.",
-  construction: "Where is the site, and how often do you need updates?",
+  "real-estate": "What makes the place stand out, and what do you need the photos or video for?",
+  construction: "What are you building, and how often do you need updates?",
 };
 
 const choice =
@@ -65,18 +66,18 @@ export default function IntakeForm() {
 
       <fieldset>
         <legend className="sr-only">What do you want filmed?</legend>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {pictures.map((item) => (
             <label
               key={item.value}
-              className="group relative flex aspect-square cursor-pointer items-end overflow-hidden rounded-2xl ring-inset has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-fg sm:aspect-video"
+              className="group relative flex aspect-square cursor-pointer items-end overflow-hidden rounded-2xl ring-inset has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-fg sm:aspect-video lg:aspect-[4/5]"
             >
               {radio(item.value)}
               <Image
                 src={item.src}
                 alt=""
                 fill
-                sizes="(min-width: 1024px) 470px, (min-width: 640px) 50vw, 90vw"
+                sizes="(min-width: 1024px) 560px, (min-width: 640px) 50vw, 90vw"
                 className={`object-cover transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transition-none ${item.position ?? ""}`}
               />
               <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
@@ -87,7 +88,7 @@ export default function IntakeForm() {
                 </svg>
               </span>
               <span className="relative p-4 sm:p-6">
-                <span className="block font-serif text-lg font-bold leading-tight sm:text-3xl">{labels[item.value]}</span>
+                <span className="block font-serif text-lg font-bold leading-tight sm:text-3xl lg:text-2xl">{labels[item.value]}</span>
                 <span className="mt-1 block text-xs text-fg/85 sm:text-base">{item.note}</span>
               </span>
             </label>
@@ -126,7 +127,9 @@ export default function IntakeForm() {
         </fieldset>
       )}
 
-      <h2 className="pt-6 font-serif text-2xl font-bold sm:text-3xl">What Are You Looking For?</h2>
+      <div className="grid gap-10 pt-6 lg:grid-cols-[1.7fr_1fr] lg:gap-16">
+      <div className="space-y-6">
+      <h2 className="font-serif text-2xl font-bold sm:text-3xl">What Are You Looking For?</h2>
 
       <label className="block">
         <span className="text-sm font-medium text-fg-muted">Describe your project *</span>
@@ -136,11 +139,23 @@ export default function IntakeForm() {
           rows={5}
           placeholder={
             (type && placeholders[type]) ??
-            "Where it is, what you want captured, and what you want it to do for you."
+            "What you want captured, and what you want it to do for you."
           }
           className="mt-2 w-full rounded-lg border border-border bg-transparent px-4 py-3 text-sm text-fg outline-none placeholder:text-fg-faint/60 focus:border-fg/50"
         />
       </label>
+
+      <div className="grid gap-6 sm:grid-cols-2">
+        <label className="block">
+          <span className="text-sm font-medium text-fg-muted">Where is it? (optional)</span>
+          <input name="where" type="text" maxLength={200} placeholder="City or address" className="mt-2 w-full rounded-lg border border-border bg-transparent px-4 py-3 text-sm text-fg outline-none placeholder:text-fg-faint/60 focus:border-fg/50" />
+        </label>
+
+        <label className="block">
+          <span className="text-sm font-medium text-fg-muted">When do you need it? (optional)</span>
+          <input name="when" type="text" maxLength={200} placeholder="A date or a rough idea" className="mt-2 w-full rounded-lg border border-border bg-transparent px-4 py-3 text-sm text-fg outline-none placeholder:text-fg-faint/60 focus:border-fg/50" />
+        </label>
+      </div>
 
       <div className="grid gap-6 sm:grid-cols-2">
         <label className="block">
@@ -188,6 +203,16 @@ export default function IntakeForm() {
       <p className="text-sm text-fg-muted">
         We&apos;ll reply within 24 hours with your quote. Nothing is charged until you&apos;ve seen it.
       </p>
+      </div>
+
+      <figure className="border-t border-border pt-8 lg:self-center lg:border-l lg:border-t-0 lg:py-4 lg:pl-10">
+        <blockquote className="text-balance font-serif text-2xl leading-snug">&ldquo;{testimonial.quote}&rdquo;</blockquote>
+        <figcaption className="mt-5">
+          <span className="block font-medium">{testimonial.name}</span>
+          <span className="text-sm text-fg-muted">{testimonial.role}</span>
+        </figcaption>
+      </figure>
+      </div>
     </form>
   );
 }

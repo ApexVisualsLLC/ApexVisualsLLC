@@ -8,6 +8,14 @@ export const CATALOG_PRICE_CENTS: Partial<Record<(typeof BOOKING_PACKAGES)[numbe
   "photo-video-bundle": 30000,
 };
 
+/** One optional line of text. */
+const optionalLine = z
+  .string()
+  .trim()
+  .max(200)
+  .nullish()
+  .transform((v) => (v ? v.replace(/\s+/g, " ") : undefined));
+
 export const intakeSchema = z.object({
   package: z.enum(BOOKING_PACKAGES),
   clientName: z.string().trim().min(1, "Name is required").max(200),
@@ -18,6 +26,8 @@ export const intakeSchema = z.object({
     .max(40)
     .optional()
     .transform((v) => (v ? v : undefined)),
+  where: optionalLine,
+  when: optionalLine,
   projectDetails: z.string().trim().min(1, "Tell us about your project").max(4000),
 });
 

@@ -2,19 +2,9 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { PROJECT_TYPES } from "@/lib/booking/project-types";
 
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/xrpzovbw";
-
-const projectTypes = [
-  "Real Estate Aerial Photos",
-  "Aerial Photos + Video Bundle",
-  "Construction Progress",
-  "Cinematic Brand Video",
-  "Social Media Videos",
-  "Resort / Campground Content",
-  "Event Coverage",
-  "Other",
-];
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -128,12 +118,15 @@ export default function ContactForm() {
             <select
               required
               name="project_type"
-              defaultValue={projectTypes[0]}
+              defaultValue=""
               className="mt-2 w-full rounded-lg border border-border bg-bg px-4 py-3 text-sm text-fg outline-none focus:border-fg/50"
             >
-              {projectTypes.map((type) => (
-                <option key={type} value={type}>
-                  {type}
+              <option value="" disabled>
+                Choose one
+              </option>
+              {PROJECT_TYPES.map((type) => (
+                <option key={type.value} value={type.label}>
+                  {type.label}
                 </option>
               ))}
             </select>

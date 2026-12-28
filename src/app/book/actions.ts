@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { db } from "@/lib/db/client";
 import { bookings } from "@/lib/db/schema";
 import { generateBookingToken } from "@/lib/booking/token";
-import { FORMATS, projectTypeLabel } from "@/lib/booking/project-types";
+import { FORMATS, projectSummary, projectTypeLabel } from "@/lib/booking/project-types";
 import { intakeSchema } from "@/lib/booking/validation";
 import { sendNewRequestEmail } from "@/lib/email/send-new-request-email";
 import { sendRequestReceivedEmail } from "@/lib/email/send-request-received-email";
@@ -27,6 +27,8 @@ export async function createBooking(
     clientName: formData.get("clientName"),
     clientEmail: formData.get("clientEmail"),
     clientPhone: formData.get("clientPhone"),
+    where: formData.get("where"),
+    when: formData.get("when"),
     projectDetails: formData.get("projectDetails"),
   });
 
@@ -43,7 +45,13 @@ export async function createBooking(
     clientName: parsed.data.clientName,
     clientEmail: parsed.data.clientEmail,
     clientPhone: parsed.data.clientPhone,
-    projectDetails: `Project: ${projectType}\n${format ? `Wants: ${format}\n` : ""}\n${parsed.data.projectDetails}`,
+    projectDetails: projectSummary({
+      type: projectType,
+      format,
+      where: parsed.data.where,
+      when: parsed.data.when,
+      details: parsed.data.projectDetails,
+    }),
   }).returning();
 
   /* Sent now rather than after they pick a time, so nobody who stops here is missed. The request is

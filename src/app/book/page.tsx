@@ -1,5 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
 import IntakeForm from "@/components/booking/IntakeForm";
+import FilmHero from "@/components/FilmHero";
 import Eyebrow from "@/components/Eyebrow";
 import Reveal from "@/components/Reveal";
 
@@ -13,20 +14,26 @@ export const metadata = pageMetadata({
 
 export default function BookPage() {
   return (
-    <div className="mx-auto max-w-5xl px-6 py-16 md:px-10 md:py-24">
-      <Reveal>
+    <>
+      <FilmHero
+        src="/videos/start-top.mp4"
+        phoneSrc="/videos/start-top-phone.mp4"
+        poster="/videos/posters/start-top.jpg"
+        alt="A lazy river and water slides under big clouds, filmed from a drone"
+        height="min-h-[56svh]"
+        shade="bg-[linear-gradient(to_top,var(--color-bg),rgb(0_0_0/0.5)_40%,rgb(0_0_0/0.35)_70%,rgb(0_0_0/0.45))] sm:bg-[linear-gradient(to_top,var(--color-bg),transparent_55%),linear-gradient(to_bottom,rgb(0_0_0/0.45),transparent_30%),linear-gradient(to_right,rgb(0_0_0/0.65),rgb(0_0_0/0.4)_45%,transparent_85%)]"
+      >
         <Eyebrow>Start a Project</Eyebrow>
-        <h1 className="mt-4 font-serif text-4xl font-bold sm:text-5xl">Tell Us What You Need</h1>
-        <p className="mt-4 max-w-2xl text-fg-muted sm:text-lg">
+        <h1 className="mt-4 font-serif text-4xl font-bold sm:text-6xl">Tell Us What You Need</h1>
+        <p className="mt-4 max-w-2xl text-balance pr-14 text-fg/85 sm:text-lg">
           Every project is different, so we plan each one around what you&apos;re looking for.
           Describe yours and we&apos;ll send a quote made for it, before you commit to anything.
         </p>
-      </Reveal>
+      </FilmHero>
 
-      <Reveal delay={100}>
-        <div className="mt-10">
-          <IntakeForm />
-        </div>
+    <div className="mx-auto max-w-7xl px-6 pb-16 pt-4 md:px-10 md:pb-24">
+      <Reveal>
+        <IntakeForm />
       </Reveal>
 
       <Reveal>
@@ -41,5 +48,6 @@ export default function BookPage() {
         </section>
       </Reveal>
     </div>
+    </>
   );
 }
