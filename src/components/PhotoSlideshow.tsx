@@ -3,89 +3,171 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
-const FILM_GRADE = "[filter:sepia(0.22)_contrast(1.08)_saturate(1.05)_brightness(0.96)]";
 const INTERVAL_MS = 5500;
+const DIR = "/gallery/aerial/";
 
-type Photo = { src: string; alt: string; caption: string };
-
-const photos: Photo[] = [
+/* Finished 16:9 photos in their own color, grouped by shoot with the strongest first in each group.
+   Strip location data before adding one. */
+const groups = [
   {
-    src: "/gallery/aerial-06.jpg",
-    alt: "Aerial drone photo of the full water park complex in Utah, captured by Apex Visuals LLC",
-    caption: "Full park overview",
+    name: "Resort",
+    photos: [
+      { src: `${DIR}lazy-river-overhead.jpg`, alt: "Straight-down drone photo of a turquoise lazy river at a Utah water park", caption: "Lazy river from above" },
+      { src: `${DIR}red-slide.jpg`, alt: "Drone photo of a red and white water slide in evening light with desert cliffs behind it", caption: "Water slide in evening light" },
+      { src: `${DIR}park-overhead.jpg`, alt: "Straight-down drone photo of a full water park with pools, slides and a lazy river", caption: "Full park overview" },
+      { src: `${DIR}lazy-river-clouds.jpg`, alt: "Drone photo of a lazy river and slide tower under big clouds", caption: "Lazy river with desert views" },
+      { src: `${DIR}slide-tower.jpg`, alt: "Drone photo of racing slides and a slide tower from above", caption: "Racing slides and slide tower" },
+      { src: `${DIR}cabins.jpg`, alt: "Drone photo of resort cabins with desert mountains behind them", caption: "Resort cabins" },
+    ],
   },
   {
-    src: "/gallery/aerial-07.jpg",
-    alt: "Aerial drone photo of the racing slides and toilet bowl slide tower at a Utah water park",
-    caption: "Racing slides and slide tower",
+    name: "Track",
+    photos: [
+      { src: `${DIR}track-drift.jpg`, alt: "Drone photo of a car drifting around a race track corner with smoke behind it", caption: "Drifting at the track" },
+      { src: `${DIR}race-track.jpg`, alt: "Drone photo of a full race track winding across the desert", caption: "The whole race track" },
+    ],
   },
   {
-    src: "/gallery/aerial-08.jpg",
-    alt: "Aerial drone photo of the lazy river with the Southern Utah desert in the background",
-    caption: "Lazy river with desert views",
+    name: "Landscapes",
+    photos: [
+      { src: `${DIR}peak-first-light.jpg`, alt: "Drone photo of first light turning a mountain peak pink", caption: "First light on the peak" },
+      { src: `${DIR}fall-road.jpg`, alt: "Drone photo of a dirt road through fall trees and low clouds", caption: "Fall road in the clouds" },
+      { src: `${DIR}steam-train.jpg`, alt: "Drone photo of a steam train coming around a bend", caption: "Steam train" },
+      { src: `${DIR}mine-snow.jpg`, alt: "Drone photo of an old mine building in a snowy canyon at sunrise", caption: "Old mine in the snow" },
+    ],
   },
 ];
 
+const photos = groups.flatMap((g) => g.photos);
+/* Position of each group's first photo in the full list. */
+const starts = groups.map((_, i) => groups.slice(0, i).reduce((n, g) => n + g.photos.length, 0));
+
+const wrap = (i: number) => (i + photos.length) % photos.length;
+
 export default function PhotoSlideshow() {
   const [active, setActive] = useState(0);
-  const timerRef = useRef<number | undefined>(undefined);
+  /* Plays by itself until someone takes over. */
+  const [auto, setAuto] = useState(true);
+  const swipe = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    timerRef.current = window.setInterval(() => {
-      setActive((i) => (i + 1) % photos.length);
-    }, INTERVAL_MS);
-    return () => window.clearInterval(timerRef.current);
-  }, []);
+    if (!auto || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setTimeout(() => setActive((i) => wrap(i + 1)), INTERVAL_MS);
+    return () => window.clearTimeout(timer);
+  }, [auto, active]);
+
+  const go = (i: number) => {
+    setAuto(false);
+    setActive(wrap(i));
+  };
+
+  const arrow =
+    "absolute top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-fg/40 bg-black/45 text-fg backdrop-blur-sm transition-colors hover:border-fg hover:bg-fg hover:text-bg sm:h-12 sm:w-12";
 
   return (
-    <div className="relative aspect-video w-full overflow-hidden rounded-2xl">
-      {photos.map((photo, i) => (
-        <Image
-          key={photo.src}
-          src={photo.src}
-          alt={photo.alt}
-          fill
-          quality={90}
-          sizes="(min-width: 1024px) 900px, 100vw"
-          className={`object-cover ${FILM_GRADE}`}
-          style={{
-            opacity: i === active ? 1 : 0,
-            transform: i === active ? "scale(1.05)" : "scale(1)",
-            transition: "opacity 1.2s ease-in-out, transform 7s ease-out",
-          }}
-        />
-      ))}
-
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-1/5 bg-gradient-to-b from-black/40 to-transparent" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/5 bg-gradient-to-t from-black/50 to-transparent" />
+    <div
+      role="region"
+      aria-roledescription="slideshow"
+      aria-label="Aerial photos"
+      onKeyDown={(e) => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        e.preventDefault();
+        go(active + (e.key === "ArrowRight" ? 1 : -1));
+      }}
+    >
       <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage:
-            "radial-gradient(ellipse at center, transparent 45%, rgba(8,5,3,0.5) 100%)",
+        className="relative aspect-video w-full touch-pan-y select-none overflow-hidden rounded-2xl bg-panel"
+        onPointerDown={(e) => {
+          swipe.current = { x: e.clientX, y: e.clientY };
         }}
-      />
+        onPointerUp={(e) => {
+          const from = swipe.current;
+          swipe.current = null;
+          if (!from) return;
+          const dx = e.clientX - from.x;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(e.clientY - from.y)) go(active + (dx < 0 ? 1 : -1));
+        }}
+        onPointerCancel={() => {
+          swipe.current = null;
+        }}
+      >
+        {photos.map((photo, i) => {
+          /* Only the photo on screen and its neighbors are loaded. */
+          const near = i === active || i === wrap(active + 1) || i === wrap(active - 1);
+          return (
+            near && (
+              <Image
+                key={photo.src}
+                src={photo.src}
+                alt={photo.alt}
+                aria-hidden={i !== active}
+                fill
+                quality={90}
+                draggable={false}
+                sizes="(min-width: 1280px) 1200px, 100vw"
+                className="object-cover"
+                style={{
+                  opacity: i === active ? 1 : 0,
+                  transform: i === active ? "scale(1.04)" : "scale(1)",
+                  transition: "opacity 0.9s ease-in-out, transform 7s ease-out",
+                }}
+              />
+            )
+          );
+        })}
 
-      <p className="absolute right-4 top-4 font-mono text-[11px] tracking-wider text-fg-faint">
-        {String(active + 1).padStart(2, "0")} / {String(photos.length).padStart(2, "0")}
-      </p>
-      <p className="absolute bottom-4 left-4 font-serif text-base font-medium text-fg">
-        {photos[active].caption}
-      </p>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/75 to-transparent" />
+        <p className="pointer-events-none absolute bottom-4 left-4 font-serif text-base font-medium text-fg [text-shadow:0_1px_8px_rgb(0_0_0/0.7)] sm:bottom-5 sm:left-6 sm:text-lg" aria-live={auto ? "off" : "polite"}>
+          {photos[active].caption}
+        </p>
+        <p className="pointer-events-none absolute bottom-4 right-4 text-sm text-fg/85 sm:bottom-5 sm:right-6">
+          {active + 1} of {photos.length}
+        </p>
 
-      <div className="absolute bottom-5 left-1/2 flex -translate-x-1/2 gap-1.5">
-        {photos.map((photo, i) => (
-          <button
-            key={photo.src}
-            type="button"
-            aria-label={`Show ${photo.caption}`}
-            onClick={() => setActive(i)}
-            className={`relative h-1.5 rounded-full after:absolute after:-inset-x-1 after:-inset-y-3 after:content-[''] transition-all duration-300 ${
-              i === active ? "w-5 bg-fg" : "w-1.5 bg-fg/30 hover:bg-fg/50"
-            }`}
-          />
-        ))}
+        <button type="button" aria-label="Previous photo" onClick={() => go(active - 1)} className={`${arrow} left-3 sm:left-5`}>
+          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M15 5l-7 7 7 7" />
+          </svg>
+        </button>
+        <button type="button" aria-label="Next photo" onClick={() => go(active + 1)} className={`${arrow} right-3 sm:right-5`}>
+          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+
+      <div className="mt-3 flex justify-center gap-3 sm:gap-6">
+        {groups.map((group, g) => {
+          const current = active >= starts[g] && active < starts[g] + group.photos.length;
+          return (
+            <div key={group.name} className="flex flex-col items-center">
+              <div className="flex">
+                {group.photos.map((photo, i) => (
+                  <button
+                    key={photo.src}
+                    type="button"
+                    aria-label={`Show ${photo.caption}`}
+                    aria-current={starts[g] + i === active}
+                    onClick={() => go(starts[g] + i)}
+                    className="flex h-7 w-6 items-center justify-center"
+                  >
+                    <span
+                      className={`h-1.5 rounded-full transition-all duration-300 ${starts[g] + i === active ? "w-5 bg-fg" : "w-1.5 bg-fg/35"}`}
+                    />
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                aria-label={`Go to ${group.name} photos`}
+                onClick={() => go(starts[g])}
+                className={`px-1 py-1.5 text-sm transition-colors ${current ? "text-fg" : "text-fg-muted hover:text-fg"}`}
+              >
+                {group.name}
+              </button>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
