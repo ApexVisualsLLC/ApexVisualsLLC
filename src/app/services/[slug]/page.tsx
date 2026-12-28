@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import BigQuote from "@/components/BigQuote";
 import Eyebrow from "@/components/Eyebrow";
 import MakeYours from "@/components/MakeYours";
 import Reveal from "@/components/Reveal";
@@ -9,6 +10,7 @@ import FaqList from "@/components/FaqList";
 import { PlaceholderPhoto } from "@/components/PlaceholderMedia";
 import { services, getService } from "@/lib/services";
 import { pageMetadata, serviceSchema, faqSchema, breadcrumbSchema } from "@/lib/seo";
+import { featuredTestimonial } from "@/lib/testimonials";
 import { site } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -115,6 +117,14 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             </ul>
           </Reveal>
         </div>
+
+        {slug === "resorts-and-campgrounds" && (
+          <Reveal>
+            <div className="mt-24">
+              <BigQuote {...featuredTestimonial} />
+            </div>
+          </Reveal>
+        )}
 
         <section className="mt-20 border-t border-border pt-16">
           <Reveal>

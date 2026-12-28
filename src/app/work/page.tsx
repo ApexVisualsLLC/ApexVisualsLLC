@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/lib/seo";
+import BigQuote from "@/components/BigQuote";
 import { featuredTestimonial } from "@/lib/testimonials";
 import { videoListSchema } from "@/lib/videos";
 import { workPhotos } from "@/lib/workPhotos";
@@ -94,15 +95,9 @@ export default function WorkPage() {
       </section>
 
       <Reveal>
-        <figure className="mx-auto mt-24 max-w-4xl text-center md:mt-32">
-          <blockquote className="text-balance font-serif text-2xl leading-snug sm:text-4xl sm:leading-snug">
-            &ldquo;{featuredTestimonial.quote}&rdquo;
-          </blockquote>
-          <figcaption className="mt-8">
-            <span className="block font-medium">{featuredTestimonial.name}</span>
-            <span className="text-sm text-fg-muted">{featuredTestimonial.role}</span>
-          </figcaption>
-        </figure>
+        <div className="mt-24 md:mt-32">
+          <BigQuote {...featuredTestimonial} />
+        </div>
       </Reveal>
     </div>
 

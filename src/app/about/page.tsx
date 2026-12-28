@@ -1,10 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { pageMetadata, personSchema } from "@/lib/seo";
+import BigQuote from "@/components/BigQuote";
 import FilmHero from "@/components/FilmHero";
 import JsonLd from "@/components/JsonLd";
 import MakeYours from "@/components/MakeYours";
 import Reveal from "@/components/Reveal";
+import { googleReview } from "@/lib/testimonials";
 
 export const metadata = pageMetadata({
   title: "Russell Bowden, Drone Pilot & Videographer in Provo | Apex Visuals",
@@ -165,6 +167,12 @@ export default function AboutPage() {
             ))}
           </ul>
         </div>
+      </section>
+
+      <section aria-label="Google review" className="border-t border-border px-6 py-24 md:py-32">
+        <Reveal>
+          <BigQuote {...googleReview} />
+        </Reveal>
       </section>
 
       <section aria-labelledby="gear" className="border-t border-border bg-panel">

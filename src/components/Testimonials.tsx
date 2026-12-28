@@ -1,12 +1,18 @@
-import { testimonials } from "@/lib/testimonials";
+import Stars from "@/components/Stars";
+import { GOOGLE_REVIEWS_URL, testimonials } from "@/lib/testimonials";
 
 export default function Testimonials() {
   return (
-    <div className="grid gap-6 md:grid-cols-3">
+    <>
+    <div className="grid gap-6 md:grid-cols-2">
       {testimonials.map((t, i) => (
         <figure key={i} className="flex flex-col rounded-2xl border border-border p-8">
-          <span className="font-serif text-4xl leading-none text-fg-faint">&ldquo;</span>
-          <blockquote className="mt-2 flex-1 text-sm leading-relaxed text-fg-muted">
+          {t.stars ? (
+            <Stars className="h-9 text-xl" />
+          ) : (
+            <span aria-hidden="true" className="h-9 font-serif text-4xl leading-none text-fg-faint">&ldquo;</span>
+          )}
+          <blockquote className="mt-2 flex-1 text-base leading-relaxed text-fg-muted">
             {t.quote}
           </blockquote>
           <figcaption className="mt-6 border-t border-border pt-4 text-sm">
@@ -16,5 +22,11 @@ export default function Testimonials() {
         </figure>
       ))}
     </div>
+    <p className="mt-8 text-sm text-fg-muted">
+      <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer" className="tap underline hover:text-fg">
+        See our reviews on Google
+      </a>
+    </p>
+    </>
   );
 }
