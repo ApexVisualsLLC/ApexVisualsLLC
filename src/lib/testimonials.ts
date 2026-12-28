@@ -48,5 +48,5 @@ export const featuredTestimonial = from("Scott Nelson");
 /* Shown large on the About page, since it is about working with Russell. */
 export const googleReview = from("Matthew Ball");
 
-/* The short one beside the Start a Project form, since it fits any kind of project. */
+/* The short one beside the Start a Project form and on the social media page. */
 export const shortTestimonial = from("West Desert Karting");

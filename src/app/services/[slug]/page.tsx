@@ -7,13 +7,14 @@ import MakeYours from "@/components/MakeYours";
 import Reveal from "@/components/Reveal";
 import FilmHero from "@/components/FilmHero";
 import JellystoneVideos from "@/components/JellystoneVideos";
+import SocialVideos from "@/components/SocialVideos";
 import Magnetic from "@/components/Magnetic";
 import JsonLd from "@/components/JsonLd";
 import FaqList from "@/components/FaqList";
 import { PlaceholderPhoto } from "@/components/PlaceholderMedia";
 import { services, getService } from "@/lib/services";
 import { pageMetadata, serviceSchema, faqSchema, breadcrumbSchema } from "@/lib/seo";
-import { featuredTestimonial } from "@/lib/testimonials";
+import { featuredTestimonial, shortTestimonial } from "@/lib/testimonials";
 import { site } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -45,6 +46,10 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
   const path = `/services/${service.slug}`;
   const isResort = slug === "resorts-and-campgrounds";
+  const isSocial = slug === "social-media-content";
+  /* These two open with film and carry the page title there. */
+  const hasOwnOpening = isResort || isSocial;
+  const clientQuote = isResort ? featuredTestimonial : isSocial ? shortTestimonial : null;
   const related = service.related.map((r) => getService(r)).filter((s) => s !== undefined);
 
   return (
@@ -104,6 +109,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             </Link>
           </section>
         </>
+      ) : isSocial ? (
+        <SocialVideos heading={service.h1} intro={service.intro} price="Videos starting at $300" />
       ) : (
         <PlaceholderPhoto
           label={service.name}
@@ -124,7 +131,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <span aria-hidden="true"> / </span>
             <span>{service.name}</span>
           </nav>
-          {!isResort && (
+          {!hasOwnOpening && (
             <>
               <Eyebrow className="mt-8">{service.eyebrow}</Eyebrow>
               <h1 className="mt-4 max-w-4xl font-serif text-4xl font-bold sm:text-5xl">{service.h1}</h1>
@@ -161,10 +168,10 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </Reveal>
         </div>
 
-        {isResort && (
+        {clientQuote && (
           <Reveal>
             <div className="mt-24">
-              <BigQuote {...featuredTestimonial} />
+              <BigQuote {...clientQuote} />
             </div>
           </Reveal>
         )}
