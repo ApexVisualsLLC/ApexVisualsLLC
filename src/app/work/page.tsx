@@ -3,6 +3,7 @@ import { featuredTestimonial } from "@/lib/testimonials";
 import { videoListSchema } from "@/lib/videos";
 import { workPhotos } from "@/lib/workPhotos";
 import JsonLd from "@/components/JsonLd";
+import FilmHero from "@/components/FilmHero";
 import WorkGallery from "@/components/WorkGallery";
 import PhotoReel from "@/components/PhotoReel";
 import LookAround from "@/components/LookAround";
@@ -20,12 +21,20 @@ export const metadata = pageMetadata({
 export default function WorkPage() {
   return (
     <>
-    <div className="mx-auto max-w-7xl px-6 pb-24 pt-20 md:px-10 md:pb-32 md:pt-28">
       <JsonLd data={videoListSchema()} />
-      <Reveal>
+      <FilmHero
+        src="/videos/work-top.mp4"
+        phoneSrc="/videos/work-top-phone.mp4"
+        poster="/videos/posters/work-top.jpg"
+        alt="Water slides at a resort in golden evening light, filmed from a drone"
+        height="min-h-[78svh]"
+        shade="bg-[linear-gradient(to_top,var(--color-bg),rgb(0_0_0/0.55)_30%,rgb(0_0_0/0.5)_60%,rgb(0_0_0/0.15)_80%,rgb(0_0_0/0.45))] sm:bg-[linear-gradient(to_top,var(--color-bg),transparent_45%),linear-gradient(to_bottom,rgb(0_0_0/0.45),transparent_25%),linear-gradient(to_right,rgb(0_0_0/0.6),rgb(0_0_0/0.35)_45%,transparent_85%)]"
+      >
         <Eyebrow>Portfolio</Eyebrow>
-        <h1 className="mt-4 font-serif text-4xl font-bold sm:text-5xl">Drone &amp; Cinematic Video Portfolio</h1>
-        <p className="mt-4 max-w-xl text-fg-muted">
+        <h1 className="mt-4 max-w-4xl text-balance font-serif text-4xl font-bold leading-tight sm:text-6xl">
+          Drone &amp; Cinematic Video Portfolio
+        </h1>
+        <p className="mt-5 max-w-xl text-lg text-fg/85">
           A selection of aerial photography, cinematic video, and commercial projects
           from across Utah and beyond.
         </p>
@@ -43,8 +52,9 @@ export default function WorkPage() {
             </a>
           ))}
         </nav>
-      </Reveal>
+      </FilmHero>
 
+    <div className="mx-auto max-w-7xl px-6 pb-24 md:px-10 md:pb-32">
       <section id="videos" className="mt-12 scroll-mt-24">
         <h2 className="mb-6 font-serif text-2xl font-bold sm:text-3xl">Commercial, aerial and cinematic projects</h2>
         <WorkGallery />

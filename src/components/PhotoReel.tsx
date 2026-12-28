@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 /* Every photo is shown in the same 3:2 horizontal frame. position picks which part to keep when a
-   photo is another shape. */
-export type ReelPhoto = { src: string; alt: string; position?: string };
+   photo is another shape. Photos with the same group sit together and share a name to jump to. */
+export type ReelPhoto = { src: string; alt: string; position?: string; group?: string };
 
 /* Scroll position that centers a child in its scrolling row. */
 const centerOf = (row: HTMLElement, i: number) => {
@@ -18,6 +18,7 @@ export default function PhotoReel({ photos }: { photos: ReelPhoto[] }) {
   const thumbs = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; left: number; from: number } | null>(null);
   const [active, setActive] = useState(0);
+  const groups = [...new Set(photos.flatMap((photo) => photo.group ?? []))];
 
   const go = (i: number) => {
     const row = track.current;
@@ -130,9 +131,27 @@ export default function PhotoReel({ photos }: { photos: ReelPhoto[] }) {
         {active === 0 && <span className="sm:hidden"> &middot; Swipe for more</span>}
       </p>
 
+      {groups.length > 1 && (
+        <div className="mt-2 flex justify-center gap-4">
+          {groups.map((group) => (
+            <button
+              key={group}
+              type="button"
+              aria-label={`Go to ${group} photos`}
+              onClick={() => go(photos.findIndex((photo) => photo.group === group))}
+              className={`min-h-11 px-2 text-sm transition-colors ${
+                photos[active].group === group ? "text-fg" : "text-fg-muted hover:text-fg"
+              }`}
+            >
+              {group}
+            </button>
+          ))}
+        </div>
+      )}
+
       <div
         ref={thumbs}
-        className="relative mx-auto mt-4 flex w-fit max-w-full gap-2 overflow-x-auto px-6 py-1 [scrollbar-width:none] md:px-10 [&::-webkit-scrollbar]:hidden"
+        className="relative mx-auto mt-2 flex w-fit max-w-full gap-2 overflow-x-auto px-6 py-1 [scrollbar-width:none] md:px-10 [&::-webkit-scrollbar]:hidden"
       >
         {photos.map((photo, i) => (
           <button
