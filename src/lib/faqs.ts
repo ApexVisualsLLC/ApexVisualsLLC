@@ -47,7 +47,7 @@ export const generalFaqs: FaqItem[] = [
   {
     question: "Who will film and edit my project?",
     answer:
-      "Russell Bowden, the founder of Apex Visuals. Russell plans the shoot, flies the drone, films on the ground and edits the final photos and video, so you work with one person from the first message to delivery.",
+      "Apex Visuals does it all: planning the shoot, flying the drone, filming on the ground and editing the final photos and video. Every project is led by the founder, Russell Bowden, an FAA Part 107 certified drone pilot.",
   },
 ];
 

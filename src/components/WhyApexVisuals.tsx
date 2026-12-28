@@ -2,7 +2,7 @@ import Reveal from "@/components/Reveal";
 
 const points = [
   { title: "Yours to use", text: "Full rights for your own marketing. We may also show it in our portfolio." },
-  { title: "One person", text: "The person you talk to is the one flying, filming and editing." },
+  { title: "All in one place", text: "We plan, fly, film and edit your project from start to finish." },
   { title: "A clear quote", text: "You know the price before you commit to anything." },
   { title: "Weather-safe", text: "If it isn’t safe to fly, we move the day at no extra charge." },
 ];

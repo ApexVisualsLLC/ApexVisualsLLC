@@ -177,11 +177,11 @@ export default function VideographerPage() {
         <div className="mx-auto max-w-7xl px-6 py-20 md:px-10 md:py-28">
           <Reveal>
             <h2 id="how" className="font-serif text-4xl font-bold sm:text-5xl">
-              One person, start to finish
+              Handled from start to finish
             </h2>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-fg-muted">
               <Link href="/about" className="tap underline hover:text-fg">
-                Russell Bowden
+                Apex Visuals
               </Link>
               , based in Provo, plans, films and edits every project for businesses{" "}
               <Link href="/areas/utah-county" className="tap underline hover:text-fg">

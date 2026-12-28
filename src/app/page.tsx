@@ -95,8 +95,8 @@ export default function HomePage() {
               We make anything exciting to watch.
             </h2>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-fg-muted">
-              You work directly with Russell Bowden, an FAA Part 107 certified drone pilot, from the
-              first idea to the finished film.
+              Apex Visuals handles it all, from the first idea to the finished film, with FAA Part 107
+              certified drone flying.
             </p>
           </Reveal>
         </div>
@@ -129,14 +129,14 @@ export default function HomePage() {
       <section aria-labelledby="get">
         <div className="relative flex aspect-[4/5] items-end overflow-hidden sm:aspect-video md:aspect-[2.39/1]">
           <Image
-            src="/gallery/karts-wall.jpg"
+            src="/gallery/karts-corner.jpg"
             alt=""
             fill
             sizes="(min-width: 640px) 100vw, 200vw"
             quality={90}
-            className="object-cover object-[66%_40%] md:object-[50%_40%]"
+            className="object-cover object-[80%_70%] md:object-[50%_52%]"
           />
-          <div className="absolute inset-0 bg-gradient-to-tr from-black/75 via-black/10 to-transparent" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_top,rgb(0_0_0/0.7),transparent_45%)]" />
           <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-bg to-transparent" />
           <div className="relative mx-auto w-full max-w-7xl px-6 pb-8 md:px-10 md:pb-12">
             <h2 id="get" className="font-serif text-4xl font-bold sm:text-6xl">
