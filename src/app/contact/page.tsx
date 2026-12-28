@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { site } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 import BookingStatus from "@/components/BookingStatus";
 import ContactForm from "@/components/ContactForm";
@@ -13,7 +14,7 @@ const steps = [
 
 const ways = [
   { label: "Email", value: "apexvisualsutah@gmail.com", href: "mailto:apexvisualsutah@gmail.com" },
-  { label: "Call", value: "(808) 866-4664", href: "tel:+18088664664" },
+  { label: "Call", value: "(808) 866-4664", href: "tel:+18088664664", note: site.phoneNote },
   { label: "Instagram", value: "@russ_filmz", href: "https://www.instagram.com/russ_filmz/" },
 ];
 
@@ -87,7 +88,10 @@ export default function ContactPage() {
                     >
                       <span>
                         <span className="block text-sm text-fg-muted">{way.label}</span>
-                        <span className="mt-0.5 block font-medium">{way.value}</span>
+                        <span className="mt-0.5 block font-medium">
+                          {way.value}
+                          {way.note && <span className="whitespace-nowrap text-xs font-normal text-fg-muted"> {way.note}</span>}
+                        </span>
                       </span>
                       <span aria-hidden="true" className="text-fg-muted transition-transform motion-safe:group-hover:translate-x-1">
                         &rarr;

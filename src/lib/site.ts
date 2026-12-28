@@ -11,6 +11,8 @@ export const site = {
   /* REPLACE with a local 801/385 number (e.g. Google Voice) once it exists. */
   phone: "+1-808-866-4664",
   phoneDisplay: "(808) 866-4664",
+  /* Shown in small text right after the number wherever the number appears. */
+  phoneNote: "(Personal number)",
   /* REPLACE with an @apexvisualsutah.com address once it exists. */
   email: "apexvisualsutah@gmail.com",
   city: "Provo",

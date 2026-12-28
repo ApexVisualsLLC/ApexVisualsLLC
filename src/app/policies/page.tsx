@@ -1,6 +1,7 @@
 import { pageMetadata } from "@/lib/seo";
 import Eyebrow from "@/components/Eyebrow";
 import Reveal from "@/components/Reveal";
+import { site } from "@/lib/site";
 import { DEPOSIT_POLICY_TEXT } from "@/lib/booking/policy";
 
 export const metadata = pageMetadata({
@@ -100,8 +101,8 @@ export default function PoliciesPage() {
             or{" "}
             <a href="tel:+18088664664" className="text-fg hover:underline">
               (808) 866-4664
-            </a>
-            .
+            </a>{" "}
+            <span className="whitespace-nowrap text-xs">{site.phoneNote}</span>.
           </p>
         </Reveal>
       </div>

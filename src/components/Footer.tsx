@@ -68,7 +68,8 @@ export default function Footer() {
             <p>
               <a href={`tel:${site.phone.replace(/-/g, "")}`} className="hover:text-fg">
                 {site.phoneDisplay}
-              </a>
+              </a>{" "}
+              <span className="whitespace-nowrap text-xs">{site.phoneNote}</span>
             </p>
             <p className="mt-2">
               <a
