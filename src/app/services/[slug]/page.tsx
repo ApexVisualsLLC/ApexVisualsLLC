@@ -5,6 +5,9 @@ import BigQuote from "@/components/BigQuote";
 import Eyebrow from "@/components/Eyebrow";
 import MakeYours from "@/components/MakeYours";
 import Reveal from "@/components/Reveal";
+import FilmHero from "@/components/FilmHero";
+import JellystoneVideos from "@/components/JellystoneVideos";
+import Magnetic from "@/components/Magnetic";
 import JsonLd from "@/components/JsonLd";
 import FaqList from "@/components/FaqList";
 import { PlaceholderPhoto } from "@/components/PlaceholderMedia";
@@ -41,6 +44,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   if (!service) notFound();
 
   const path = `/services/${service.slug}`;
+  const isResort = slug === "resorts-and-campgrounds";
   const related = service.related.map((r) => getService(r)).filter((s) => s !== undefined);
 
   return (
@@ -67,14 +71,49 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         ]}
       />
 
-      <PlaceholderPhoto
-        label={service.name}
-        src={service.heroImage.src}
-        alt={service.heroImage.alt}
-        priority
-        labelPosition="bottom"
-        className="h-[42vh] min-h-[300px] w-full"
-      />
+      {isResort ? (
+        <>
+          <FilmHero
+            src="/videos/resort-top.mp4"
+            phoneSrc="/videos/resort-top-phone.mp4"
+            poster="/videos/posters/resort-top.jpg"
+            alt="Drone view of the lazy river, pools and water slides at Jellystone Zion, filmed by Apex Visuals"
+            height="min-h-[92svh]"
+            shade="bg-[linear-gradient(to_top,var(--color-bg),rgb(0_0_0/0.62)_45%,rgb(0_0_0/0.35)_75%,rgb(0_0_0/0.45))] sm:bg-[linear-gradient(to_top,var(--color-bg),transparent_50%),linear-gradient(to_bottom,rgb(0_0_0/0.45),transparent_25%),linear-gradient(to_right,rgb(0_0_0/0.65),rgb(0_0_0/0.4)_45%,transparent_85%)]"
+          >
+            <h1 className="max-w-4xl text-balance font-serif text-4xl font-bold leading-[1.05] tracking-tight sm:text-7xl">
+              {service.h1}
+            </h1>
+            <p className="mt-6 max-w-xl leading-relaxed text-fg/85 sm:text-lg">{service.intro}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4 pr-14">
+              <Magnetic className="inline-block">
+                <Link
+                  href="/book"
+                  className="inline-block rounded-full bg-fg px-8 py-3.5 text-sm font-semibold tracking-wide text-bg transition-opacity hover:opacity-85"
+                >
+                  Start a Project
+                </Link>
+              </Magnetic>
+              <span className="text-sm font-semibold text-fg/85">Video starting at $400</span>
+            </div>
+          </FilmHero>
+          <section className="mx-auto max-w-7xl px-6 pt-20 md:px-10 md:pt-28" aria-label="Videos">
+            <JellystoneVideos heading="Made for Jellystone Zion" />
+            <Link href="/work/jellystone-zion" className="tap mt-8 inline-block text-sm font-medium text-fg-muted hover:text-fg">
+              See the whole project <span aria-hidden="true">&rarr;</span>
+            </Link>
+          </section>
+        </>
+      ) : (
+        <PlaceholderPhoto
+          label={service.name}
+          src={service.heroImage.src}
+          alt={service.heroImage.alt}
+          priority
+          labelPosition="bottom"
+          className="h-[42vh] min-h-[300px] w-full"
+        />
+      )}
 
       <div className="mx-auto max-w-6xl px-6 py-16 md:px-10 md:py-24">
         <Reveal>
@@ -85,9 +124,13 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <span aria-hidden="true"> / </span>
             <span>{service.name}</span>
           </nav>
-          <Eyebrow className="mt-8">{service.eyebrow}</Eyebrow>
-          <h1 className="mt-4 max-w-4xl font-serif text-4xl font-bold sm:text-5xl">{service.h1}</h1>
-          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-fg-muted">{service.intro}</p>
+          {!isResort && (
+            <>
+              <Eyebrow className="mt-8">{service.eyebrow}</Eyebrow>
+              <h1 className="mt-4 max-w-4xl font-serif text-4xl font-bold sm:text-5xl">{service.h1}</h1>
+              <p className="mt-6 max-w-3xl text-lg leading-relaxed text-fg-muted">{service.intro}</p>
+            </>
+          )}
           <p className="mt-4 text-sm text-fg-faint">
             FAA Part 107 certified · Based in {site.city}, serving all of Utah County
           </p>
@@ -118,7 +161,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </Reveal>
         </div>
 
-        {slug === "resorts-and-campgrounds" && (
+        {isResort && (
           <Reveal>
             <div className="mt-24">
               <BigQuote {...featuredTestimonial} />

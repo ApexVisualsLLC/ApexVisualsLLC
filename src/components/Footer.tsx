@@ -5,6 +5,8 @@ import { services } from "@/lib/services";
 
 const links = [
   { href: "/work", label: "Work" },
+  { href: "/work/jellystone-zion", label: "Jellystone Zion" },
+  { href: "/work/west-desert-karting", label: "West Desert Karting" },
   { href: "/services", label: "Services & Pricing" },
   { href: "/about", label: "About" },
   { href: "/faq", label: "FAQ" },
