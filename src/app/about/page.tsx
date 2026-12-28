@@ -14,8 +14,8 @@ export const metadata = pageMetadata({
 });
 
 const bio = [
-  "I started filming because I couldn't stop noticing things other people walked right past. I bought a drone, then a cinema camera, then another drone. Over four years, it grew from a passion into a business.",
-  "Now I film for resorts, campgrounds, a go-kart track and local businesses, and I study creative advertising at BYU. When you hire Apex Visuals, you talk to me, I film it, and I edit it.",
+  "I grew up in Maui and started filming there, because I kept noticing things other people walked right past. I bought a drone, then a cinema camera, then another drone. Over four years, something I loved doing turned into a business.",
+  "Today Apex Visuals films for resorts, campgrounds, a go-kart track and local businesses. I also study creative advertising at BYU, so I think about what makes people stop and watch, not just what looks good.",
 ];
 
 const places = [
@@ -79,7 +79,7 @@ const places = [
 
 const credentials = [
   { label: "License", value: "FAA Part 107 Remote Pilot Certificate" },
-  { label: "Based in", value: "Provo, serving Utah County and places within about an hour" },
+  { label: "Based in", value: "Provo, Utah. We film within about an hour's drive, and farther for big projects. We're flexible and happy to fit whatever you're looking for." },
   { label: "Drones", value: "DJI Mavic 4 Pro and DJI Avata 360" },
   { label: "Camera", value: "Sony A7 IV" },
 ];
@@ -95,14 +95,11 @@ export default function AboutPage() {
         poster="/videos/posters/about-top.jpg"
         alt="Russell hiking a mountain trail with a camera backpack"
       >
-        <h1 className="text-sm font-semibold text-fg/85">
-          Russell Bowden, drone pilot &amp; videographer in Provo, Utah
-        </h1>
-        <p className="mt-4 max-w-4xl text-balance font-serif text-5xl font-bold leading-[1.02] tracking-tight sm:text-7xl lg:text-8xl">
+        <h1 className="max-w-4xl text-balance font-serif text-5xl font-bold leading-[1.02] tracking-tight sm:text-7xl lg:text-8xl">
           I go where the shot is.
-        </p>
+        </h1>
         <p className="mt-6 max-w-xl pr-14 text-lg leading-relaxed text-fg/85">
-          I&apos;m the founder of Apex Visuals and the person behind every shot you see here.
+          I&apos;m Russell, a drone pilot and videographer in Provo, Utah, and the founder of Apex Visuals.
         </p>
       </FilmHero>
 
@@ -122,7 +119,7 @@ export default function AboutPage() {
           </Reveal>
           <Reveal delay={100}>
             <h2 id="russell" className="text-balance font-serif text-4xl font-bold leading-tight sm:text-6xl">
-              Hi, I&apos;m Russell.
+              How it started
             </h2>
             {bio.map((paragraph) => (
               <p key={paragraph} className="mt-6 max-w-xl text-lg leading-relaxed text-fg-muted">
@@ -185,10 +182,11 @@ export default function AboutPage() {
               ))}
             </dl>
             <p className="mt-12 text-fg-muted">
-              See what I offer:{" "}
-              <Link href="/services/real-estate-drone-photography" className="tap underline hover:text-fg">real estate aerials</Link>,{" "}
-              <Link href="/services/construction-progress" className="tap underline hover:text-fg">construction progress</Link> and{" "}
-              <Link href="/services/brand-films" className="tap underline hover:text-fg">brand films</Link>.
+              See what we offer:{" "}
+              <Link href="/services/brand-films" className="tap underline hover:text-fg">brand films</Link>,{" "}
+              <Link href="/services/resorts-and-campgrounds" className="tap underline hover:text-fg">resort photos and videos</Link>,{" "}
+              <Link href="/services/real-estate-drone-photography" className="tap underline hover:text-fg">real estate drone photos</Link> and{" "}
+              <Link href="/services/construction-progress" className="tap underline hover:text-fg">construction progress photos and videos</Link>.
             </p>
           </Reveal>
         </div>
