@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import FilmEnding from "@/components/FilmEnding";
 import FilmPair from "@/components/FilmPair";
 import FilmHero from "@/components/FilmHero";
 import JsonLd from "@/components/JsonLd";
@@ -54,14 +54,6 @@ const abilities = [
   { title: "Events", body: "The energy of the day, cut into something worth sharing.", href: "/contact" },
   { title: "Drone shots", body: "The angle nobody else has of your place.", href: "/services" },
 ];
-
-function Still({ src, alt, className, sizes }: { src: string; alt: string; className: string; sizes: string }) {
-  return (
-    <div className={`relative overflow-hidden ${className}`}>
-      <Image src={src} alt={alt} fill sizes={sizes} quality={90} className="object-cover object-[center_70%]" />
-    </div>
-  );
-}
 
 export default function WestDesertKartingPage() {
   return (
@@ -138,38 +130,40 @@ export default function WestDesertKartingPage() {
         </ul>
       </section>
 
-      <section className="relative flex min-h-[70vh] items-center overflow-hidden" aria-labelledby="start">
-        <Still
-          src="/gallery/work/karts-dusk.jpg"
-          alt=""
-          sizes="100vw"
-          className="!absolute inset-0"
-        />
-        <div className="absolute inset-0 bg-black/55" />
-        <div className="relative mx-auto w-full max-w-4xl px-6 py-24 text-center">
-          <Reveal>
-            <h2 id="start" className="text-balance font-serif text-4xl font-bold leading-tight sm:text-6xl">
-              Let&apos;s make yours look this good.
-            </h2>
-            <p className="mx-auto mt-5 max-w-lg text-lg text-fg/85">
-              Tell us what you have in mind and get a clear quote before anything is scheduled.
-            </p>
-            <Magnetic className="mt-9 inline-block">
-              <Link
-                href="/book"
-                className="inline-block rounded-full bg-fg px-8 py-3.5 text-sm font-semibold tracking-wide text-bg transition-opacity hover:opacity-85"
-              >
-                Start a Project
-              </Link>
-            </Magnetic>
-            <p className="mt-7">
-              <Link href="/work" className="text-sm font-medium text-fg/80 underline underline-offset-4 hover:text-fg">
-                See more of our work
-              </Link>
-            </p>
-          </Reveal>
-        </div>
-      </section>
+      <FilmEnding
+        src="/videos/karts-ending.mp4"
+        phoneSrc="/videos/karts-ending-phone.mp4"
+        poster="/videos/posters/karts-ending.jpg"
+        labelledBy="start"
+        layout="min-h-[92svh] items-stretch"
+        shade="bg-[linear-gradient(to_bottom,var(--color-bg),rgb(0_0_0/0.4)_22%,rgb(0_0_0/0.08)_45%,rgb(0_0_0/0.3)_65%,rgb(0_0_0/0.7))]"
+        content="flex max-w-6xl flex-col justify-between pb-16 pt-20 text-center md:pb-14 md:pt-24"
+      >
+        {/* The words sit in the sky and on the road, so the karts stay clear between them. */}
+        <Reveal>
+          <h2 id="start" className="text-balance font-serif text-4xl font-bold leading-tight sm:text-6xl">
+            Let&apos;s make yours look this good.
+          </h2>
+        </Reveal>
+        <Reveal>
+          <p className="mx-auto max-w-lg text-balance text-lg text-fg">
+            Tell us what you have in mind and get a clear quote before anything is scheduled.
+          </p>
+          <Magnetic className="mt-6 inline-block">
+            <Link
+              href="/book"
+              className="inline-block rounded-full bg-fg px-8 py-3.5 text-sm font-semibold tracking-wide text-bg transition-opacity hover:opacity-85"
+            >
+              Start a Project
+            </Link>
+          </Magnetic>
+          <p className="mt-5">
+            <Link href="/work" className="text-sm font-medium text-fg/80 underline underline-offset-4 hover:text-fg">
+              See more of our work
+            </Link>
+          </p>
+        </Reveal>
+      </FilmEnding>
     </>
   );
 }

@@ -66,7 +66,7 @@ function Photo({
   return (
     <figure className={className}>
       <div className={`relative aspect-video overflow-hidden rounded-2xl ${PHOTO_GRADE}`}>
-        <Image src={src} alt={alt} fill sizes={sizes} quality={90} loading={first ? "eager" : "lazy"} fetchPriority={first ? "high" : "auto"} className="object-cover" />
+        <Image src={src} alt={alt} fill sizes={sizes} quality={first ? 75 : 90} preload={first} className="object-cover" />
       </div>
     </figure>
   );
@@ -85,7 +85,7 @@ export default function JellystoneZionPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
-      <Reveal>
+      <div>
         <Link href="/work" className="text-sm font-medium text-fg-muted transition-colors hover:text-fg">
           <span aria-hidden="true">&larr;</span> All work
         </Link>
@@ -97,29 +97,29 @@ export default function JellystoneZionPage() {
           Aerial photos, guest moments and promotional videos for Jellystone Zion, a Utah
           camp-resort and water park.
         </p>
-      </Reveal>
+      </div>
 
-      <Reveal delay={80}>
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
-          <Photo
-            className="md:col-span-2"
-            first
-            src="/jellystone/aerial-lazy-river.jpg"
-            alt="Wide aerial view of the Jellystone Zion water park: lazy river, shade structures and the slide tower under a summer sky"
-            sizes="(min-width: 1152px) 1100px, 100vw"
-          />
-          <Photo
-            src="/jellystone/aerial-waterpark-topdown.jpg"
-            alt="Top-down aerial of the Jellystone Zion water park, with the lazy river, pools and slide complex laid out like a site plan"
-            sizes="(min-width: 768px) 540px, 100vw"
-          />
-          <Photo
-            src="/jellystone/ground-crowd-golden-hour.jpg"
-            alt="Guests joining an activity on the pool deck at golden hour, with the slide tower and palm trees behind them"
-            sizes="(min-width: 768px) 540px, 100vw"
-          />
-        </div>
-      </Reveal>
+      {/* Not faded in: this is the first thing people see, so it shows as soon as it arrives. */}
+      <Photo
+        className="mt-12"
+        first
+        src="/jellystone/aerial-lazy-river.jpg"
+        alt="Wide aerial view of the Jellystone Zion water park: lazy river, shade structures and the slide tower under a summer sky"
+        sizes="(min-width: 1152px) 1100px, calc(100vw - 48px)"
+      />
+
+      <div className="mt-6 grid gap-6 md:grid-cols-2">
+        <Photo
+          src="/jellystone/aerial-waterpark-topdown.jpg"
+          alt="Top-down aerial of the Jellystone Zion water park, with the lazy river, pools and slide complex laid out like a site plan"
+          sizes="(min-width: 768px) 540px, 100vw"
+        />
+        <Photo
+          src="/jellystone/ground-crowd-golden-hour.jpg"
+          alt="Guests joining an activity on the pool deck at golden hour, with the slide tower and palm trees behind them"
+          sizes="(min-width: 768px) 540px, 100vw"
+        />
+      </div>
 
       <section className="mt-16" aria-label="Videos">
         <JellystoneVideos />
