@@ -10,8 +10,19 @@ export type Testimonial = {
 /* The Apex Visuals listing on Google Maps, where the Google reviews can be read. */
 export const GOOGLE_REVIEWS_URL = "https://www.google.com/maps?cid=2119554819494705250";
 
-/* Quotes stay word for word. Only add real ones. */
+/* The average shown on that listing. Change it whenever the listing changes. */
+export const GOOGLE_RATING = "5.0";
+
+/* Quotes stay word for word. Only add real ones. The first one gets the wide card. */
 export const testimonials: Testimonial[] = [
+  /* This person left two Google reviews from two accounts. Only one is shown, so they never look like two clients. */
+  {
+    quote:
+      "Being a customer of Apex Visuals has been a great experience. From their quick responses to their amazing footage, the entire experience has been better than what we’ve had with other marketing companies in the past. The videos they have created have received more engagement than any of our other social media posts, including the content we’ve created ourselves. We highly recommend Apex Visuals to anyone looking for great videos and pictures that get results!",
+    name: "Glampers Inn / Zion Utah Jellystone Park",
+    role: "General Manager, Google review",
+    stars: 5,
+  },
   {
     quote:
       "Russell's aerial footage of our water park and campgrounds is some of the best marketing content we've ever had — guests see it and want to book a stay before they've even finished watching.",
@@ -24,12 +35,6 @@ export const testimonials: Testimonial[] = [
     name: "Matthew Ball",
     role: "Google review",
     stars: 5,
-  },
-  {
-    quote:
-      "From the campsites to the sunset views, Russell's drone work captures exactly what makes staying with us special. It's become a go-to for our marketing.",
-    name: "Glampers RV",
-    role: "RV & Glamping Resort",
   },
   /* From a text message. Russell asked for the business only, never the sender's name. */
   {
