@@ -3,7 +3,7 @@
 import { useActionState, useState } from "react";
 import Image from "next/image";
 import { createBooking, type IntakeFormState } from "@/app/book/actions";
-import { shortTestimonial as testimonial } from "@/lib/testimonials";
+import { startTestimonial as testimonial } from "@/lib/testimonials";
 import { FORMATS, PROJECT_TYPES, type ProjectType } from "@/lib/booking/project-types";
 
 const labels = Object.fromEntries(PROJECT_TYPES.map((type) => [type.value, type.label])) as Record<ProjectType, string>;

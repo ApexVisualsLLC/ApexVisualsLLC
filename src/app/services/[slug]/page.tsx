@@ -14,7 +14,7 @@ import FaqList from "@/components/FaqList";
 import { PlaceholderPhoto } from "@/components/PlaceholderMedia";
 import { services, getService } from "@/lib/services";
 import { pageMetadata, serviceSchema, faqSchema, breadcrumbSchema } from "@/lib/seo";
-import { featuredTestimonial, shortTestimonial } from "@/lib/testimonials";
+import { featuredTestimonial, socialTestimonial } from "@/lib/testimonials";
 import { site } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -49,7 +49,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const isSocial = slug === "social-media-content";
   /* These two open with film and carry the page title there. */
   const hasOwnOpening = isResort || isSocial;
-  const clientQuote = isResort ? featuredTestimonial : isSocial ? shortTestimonial : null;
+  const clientQuote = isResort ? featuredTestimonial : isSocial ? socialTestimonial : null;
   const related = service.related.map((r) => getService(r)).filter((s) => s !== undefined);
 
   return (

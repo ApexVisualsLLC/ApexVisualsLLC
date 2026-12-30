@@ -53,5 +53,19 @@ export const featuredTestimonial = from("Scott Nelson");
 /* Shown large on the About page, since it is about working with Russell. */
 export const googleReview = from("Matthew Ball");
 
-/* The short one beside the Start a Project form and on the social media page. */
-export const shortTestimonial = from("West Desert Karting");
+/* Whole sentences from the General Manager's Google review, word for word. */
+const manager = testimonials[0];
+
+/* On the social media page, since it is about how the videos performed. */
+export const socialTestimonial: Testimonial = {
+  ...manager,
+  quote:
+    "The videos they have created have received more engagement than any of our other social media posts, including the content we’ve created ourselves.",
+};
+
+/* Beside the Start a Project form, since it is about what working together is like. */
+export const startTestimonial: Testimonial = {
+  ...manager,
+  quote:
+    "From their quick responses to their amazing footage, the entire experience has been better than what we’ve had with other marketing companies in the past.",
+};
