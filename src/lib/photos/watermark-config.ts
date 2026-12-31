@@ -3,7 +3,6 @@
  * placeholder until Russell sends his real logo — swapping it in is then a
  * pure asset drop, no code change.
  */
-export const WATERMARK_LOGO_FILENAME = "watermark-logo.png";
 export const PREVIEW_MAX_DIMENSION = 1600;
 export const WATERMARK_OPACITY = 0.28;
 export const WATERMARK_TILE_WIDTH = 220;

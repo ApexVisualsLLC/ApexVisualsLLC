@@ -5,7 +5,6 @@ import sharp from "sharp";
 import {
   PREVIEW_JPEG_QUALITY,
   PREVIEW_MAX_DIMENSION,
-  WATERMARK_LOGO_FILENAME,
   WATERMARK_OPACITY,
   WATERMARK_TILE_SPACING_X,
   WATERMARK_TILE_SPACING_Y,
@@ -23,10 +22,10 @@ let tileBufferPromise: Promise<Buffer> | null = null;
 function getWatermarkTile(): Promise<Buffer> {
   if (!tileBufferPromise) {
     tileBufferPromise = (async () => {
-      // The "public" segment is a literal (not passed through a variable) so
-      // Next's build-time file tracer can scope its inclusion to that
-      // subfolder instead of conservatively bundling the entire project.
-      const logoPath = path.join(process.cwd(), "public", WATERMARK_LOGO_FILENAME);
+      // The whole path must be literal, filename included. With the filename in a
+      // variable, Next's file tracer packs all of public/ (every photo and video,
+      // ~270 MB) into this function, and Vercel stores that copy per deployment.
+      const logoPath = path.join(process.cwd(), "public", "watermark-logo.png");
       const logoBuffer = await readFile(logoPath);
       return sharp(logoBuffer)
         .resize({ width: WATERMARK_TILE_WIDTH })
